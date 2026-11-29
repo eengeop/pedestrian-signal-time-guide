@@ -1,5 +1,5 @@
 {
-  "name": "meokgol-signal-walk",
+  "name": "pedestrian-signal-time-guide",
   "private": true,
   "type": "module",
   "scripts": {
