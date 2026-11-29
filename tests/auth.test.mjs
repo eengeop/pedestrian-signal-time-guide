@@ -44,6 +44,8 @@ test("회원가입, 로그인, 접근 차단과 로그아웃", async () => {
     });
 
     assert.match(await (await request("/")).text(), /회원가입/);
+    assert.match(await (await request("/guide")).text(), /로그인/);
+    assert.equal((await request("/api/guide-popup")).status, 401);
     assert.equal((await request("/api/signal?signal=mega")).status, 401);
     assert.equal((await request("/api/config")).status, 401);
     assert.equal((await post("/api/auth/register", { username: "김민수", password: "x" }, null, "https://other.example")).status, 403);
