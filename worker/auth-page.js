@@ -12,5 +12,26 @@ const form=document.getElementById('auth-form'),password=document.getElementById
 let mode='login';
 function switchMode(next){mode=next;for(const [name,tab] of Object.entries(tabs))tab.setAttribute('aria-selected',String(name===next));password.autocomplete=next==='register'?'new-password':'current-password';document.getElementById('hint').hidden=next!=='register';submit.textContent=next==='register'?'회원가입':'로그인';error.textContent=''}
 tabs.login.addEventListener('click',()=>switchMode('login'));tabs.register.addEventListener('click',()=>switchMode('register'));
-form.addEventListener('submit',async event=>{event.preventDefault();if(submit.disabled)return;error.textContent='';submit.disabled=true;try{const response=await fetch('/api/auth/'+mode,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:form.username.value,password:password.value}),cache:'no-store'});const data=await response.json();if(!response.ok){error.textContent=data.error||'요청을 처리하지 못했습니다.';return}location.assign('/')}catch{error.textContent='연결 상태를 확인해 주세요.'}finally{submit.disabled=false}});
+async function deriveProof(value,salt,iterations){
+  const bytes=Uint8Array.from(salt.match(/.{2}/g),pair=>parseInt(pair,16));
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);
+  const result=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes,iterations},key,256));
+  return Array.from(result,byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+form.addEventListener('submit',async event=>{
+  event.preventDefault();if(submit.disabled)return;error.textContent='';submit.disabled=true;
+  const username=form.username.value;
+  try{
+    const saltResponse=await fetch('/api/auth/salt',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username}),cache:'no-store'});
+    const saltData=await saltResponse.json();
+    if(!saltResponse.ok){error.textContent=saltData.error||'요청을 처리하지 못했습니다.';return}
+    submit.textContent='비밀번호 확인 중…';
+    const proof=await deriveProof(password.value,saltData.salt,saltData.iterations);
+    const response=await fetch('/api/auth/'+mode,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username,proof}),cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok){error.textContent=data.error||'요청을 처리하지 못했습니다.';return}
+    location.assign('/');
+  }catch{error.textContent='연결 상태를 확인해 주세요.'}
+  finally{submit.disabled=false;submit.textContent=mode==='register'?'회원가입':'로그인'}
+});
 </script></body></html>`;
