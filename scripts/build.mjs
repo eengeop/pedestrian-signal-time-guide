@@ -11,5 +11,7 @@ await copyFile(resolve(root, "worker/index.js"), resolve(dist, "server/index.js"
 await copyFile(resolve(root, "worker/auth.js"), resolve(dist, "server/auth.js"));
 await copyFile(resolve(root, "worker/auth-page.js"), resolve(dist, "server/auth-page.js"));
 await copyFile(resolve(root, "worker/guide.js"), resolve(dist, "server/guide.js"));
+await copyFile(resolve(root, "worker/crosswalks.js"), resolve(dist, "server/crosswalks.js"));
+await copyFile(resolve(root, "worker/app-client.js"), resolve(dist, "server/app-client.js"));
 await copyFile(resolve(root, ".openai/hosting.json"), resolve(dist, ".openai/hosting.json"));
 console.log("Built", dist);
