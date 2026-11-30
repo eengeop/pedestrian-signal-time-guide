@@ -1,8 +1,8 @@
 import { sameOrigin } from "./auth.js";
 
-// 현장 신호와 연결이 확인된 시범 지점만 공개한다. 좌표는 보행신호 제어기 중심점이 아닌 지도 표시용 위치다.
+// 기존 시범 지점의 et 방향 매핑은 이슈 #16에서 현장 재검증 중이다. 좌표는 지도 표시용 위치다.
 export const crosswalks = Object.freeze([
-  Object.freeze({ id: "mega", name: "메가MGC커피 먹골중앙점 앞", latitude: 37.6096353, longitude: 127.0779762, provider: "seoul", intersectionId: "20883", direction: "시범 조회 방향", verified: true }),
+  Object.freeze({ id: "mega", name: "메가MGC커피 먹골중앙점 앞", latitude: 37.6096353, longitude: 127.0779762, provider: "seoul", intersectionId: "20883", direction: "시범 조회 방향", signalDirection: "et", verified: true }),
 ]);
 const byId = new Map(crosswalks.map(crosswalk => [crosswalk.id, crosswalk]));
 const json = (body, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });

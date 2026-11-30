@@ -58,7 +58,7 @@ test("한 번의 수동 조회는 상위 API를 한 번만 호출하고 예약 1
   let upstreamCalls = 0;
   globalThis.fetch = async () => {
     upstreamCalls++;
-    return Response.json({ etPdsgStatNm: "stop-And-Remain", etPdsgRmdrCs: 400, trsmUtcTime: Date.now() });
+    return Response.json({ itstId: "20883", etPdsgStatNm: "stop-And-Remain", etPdsgRmdrCs: 400, trsmUtcTime: Date.now() });
   };
   try {
     const request = new Request("https://signals.example/api/signal?signal=mega", { headers: { cookie: "__Host-pedestrian_session=" + "a".repeat(64) } });
