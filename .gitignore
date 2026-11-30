@@ -3,6 +3,7 @@ site.tar.gz
 .sites-checkout/
 .sites-checkout-*/
 node_modules/
+.wrangler/
 .idea/
 .dev.vars*
 .env

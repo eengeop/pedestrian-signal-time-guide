@@ -8,5 +8,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, "server"), { recursive: true });
 await mkdir(resolve(dist, ".openai"), { recursive: true });
 await copyFile(resolve(root, "worker/index.js"), resolve(dist, "server/index.js"));
+await copyFile(resolve(root, "worker/auth.js"), resolve(dist, "server/auth.js"));
+await copyFile(resolve(root, "worker/auth-page.js"), resolve(dist, "server/auth-page.js"));
 await copyFile(resolve(root, ".openai/hosting.json"), resolve(dist, ".openai/hosting.json"));
 console.log("Built", dist);

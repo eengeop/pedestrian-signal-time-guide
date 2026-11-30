@@ -8,6 +8,16 @@
 
 ## 개발
 
-`npm run build`로 Worker 배포 파일을 만들고 `npm run validate`로 형식을 확인합니다. API 키는 소스에 넣지 않습니다. 현재 서울 시범 지역은 서버 환경변수 `SEOUL_API_KEY`를 사용하거나, 환경변수가 없을 때 방문자가 자신의 키를 브라우저에 입력할 수 있습니다.
+`npm run build`로 Worker 배포 파일을 만들고 `npm run validate`로 형식을 확인합니다. 서울 시범 지역의 API 키는 Worker 비밀값 `SEOUL_API_KEY`로만 설정하며 소스나 브라우저에 저장하지 않습니다.
+
+회원가입·로그인 기능은 Cloudflare D1의 `DB` 바인딩을 사용합니다. `wrangler.toml`의 `database_id`는 자리값이므로, 실제 D1 데이터베이스를 만든 뒤 발급된 ID로 교체해야 합니다. 로컬 개발에는 다음 명령을 사용합니다.
+
+```sh
+npx wrangler d1 create pedestrian-signal-time-guide
+npx wrangler d1 migrations apply pedestrian-signal-time-guide --local
+npx wrangler dev
+```
+
+원격 배포 전에 `npx wrangler d1 migrations apply pedestrian-signal-time-guide --remote`로 운영 데이터베이스에도 마이그레이션을 적용합니다. 서울 API 키는 Worker의 `SEOUL_API_KEY` 비밀값으로 등록합니다. `npm test`는 회원가입·로그인·접근 제한의 통합 흐름을 확인합니다.
 
 선택한 횡단보도는 브라우저에 저장됩니다. API는 버튼 클릭 시에만 호출하며, 응답에서 계산한 예상 잔여시간이 끝나면 다시 확인하도록 안내합니다. 실제 횡단에는 현장 신호등을 확인해야 합니다.
