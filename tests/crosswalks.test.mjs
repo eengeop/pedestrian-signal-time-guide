@@ -1,0 +1,44 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { handleCrosswalks, handleSavedCrosswalks } from "../worker/crosswalks.js";
+import { appClient } from "../worker/app-client.js";
+
+function database() {
+  const saved = new Map();
+  return {
+    prepare(sql) {
+      return { bind(userId, id) {
+        if (sql.startsWith("SELECT crosswalk_id")) return { all: async () => ({ results: [...(saved.get(userId) || [])].map(crosswalk_id => ({ crosswalk_id })) }) };
+        if (sql.startsWith("INSERT OR IGNORE")) return { run: async () => { const ids = saved.get(userId) || new Set(); ids.add(id); saved.set(userId, ids); } };
+        if (sql.startsWith("DELETE FROM saved_crosswalks")) return { run: async () => { saved.get(userId)?.delete(id); } };
+        throw Error(`Unexpected query: ${sql}`);
+      } };
+    },
+  };
+}
+
+test("지도 범위에 있는 검증된 지점만 반환", async () => {
+  assert.doesNotThrow(() => new Function(appClient));
+  const request = bounds => new Request(`https://signals.example/api/crosswalks?bbox=${bounds}`);
+  const nearby = await handleCrosswalks(request("37.60,127.07,37.62,127.09"));
+  assert.deepEqual((await nearby.json()).crosswalks.map(item => item.id), ["mega"]);
+  assert.deepEqual((await (await handleCrosswalks(request("37.50,127.07,37.52,127.09"))).json()).crosswalks, []);
+  assert.equal((await handleCrosswalks(request("-90,-180,90,180"))).status, 400);
+});
+
+test("회원별 등록·중복 방지·해제 및 출처 검사", async () => {
+  const db = database(), first = { id: "first" }, second = { id: "second" };
+  const request = (method, id = "mega", origin = "https://signals.example") => new Request("https://signals.example/api/my-crosswalks", {
+    method, headers: { origin, "content-type": "application/json" }, ...(method === "GET" ? {} : { body: JSON.stringify({ id }) }),
+  });
+  const ids = async user => (await (await handleSavedCrosswalks(request("GET"), db, user)).json()).crosswalks.map(item => item.id);
+  assert.deepEqual(await ids(first), []);
+  assert.equal((await handleSavedCrosswalks(request("POST", "mega", "https://other.example"), db, first)).status, 403);
+  assert.equal((await handleSavedCrosswalks(request("POST", "unknown"), db, first)).status, 400);
+  await handleSavedCrosswalks(request("POST"), db, first);
+  await handleSavedCrosswalks(request("POST"), db, first);
+  assert.deepEqual(await ids(first), ["mega"]);
+  assert.deepEqual(await ids(second), []);
+  await handleSavedCrosswalks(request("DELETE"), db, first);
+  assert.deepEqual(await ids(first), []);
+});
