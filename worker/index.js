@@ -3,6 +3,7 @@ import { currentUser, handleAuth } from "./auth.js";
 import { guidePage, handleGuidePopup } from "./guide.js";
 import { handleCrosswalks, handleSavedCrosswalks } from "./crosswalks.js";
 import { appClient } from "./app-client.js";
+import { reserveSeoulCall } from "./quota.js";
 
 const page = `<!doctype html>
 <html lang="ko">
@@ -63,9 +64,14 @@ export default {async fetch(request,env={}){
   if(path==="/api/crosswalks")return handleCrosswalks(request);
   if(path==="/api/my-crosswalks")return handleSavedCrosswalks(request,env.DB,user);
   if(path==="/api/config")return json({serverKeyConfigured:Boolean(env.SEOUL_API_KEY)});
+  if(request.method!=="GET")return json({error:"허용되지 않은 요청입니다."},405);
   if(url.searchParams.get("signal")!=="mega")return json({error:"이 횡단보도의 실시간 신호 데이터는 아직 확인되지 않았습니다."},404);
   const key=env.SEOUL_API_KEY;
   if(!key||key.length>512)return json({error:"신호 데이터 연결이 설정되지 않았습니다."},503);
+  try{
+    const quota=await reserveSeoulCall(env.DB);
+    if(!quota.allowed)return json({error:"오늘의 신호 조회 가능 횟수에 도달했습니다. 내일 다시 확인해 주세요."},429);
+  }catch{return json({error:"호출량을 확인할 수 없어 신호 조회를 잠시 중단했습니다."},503)}
   const upstream=new URL(sourceUrl);
   upstream.searchParams.set("apikey",key);
   upstream.searchParams.set("itstId","20883");
