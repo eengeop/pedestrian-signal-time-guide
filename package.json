@@ -5,6 +5,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node tests/auth.test.mjs && node tests/guide.test.mjs"
+    "test": "node tests/auth.test.mjs && node tests/guide.test.mjs && node tests/crosswalks.test.mjs"
   }
 }
