@@ -2,9 +2,20 @@
   "name": "pedestrian-signal-time-guide",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node tests/auth.test.mjs && node tests/guide.test.mjs && node tests/crosswalks.test.mjs && node tests/quota.test.mjs"
+    "test": "node tests/auth.test.mjs && node tests/guide.test.mjs && node tests/crosswalks.test.mjs && node tests/quota.test.mjs",
+    "check": "npm test && npm run build && npm run validate",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 migrations apply pedestrian-signal-time-guide --local",
+    "migrate:remote": "wrangler d1 migrations apply pedestrian-signal-time-guide --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
   }
 }
