@@ -34,7 +34,7 @@ function sessionToken(request) {
   const token = item?.slice(name.length + 1);
   return token && /^[a-f0-9]{64}$/.test(token) ? token : null;
 }
-function sameOrigin(request) {
+export function sameOrigin(request) {
   const origin = request.headers.get("origin");
   return origin === new URL(request.url).origin && request.headers.get("sec-fetch-site") !== "cross-site";
 }
