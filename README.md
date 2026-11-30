@@ -8,19 +8,21 @@
 
 ## 개발
 
-`npm run build`로 Worker 배포 파일을 만들고 `npm run validate`로 형식을 확인합니다. 서울 시범 지역의 API 키는 Worker 비밀값 `SEOUL_API_KEY`로만 설정하며 소스나 브라우저에 저장하지 않습니다.
+Node.js 24와 저장소의 Wrangler 버전을 사용합니다. `npm ci` 후 `npm run check`로 테스트·산출물 빌드·형식 검증을 실행합니다. 서울 API 키는 Worker 비밀값 `SEOUL_API_KEY`로만 설정하며 소스나 브라우저에 저장하지 않습니다. `dist/`는 형식 검증 산출물이고 Wrangler는 `worker/index.js`를 배포합니다.
 
 회원가입·로그인 기능은 Cloudflare D1의 `DB` 바인딩을 사용합니다. 무료 Workers의 짧은 CPU 한도에 맞춰 브라우저가 계정별 salt로 PBKDF2-SHA256을 60만 회 실행하고, Worker는 비밀값 `AUTH_PEPPER`로 유도값을 검증합니다. 평문 비밀번호는 Worker에 전송하지 않습니다. `AUTH_PEPPER`는 32자 이상의 무작위 비밀값으로 설정하고 안정적으로 보관해야 합니다. 이 값이 바뀌면 기존 회원은 로그인할 수 없습니다. 로컬 개발에서는 Git이 무시하는 `.dev.vars`에 설정합니다.
 
-`wrangler.toml`의 `database_id`는 자리값이므로, 실제 D1 데이터베이스를 만든 뒤 발급된 ID로 교체해야 합니다. 로컬 개발에는 다음 명령을 사용합니다.
+서비스 전용 D1 `pedestrian-signal-time-guide`는 생성되어 `wrangler.toml`의 `DB`에 연결되어 있습니다. 로컬 개발에는 Git이 무시하는 `.dev.vars`에 `AUTH_PEPPER`와 필요하면 `SEOUL_API_KEY`를 입력한 뒤 다음 명령을 사용합니다.
 
 ```sh
-npx wrangler d1 create pedestrian-signal-time-guide
-npx wrangler d1 migrations apply pedestrian-signal-time-guide --local
-npx wrangler dev
+npm ci
+npm run migrate:local
+npm run dev
 ```
 
-원격 배포 전에 `npx wrangler d1 migrations apply pedestrian-signal-time-guide --remote`로 운영 데이터베이스에도 마이그레이션을 적용합니다. 서울 API 키는 Worker의 `SEOUL_API_KEY` 비밀값으로 등록합니다. `AUTH_PEPPER`도 Worker 비밀값으로 등록합니다. `npm test`는 회원가입·로그인·접근 제한의 통합 흐름을 확인합니다.
+운영 D1에는 2026-11-30에 `0001`~`0004` 마이그레이션이 적용됐습니다. 후속 마이그레이션은 배포 전에 `npm run migrate:remote`로 적용합니다. Worker에는 `SEOUL_API_KEY`와 `AUTH_PEPPER`를 런타임 비밀값으로 등록하고, `npm run deploy`로 승인된 버전을 배포합니다. `AUTH_PEPPER`와 API 키를 GitHub의 빌드 변수나 소스에 넣지 않습니다.
+
+GitHub 자동 배포를 연결할 때는 Cloudflare Workers Builds에서 저장소 `eengeop/pedestrian-signal-time-guide`, 프로덕션 브랜치 `main`, 빌드 명령 `npm run check`, 배포 명령 `npm run deploy`를 사용합니다. 별도 테스트 D1을 마련하기 전에는 Preview Builds를 꺼 둡니다. Worker 버전은 Cloudflare **Deployments**에서 이전 버전으로 롤백할 수 있지만, D1 스키마와 데이터는 함께 되돌아가지 않으므로 마이그레이션 변경을 따로 검토합니다.
 
 로그인 후 안내 팝업의 **오늘 하루 보지 않기** 설정은 D1에 회원별로 저장하며 한국 시간 자정에 다시 표시됩니다. **닫기**는 현재 화면에서만 닫습니다. `/guide`는 추후 콘텐츠 개발 전까지 빈 화면입니다.
 
