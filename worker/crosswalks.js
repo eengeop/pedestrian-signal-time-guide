@@ -1,6 +1,6 @@
 import { sameOrigin } from "./auth.js";
 
-// 기존 시범 지점의 et 방향 매핑은 이슈 #16에서 현장 재검증 중이다. 좌표는 지도 표시용 위치다.
+// et 방향 매핑은 2026-12-01 사용자 육안 확인 보고로 검증 완료(#16). 별도 기록 자료는 없으며 좌표는 지도 표시용 위치다.
 export const crosswalks = Object.freeze([
   Object.freeze({ id: "mega", name: "메가MGC커피 먹골중앙점 앞", latitude: 37.6096353, longitude: 127.0779762, provider: "seoul", intersectionId: "20883", direction: "시범 조회 방향", signalDirection: "et", verified: true }),
 ]);
