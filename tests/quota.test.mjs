@@ -1,10 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { webcrypto } from "node:crypto";
 import worker from "../worker/index.js";
 import { reserveSeoulCall, SEOUL_DAILY_STOP } from "../worker/quota.js";
-
-globalThis.crypto = webcrypto;
 
 function database() {
   const calls = new Map();
