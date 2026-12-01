@@ -14,6 +14,8 @@
 
 ## 개발
 
+서울 지원 위치 확대를 위한 공식 자료 조사와 검수 후보 생성 절차는 [서울 카탈로그 조사](docs/seoul-catalog-research.md)에 기록합니다. 근접 후보는 신호 지원 지점으로 자동 공개하지 않습니다.
+
 Node.js 24와 저장소의 Wrangler 버전을 사용합니다. `npm ci` 후 `npm run check`로 테스트·산출물 빌드·형식 검증을 실행합니다. 서울 API 키는 Worker 비밀값 `SEOUL_API_KEY`로만 설정하며 소스나 브라우저에 저장하지 않습니다. `dist/`는 형식 검증 산출물이고 Wrangler는 `worker/index.js`를 배포합니다.
 
 회원가입·로그인 기능은 Cloudflare D1의 `DB` 바인딩을 사용합니다. 무료 Workers의 짧은 CPU 한도에 맞춰 브라우저가 계정별 salt로 PBKDF2-SHA256을 60만 회 실행하고, Worker는 비밀값 `AUTH_PEPPER`로 유도값을 검증합니다. 평문 비밀번호는 Worker에 전송하지 않습니다. `AUTH_PEPPER`는 32자 이상의 무작위 비밀값으로 설정하고 안정적으로 보관해야 합니다. 이 값이 바뀌면 기존 회원은 로그인할 수 없습니다. 로컬 개발에서는 Git이 무시하는 `.dev.vars`에 설정합니다.
