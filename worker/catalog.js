@@ -1,4 +1,5 @@
 import { catalogRecords } from "./catalog-data.js";
+import { parseSeoulSignal } from "./signal-response.js";
 
 const DIRECTIONS = new Set(["nt", "et", "st", "wt", "ne", "se", "sw", "nw"]);
 const text = value => typeof value === "string" && value.trim().length > 0;
@@ -27,13 +28,25 @@ export function compileCatalog(records) {
       || !Number.isFinite(item.longitude) || item.longitude < -180 || item.longitude > 180
       || !["intersection", "crosswalk"].includes(item.coordinatePrecision)
       || !review || !validDate(review.checkedOn) || !text(review.checkedBy) || !text(review.note)
-      || !["user-report", "official-mapping", "field-record"].includes(review.method) || !url(review.reference)) {
+      || !["user-report", "official-mapping", "field-record", "rule-map-review"].includes(review.method) || !url(review.reference)) {
       throw Error(`공개할 검수 근거·위치·보행 방향이 불완전합니다: ${item.id}`);
+    }
+    if (review.method === "rule-map-review") {
+      const evidence = review.signalCheck;
+      if (!text(item.facilityId) || !url(review.mapSource) || !text(review.roadReview)
+        || !evidence || !/^\d{4}-\d{2}-\d{2}T/.test(evidence.checkedAt)
+        || !Number.isFinite(Date.parse(evidence.checkedAt)) || !/^[a-f0-9]{64}$/.test(evidence.payloadSha256)
+        || evidence.upstreamCalls !== 1 || !Number.isInteger(evidence.quotaUsed) || evidence.quotaUsed < 1 || evidence.quotaUsed > 950) {
+        throw Error(`공식 규칙·지도·수동 조회 근거가 불완전합니다: ${item.id}`);
+      }
+      parseSeoulSignal({ itstId: item.intersectionId, trsmUtcTime: evidence.transmittedAt,
+        [item.signalDirection + "PdsgStatNm"]: evidence.state,
+        [item.signalDirection + "PdsgRmdrCs"]: evidence.remainingTenths }, item, Date.parse(evidence.checkedAt));
     }
     if (item.regionCode !== "11" || item.provider !== "seoul") continue;
     const { id, name, latitude, longitude, regionCode, provider, intersectionId, direction, signalDirection, coordinatePrecision } = item;
     supported.push(Object.freeze({ id, name, latitude, longitude, regionCode, provider, intersectionId,
-      direction, signalDirection, coordinatePrecision, verified: true }));
+      direction, signalDirection, coordinatePrecision, verificationMethod: review.method, verified: true }));
   }
   return Object.freeze(supported);
 }

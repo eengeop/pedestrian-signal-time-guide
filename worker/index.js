@@ -2,10 +2,14 @@ import { authPage } from "./auth-page.js";
 import { currentUser, handleAuth } from "./auth.js";
 import { guidePage, handleGuidePopup } from "./guide.js";
 import { handleCrosswalks, handleSavedCrosswalks } from "./crosswalks.js";
-import { findSupportedCrosswalk } from "./catalog.js";
+import { findSupportedCrosswalk, crosswalks } from "./catalog.js";
 import { appClient } from "./app-client.js";
 import { reserveSeoulCall } from "./quota.js";
 import { parseSeoulSignal } from "./signal-response.js";
+
+const escapeHtml = value => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const areas = [...new Map(crosswalks.map(item => [item.intersectionId, item])).values()];
+const areaButtons = areas.map(item => `<button class="clear" type="button" data-map-lat="${item.latitude}" data-map-lon="${item.longitude}">${escapeHtml(item.name.replace(/ [북동서남]측 횡단보도$/, ""))}</button>`).join(" ");
 
 const page = `<!doctype html>
 <html lang="ko">
@@ -23,10 +27,11 @@ const page = `<!doctype html>
 </style>
 </head>
 <body><main class="shell">
-<div class="top"><div class="brand"><span>🚶</span>보행자 신호등 시간 안내</div><div class="pill">먹골역 시범 지역</div><form action="/api/auth/logout" method="post"><button class="clear" type="submit">로그아웃</button></form></div>
+<div class="top"><div class="brand"><span>🚶</span>보행자 신호등 시간 안내</div><div class="pill">서울 지원 지점 제공</div><form action="/api/auth/logout" method="post"><button class="clear" type="submit">로그아웃</button></form></div>
 <h1>확인할 횡단보도를<br>골라주세요.</h1>
 <p class="intro">지도나 목록에서 횡단보도를 선택한 뒤 신호 확인 버튼을 누르세요. 버튼을 누를 때만 서울시 데이터를 조회합니다.</p>
-<div class="route"><b>현재 지원 지역</b><i>·</i>서울 먹골역 인근</div>
+<div class="route"><b>현재 지원 범위</b><i>·</i>서울 내 지도에 표시된 횡단보도</div>
+<nav aria-label="지원 위치로 이동" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${areaButtons}</nav>
 <div class="mapwrap"><div id="map" aria-label="지원하는 횡단보도 위치 지도"></div><div class="mapnote" id="map-note">지원 위치 안내 · 실제 보행 경로는 현장에서 확인</div></div>
 <div class="heading"><h2>선택한 횡단보도</h2><small>핀을 눌러 추가</small></div>
 <p class="intro" id="crosswalk-empty">지도에서 핀을 누르면 횡단보도 카드가 여기에 표시됩니다.</p>

@@ -25,7 +25,10 @@ test("지도 범위에 있는 검증된 지점만 반환", async () => {
   assert.deepEqual((await (await handleCrosswalks(request("37.50,127.07,37.52,127.09"))).json()).crosswalks, []);
   const nationwide = await handleCrosswalks(request("33,124,39,132"));
   assert.equal(nationwide.status, 200);
-  assert.deepEqual((await nationwide.json()).crosswalks.map(item => item.id), ["mega"]);
+  assert.deepEqual((await nationwide.json()).crosswalks.map(item => item.id), ["mega", "hakdong-north", "hakdong-east", "hakdong-south", "gwanghwamun-south"]);
+  const hakdong = (await (await handleCrosswalks(request("37.513,127.030,37.515,127.032"))).json()).crosswalks;
+  assert.deepEqual(hakdong.map(item => item.signalDirection), ["et", "st", "wt"]);
+  assert.ok(hakdong.every(item => item.verificationMethod === "rule-map-review"));
   assert.deepEqual((await (await handleCrosswalks(request("35,128,36,130"))).json()).crosswalks, []);
   assert.equal((await handleCrosswalks(request("-91,-180,90,180"))).status, 400);
 });
