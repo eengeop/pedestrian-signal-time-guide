@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 보행 신호 매핑 검토</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#172a3b;background:#f4f6f8}header,aside{padding:16px}header{background:white;border-bottom:1px solid #ccc}h1{font-size:21px;margin:0 0 8px}p{line-height:1.6;margin:6px 0}main{display:grid;grid-template-columns:390px 1fr;height:calc(100dvh - 140px);min-height:500px}aside{overflow:auto}#map{height:100%;min-height:350px}button,select,input{font:inherit;padding:9px;margin:3px 0;max-width:100%}button{cursor:pointer}#choice{width:100%}#detail{background:white;padding:14px;margin-top:12px;border-radius:8px}dl{display:grid;grid-template-columns:110px 1fr;gap:7px}dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}.warning{color:#9b3410}#message{min-height:25px}a{color:#075bb6}@media(max-width:700px){main{display:flex;flex-direction:column;height:auto}aside{overflow:visible}#map{height:400px;order:-1}header{height:auto}}
+</style>
+<header><h1>서울 보행 신호 매핑 검토</h1><p id="summary">자료 읽는 중…</p><p>좌표 기반 제안입니다. 실제 도로 진입 방향·시설 위치와 현재 보행 데이터 제공 여부를 확인해야 합니다. 신호 API는 호출하지 않습니다.</p></header>
+<main><aside>
+<label>검토 분류 <select id="status"><option value="rule-match">규칙 검사 통과 후보</option><option value="geometry-review">구조 검토 필요</option><option value="all">전체</option></select></label><br>
+<label>구·주소·시설·교차로 검색 <input id="search" type="search"></label>
+<p id="count"></p><label>후보 <select id="choice" aria-label="검토할 후보"></select></label><br>
+<button id="prev">이전</button> <button id="next">다음</button>
+<section id="detail" aria-live="polite"></section>
+<p>검토 결과는 이 브라우저에 임시 저장됩니다. 운영 지원 목록에는 반영되지 않습니다.</p>
+<button id="geometry">지도상 방향 일치 기록</button> <button id="hold">추가 확인 필요 기록</button>
+<button id="download">검토 기록 내려받기</button><p id="message" role="status"></p>
+</aside><div id="map" aria-label="횡단보도와 교차로 위치 지도"></div></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script type="module">
+const $ = id => document.getElementById(id), report = await fetch('/report').then(r => {if(!r.ok)throw Error('자료를 읽지 못했습니다.');return r.json()});
+const reasons = report.reviewReasons, all = report.candidates;
+const map = L.map('map').setView([37.5665,126.978],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map);
+const layer = L.layerGroup().addTo(map);
+let filtered=[], index=0, decisions={};
+const storageKey='signal-mapping-review:'+report.mappingSources.candidatesSha256+':'+report.mappingSources.connectionsSha256;
+try {decisions=JSON.parse(localStorage.getItem(storageKey)||'{}')} catch {}
+$('summary').textContent=`총 ${all.length.toLocaleString()}곳 · 규칙 검사 통과 ${report.summary.ruleMatches.toLocaleString()}곳 · 구조 검토 ${report.summary.geometryReview.toLocaleString()}곳`;
+function text(tag,content){const el=document.createElement(tag);el.textContent=content;return el}
+function show(){
+  const c=filtered[index]; $('detail').replaceChildren();layer.clearLayers();
+  $('prev').disabled=!c||index===0;$('next').disabled=!c||index===filtered.length-1;
+  $('geometry').disabled=$('hold').disabled=!c;
+  if(!c){$('detail').textContent='해당 후보가 없습니다.';return}
+  $('choice').value=String(index);
+  const m=c.mapping, nearest=c.intersections[0];
+  $('detail').append(text('h2',nearest.name),text('p',c.address||c.district));
+  const dl=text('dl','');
+  for(const [k,v] of [['시설',c.facilityId],['교차로',m.intersectionId],['제안 필드',m.suggestedSignalDirection+'Pdsg / 그룹 '+m.suggestedSignalGroup],['중심 거리',nearest.distanceMeters+'m'],['시설 방위',m.physicalBearingDegrees.toFixed(1)+'°'],['추정 진입각',m.inferredIngressBearingDegrees.toFixed(1)+'°'],['경계 여유',m.boundaryMarginDegrees.toFixed(1)+'°'],['시설 기준일',c.sourceDate],['기록',decisions[c.facilityId]?.verdict||'미검토']])dl.append(text('dt',k),text('dd',v));
+  $('detail').append(dl);
+  for(const reason of m.reasons){const p=text('p',reasons[reason]);p.className='warning';$('detail').append(p)}
+  $('detail').append(text('p','파랑: 시설 위치 · 주황: 교차로 중심 · 회색: 주변 시설. 점선은 시설 방위 참고선이며 실제 횡단 구간이 아닙니다.'));
+  const link=text('a','공식 방향 규칙 보기');link.href=m.ruleSource;link.target='_blank';link.rel='noopener';$('detail').append(link);
+  const point=[c.latitude,c.longitude], center=[nearest.latitude,nearest.longitude];
+  map.setView(point,18);
+  for(const nearby of all){if(nearby===c||Math.abs(nearby.latitude-c.latitude)>.001||Math.abs(nearby.longitude-c.longitude)>.0015)continue;
+    const marker=L.circleMarker([nearby.latitude,nearby.longitude],{radius:5,color:'#777',weight:1}).addTo(layer);marker.bindTooltip(text('span',nearby.facilityId));}
+  for(const it of c.intersections){const marker=L.circleMarker([it.latitude,it.longitude],{radius:8,color:'#bc6100'}).addTo(layer);marker.bindTooltip(text('span',it.intersectionId+' '+it.name));}
+  L.polyline([center,point],{color:'#145da0',dashArray:'5,7'}).addTo(layer);
+  L.circleMarker(point,{radius:9,color:'#1269c7',fillOpacity:.8}).addTo(layer).bindTooltip(text('span',c.facilityId)).openTooltip();
+}
+function filter(){const query=$('search').value.trim().toLowerCase();filtered=all.filter(c=>($('status').value==='all'||c.mapping.reviewPriority===$('status').value)&&[c.facilityId,c.address,c.district,...c.intersections.map(i=>i.name+' '+i.intersectionId)].join(' ').toLowerCase().includes(query));index=0;
+  $('count').textContent=`${filtered.length.toLocaleString()}곳`;$('choice').replaceChildren(...filtered.map((c,i)=>{const o=text('option',c.district+' '+c.intersections[0].name+' · '+c.facilityId);o.value=i;return o}));show()}
+$('status').onchange=filter;$('search').oninput=filter;$('choice').onchange=()=>{index=Number($('choice').value);show()};
+$('prev').onclick=()=>{index--;show()};$('next').onclick=()=>{index++;show()};
+function record(verdict){const c=filtered[index];if(!c)return;decisions[c.facilityId]={facilityId:c.facilityId,intersectionId:c.mapping.intersectionId,signalDirection:c.mapping.suggestedSignalDirection,verdict,recordedAt:new Date().toISOString(),liveSignalChecked:false};
+  try{localStorage.setItem(storageKey,JSON.stringify(decisions));$('message').textContent='검토 기록을 저장했습니다.'}catch{$('message').textContent='브라우저 저장 실패. 기록 내려받기를 사용하세요.'}show()}
+$('geometry').onclick=()=>record('지도상 방향 일치');$('hold').onclick=()=>record('추가 확인 필요');
+$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({sources:report.mappingSources,decisions:Object.values(decisions)},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='seoul-mapping-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+filter();
+</script></html>
