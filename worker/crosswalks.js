@@ -2,7 +2,7 @@ import { sameOrigin } from "./auth.js";
 
 // et 방향 매핑은 2026-12-01 사용자 육안 확인 보고로 검증 완료(#16). 별도 기록 자료는 없으며 좌표는 지도 표시용 위치다.
 export const crosswalks = Object.freeze([
-  Object.freeze({ id: "mega", name: "메가MGC커피 먹골중앙점 앞", latitude: 37.6096353, longitude: 127.0779762, provider: "seoul", intersectionId: "20883", direction: "시범 조회 방향", signalDirection: "et", verified: true }),
+  Object.freeze({ id: "mega", name: "메가MGC커피 먹골중앙점 앞", latitude: 37.6096353, longitude: 127.0779762, regionCode: "11", provider: "seoul", intersectionId: "20883", direction: "시범 조회 방향", signalDirection: "et", verified: true }),
 ]);
 const byId = new Map(crosswalks.map(crosswalk => [crosswalk.id, crosswalk]));
 const json = (body, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
@@ -18,11 +18,10 @@ export async function handleCrosswalks(request) {
   const bounds = raw?.split(",").map(Number);
   if (!bounds || bounds.length !== 4 || bounds.some(v => !Number.isFinite(v))
     || bounds[0] < -90 || bounds[2] > 90 || bounds[1] < -180 || bounds[3] > 180
-    || bounds[0] > bounds[2] || bounds[1] > bounds[3]
-    || bounds[2] - bounds[0] > 2 || bounds[3] - bounds[1] > 2) {
+    || bounds[0] > bounds[2] || bounds[1] > bounds[3]) {
     return json({ error: "지도 범위를 확인해 주세요." }, 400);
   }
-  return json({ crosswalks: crosswalks.filter(item => item.verified && inBounds(item, bounds)) });
+  return json({ crosswalks: crosswalks.filter(item => item.verified && item.regionCode === "11" && inBounds(item, bounds)) });
 }
 
 export async function handleSavedCrosswalks(request, db, user) {

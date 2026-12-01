@@ -110,6 +110,9 @@ async function loadViewport(){
     if (version !== loadVersion) return;
     for (const item of data.crosswalks) catalog.set(item.id, item);
     renderMarkers();
+    document.getElementById("map-note").textContent = data.crosswalks.length
+      ? "서울시 지원 횡단보도 " + data.crosswalks.length + "곳 · 핀을 눌러 선택하세요"
+      : "현재 화면에 지원 횡단보도가 없습니다. 신호 조회는 서울시 내 지원 지점에서 제공됩니다.";
   } catch { document.getElementById("map-note").textContent = "위치 목록을 불러오지 못했습니다. 지도를 다시 움직여 주세요."; }
 }
 async function loadSaved(){
