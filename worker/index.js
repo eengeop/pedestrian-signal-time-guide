@@ -1,9 +1,10 @@
 import { authPage } from "./auth-page.js";
 import { currentUser, handleAuth } from "./auth.js";
 import { guidePage, handleGuidePopup } from "./guide.js";
-import { handleCrosswalks, handleSavedCrosswalks } from "./crosswalks.js";
+import { crosswalks, handleCrosswalks, handleSavedCrosswalks } from "./crosswalks.js";
 import { appClient } from "./app-client.js";
 import { reserveSeoulCall } from "./quota.js";
+import { parseSeoulSignal } from "./signal-response.js";
 
 const page = `<!doctype html>
 <html lang="ko">
@@ -48,7 +49,6 @@ fetch("/api/guide-popup",{cache:"no-store"}).then(function(response){if(!respons
 </script></body></html>`;
 
 const sourceUrl="https://t-data.seoul.go.kr/apig/apiman-gateway/tapi/v2xSignalPhaseTimingFusionCurrentInfo/1.0";
-function findRecord(v,depth=0){if(depth>8||v==null)return null;if(typeof v==="string"){try{return findRecord(JSON.parse(v),depth+1)}catch{return null}}if(Array.isArray(v)){for(const x of v){const r=findRecord(x,depth+1);if(r)return r}return null}if(typeof v==="object"){if("etPdsgStatNm" in v||"ET_PDSG_STAT_NM" in v)return v;for(const x of Object.values(v)){const r=findRecord(x,depth+1);if(r)return r}}return null}
 const json=(v,status=200)=>Response.json(v,{status,headers:{"cache-control":"no-store"}});
 export default {async fetch(request,env={}){
   const url=new URL(request.url),path=url.pathname;
@@ -65,7 +65,8 @@ export default {async fetch(request,env={}){
   if(path==="/api/my-crosswalks")return handleSavedCrosswalks(request,env.DB,user);
   if(path==="/api/config")return json({serverKeyConfigured:Boolean(env.SEOUL_API_KEY)});
   if(request.method!=="GET")return json({error:"허용되지 않은 요청입니다."},405);
-  if(url.searchParams.get("signal")!=="mega")return json({error:"이 횡단보도의 실시간 신호 데이터는 아직 확인되지 않았습니다."},404);
+  const crosswalk=crosswalks.find(item=>item.id===url.searchParams.get("signal")&&item.verified);
+  if(!crosswalk)return json({error:"이 횡단보도의 실시간 신호 데이터는 아직 확인되지 않았습니다."},404);
   const key=env.SEOUL_API_KEY;
   if(!key||key.length>512)return json({error:"신호 데이터 연결이 설정되지 않았습니다."},503);
   try{
@@ -74,18 +75,14 @@ export default {async fetch(request,env={}){
   }catch{return json({error:"호출량을 확인할 수 없어 신호 조회를 잠시 중단했습니다."},503)}
   const upstream=new URL(sourceUrl);
   upstream.searchParams.set("apikey",key);
-  upstream.searchParams.set("itstId","20883");
+  upstream.searchParams.set("itstId",crosswalk.intersectionId);
   upstream.searchParams.set("type","json");
   upstream.searchParams.set("pageNo","1");
   upstream.searchParams.set("numOfRows","1");
   try{
     const response=await fetch(upstream,{signal:AbortSignal.timeout(8000),headers:{accept:"application/json"}});
     if(!response.ok)return json({error:response.status===401||response.status===403?"API 키가 승인되지 않았습니다.":"서울시 데이터 연결에 실패했습니다."},502);
-    const payload=JSON.parse(await response.text()),record=findRecord(payload);
-    if(!record)return json({error:"이 지점의 보행신호 데이터가 응답에 없습니다."},502);
-    const state=record.etPdsgStatNm??record.ET_PDSG_STAT_NM,remainingTenths=Number(record.etPdsgRmdrCs??record.ET_PDSG_RMDR_CS),transmittedAt=Number(record.trsmUtcTime??record.TRSM_UTC_TIME);
-    if(!state||!Number.isFinite(remainingTenths)||remainingTenths<0||!Number.isFinite(transmittedAt))return json({error:"신호 데이터 형식을 확인할 수 없습니다."},502);
-    if(Date.now()-transmittedAt>7000||Date.now()-transmittedAt < -3000)return json({error:"서울시 신호 자료가 지연되어 시간을 숨겼습니다."},502);
-    return json({state,remainingTenths,transmittedAt});
-  }catch{return json({error:"서울시 신호 데이터에 연결할 수 없습니다."},502)}
+    const payload=JSON.parse(await response.text());
+    return json(parseSeoulSignal(payload,crosswalk));
+  }catch{return json({error:"서울시 신호 데이터를 확인할 수 없어 시간을 숨겼습니다."},502)}
 }};
