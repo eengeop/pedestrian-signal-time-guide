@@ -23,7 +23,11 @@ test("지도 범위에 있는 검증된 지점만 반환", async () => {
   const nearby = await handleCrosswalks(request("37.60,127.07,37.62,127.09"));
   assert.deepEqual((await nearby.json()).crosswalks.map(item => item.id), ["mega"]);
   assert.deepEqual((await (await handleCrosswalks(request("37.50,127.07,37.52,127.09"))).json()).crosswalks, []);
-  assert.equal((await handleCrosswalks(request("-90,-180,90,180"))).status, 400);
+  const nationwide = await handleCrosswalks(request("33,124,39,132"));
+  assert.equal(nationwide.status, 200);
+  assert.deepEqual((await nationwide.json()).crosswalks.map(item => item.id), ["mega"]);
+  assert.deepEqual((await (await handleCrosswalks(request("35,128,36,130"))).json()).crosswalks, []);
+  assert.equal((await handleCrosswalks(request("-91,-180,90,180"))).status, 400);
 });
 
 test("회원별 등록·중복 방지·해제 및 출처 검사", async () => {
