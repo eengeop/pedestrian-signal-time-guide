@@ -1,7 +1,8 @@
 import { authPage } from "./auth-page.js";
 import { currentUser, handleAuth } from "./auth.js";
 import { guidePage, handleGuidePopup } from "./guide.js";
-import { crosswalks, handleCrosswalks, handleSavedCrosswalks } from "./crosswalks.js";
+import { handleCrosswalks, handleSavedCrosswalks } from "./crosswalks.js";
+import { findSupportedCrosswalk } from "./catalog.js";
 import { appClient } from "./app-client.js";
 import { reserveSeoulCall } from "./quota.js";
 import { parseSeoulSignal } from "./signal-response.js";
@@ -65,7 +66,7 @@ export default {async fetch(request,env={}){
   if(path==="/api/my-crosswalks")return handleSavedCrosswalks(request,env.DB,user);
   if(path==="/api/config")return json({serverKeyConfigured:Boolean(env.SEOUL_API_KEY)});
   if(request.method!=="GET")return json({error:"허용되지 않은 요청입니다."},405);
-  const crosswalk=crosswalks.find(item=>item.id===url.searchParams.get("signal")&&item.verified);
+  const crosswalk=findSupportedCrosswalk(url.searchParams.get("signal"));
   if(!crosswalk)return json({error:"이 횡단보도의 실시간 신호 데이터는 아직 확인되지 않았습니다."},404);
   const key=env.SEOUL_API_KEY;
   if(!key||key.length>512)return json({error:"신호 데이터 연결이 설정되지 않았습니다."},503);

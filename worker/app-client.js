@@ -57,7 +57,10 @@ function addCard(id){
   const title = document.createElement("h3"); title.className = "place"; title.textContent = item.name;
   const badge = document.createElement("span"); badge.className = "tag green"; badge.textContent = "신호 조회 가능";
   head.append(title, badge);
-  const sub = document.createElement("p"); sub.className = "sub"; sub.textContent = "서울시 실시간 신호 · 위치는 현장에서 확인";
+  const sub = document.createElement("p"); sub.className = "sub";
+  sub.textContent = item.coordinatePrecision === "intersection"
+    ? "서울시 실시간 신호 · 핀은 교차로 기준 위치입니다. 실제 횡단보도 위치를 확인하세요."
+    : "서울시 실시간 신호 · " + item.direction;
   const actions = document.createElement("div"); actions.className = "crosswalk-actions";
   const chooseButton = document.createElement("button"); chooseButton.type = "button"; chooseButton.textContent = "이 횡단보도 선택"; chooseButton.addEventListener("click", () => choose(id));
   const saveButton = document.createElement("button"); saveButton.type = "button"; saveButton.textContent = saved.has(id) ? "등록 해제" : "내 횡단보도로 등록";

@@ -12,6 +12,8 @@ await copyFile(resolve(root, "worker/auth.js"), resolve(dist, "server/auth.js"))
 await copyFile(resolve(root, "worker/auth-page.js"), resolve(dist, "server/auth-page.js"));
 await copyFile(resolve(root, "worker/guide.js"), resolve(dist, "server/guide.js"));
 await copyFile(resolve(root, "worker/crosswalks.js"), resolve(dist, "server/crosswalks.js"));
+await copyFile(resolve(root, "worker/catalog.js"), resolve(dist, "server/catalog.js"));
+await copyFile(resolve(root, "worker/catalog-data.js"), resolve(dist, "server/catalog-data.js"));
 await copyFile(resolve(root, "worker/app-client.js"), resolve(dist, "server/app-client.js"));
 await copyFile(resolve(root, "worker/quota.js"), resolve(dist, "server/quota.js"));
 await copyFile(resolve(root, "worker/signal-response.js"), resolve(dist, "server/signal-response.js"));
