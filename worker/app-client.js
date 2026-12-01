@@ -61,6 +61,7 @@ function addCard(id){
   sub.textContent = item.coordinatePrecision === "intersection"
     ? "서울시 실시간 신호 · 핀은 교차로 기준 위치입니다. 실제 횡단보도 위치를 확인하세요."
     : "서울시 실시간 신호 · " + item.direction;
+  if (item.verificationMethod === "rule-map-review") sub.textContent += " · 공식 규칙·지도 대조 및 데이터 제공 확인. 현장 육안 검증 전입니다.";
   const actions = document.createElement("div"); actions.className = "crosswalk-actions";
   const chooseButton = document.createElement("button"); chooseButton.type = "button"; chooseButton.textContent = "이 횡단보도 선택"; chooseButton.addEventListener("click", () => choose(id));
   const saveButton = document.createElement("button"); saveButton.type = "button"; saveButton.textContent = saved.has(id) ? "등록 해제" : "내 횡단보도로 등록";
@@ -163,6 +164,9 @@ fetch("/api/config", { cache: "no-store" }).then(response => response.json()).th
 loadSaved();
 if (window.L) {
   map = L.map("map", { zoomControl: true, scrollWheelZoom: false }).setView([37.6096353,127.0779762], 16);
+  document.querySelectorAll("[data-map-lat]").forEach(button => button.addEventListener("click", () => {
+    map.setView([Number(button.dataset.mapLat), Number(button.dataset.mapLon)], 18);
+  }));
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
   layer = L.layerGroup().addTo(map); map.on("moveend", loadViewport); loadViewport();
 } else document.getElementById("map").textContent = "지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";

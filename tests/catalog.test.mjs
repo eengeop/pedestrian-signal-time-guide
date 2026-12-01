@@ -37,3 +37,45 @@ test("공개 목록에 없는 ID는 호출량 예약과 상위 API 요청 전에
   assert.equal(response.status, 404);
   assert.equal(reservations, 0);
 });
+
+test("규칙·지도 검토 지점은 당시 최신 보행 응답과 운영 호출량 근거를 요구", () => {
+  const item = structuredClone(catalogRecords.find(c => c.id === "hakdong-east"));
+  assert.equal(compileCatalog([item])[0].signalDirection, "st");
+  for (const patch of [{ signalCheck: null }, { mapSource: "" }, { roadReview: "" }]) {
+    const bad = structuredClone(item); Object.assign(bad.verification, patch);
+    assert.throws(() => compileCatalog([bad]));
+  }
+  for (const patch of [{ transmittedAt: 0 }, { state: "unknown" }, { remainingTenths: null }, { quotaUsed: 951 }, { upstreamCalls: 2 }, { payloadSha256: "" }]) {
+    const bad = structuredClone(item); Object.assign(bad.verification.signalCheck, patch);
+    assert.throws(() => compileCatalog([bad]));
+  }
+});
+
+test("신규 네 지점은 지정 교차로·보행 필드로만 수동 조회하고 호출량을 각각 1회 예약", async () => {
+  let reservations = 0, requests = 0;
+  const originalFetch = globalThis.fetch;
+  const DB = { prepare(sql) { return { bind() { return { first: async () => {
+    if (sql.startsWith("SELECT users.id")) return { id: "test-member" };
+    reservations++; return { used: reservations };
+  } }; } }; } };
+  globalThis.fetch = async url => {
+    requests++;
+    const id = new URL(url).searchParams.get("itstId");
+    return Response.json({ itstId: id, trsmUtcTime: Date.now(),
+      etPdsgStatNm: "stop-And-Remain", etPdsgRmdrCs: 101,
+      stPdsgStatNm: "stop-And-Remain", stPdsgRmdrCs: 202,
+      wtPdsgStatNm: "stop-And-Remain", wtPdsgRmdrCs: 303 });
+  };
+  try {
+    for (const [id, expected] of [["hakdong-north",101],["hakdong-east",202],["hakdong-south",303],["gwanghwamun-south",303]]) {
+      const before = requests;
+      const response = await worker.fetch(new Request("https://signals.example/api/signal?signal=" + id, {
+        headers: { cookie: "__Host-pedestrian_session=" + "a".repeat(64) },
+      }), { DB, SEOUL_API_KEY: "test-key" });
+      assert.equal(response.status, 200);
+      assert.equal((await response.json()).remainingTenths, expected);
+      assert.equal(requests - before, 1);
+      assert.equal(reservations, requests);
+    }
+  } finally { globalThis.fetch = originalFetch; }
+});
