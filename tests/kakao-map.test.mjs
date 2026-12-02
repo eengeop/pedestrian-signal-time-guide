@@ -17,11 +17,13 @@ function document(){return {head:new Element(),createElement:()=>new Element()};
 function sdk(){
   const native=[], overlays=[], lines=[];
   class LatLng {constructor(lat,lng){this.lat=lat;this.lng=lng;}getLat(){return this.lat;}getLng(){return this.lng;}}
-  const maps={LatLng,Map:class {
+  class LatLngBounds {constructor(){this.points=[];}extend(point){this.points.push(point);}}
+  const maps={LatLng,LatLngBounds,Map:class {
     constructor(container,options){this.center=options.center;this.level=options.level;native.push(this);}
     addControl(){}setKeyboardShortcuts(){}setZoomable(){}
     setLevel(value){this.level=value;}getLevel(){return this.level;}
     setCenter(value){this.center=value;}getCenter(){return this.center;}
+    setBounds(bounds,...padding){this.fit={bounds,padding};this.level=1;}
     getBounds(){return {contain:p=>p.lat>=37&&p.lat<=38&&p.lng>=126&&p.lng<=128,getSouthWest:()=>new LatLng(37,126),getNorthEast:()=>new LatLng(38,128)};}
     getProjection(){return {containerPointFromCoords:p=>({x:(p.lng-126)*10000,y:(p.lat-37)*10000})};}
   },CustomOverlay:class{constructor(options){Object.assign(this,options);overlays.push(this);}setMap(map){this.map=map;}},
@@ -37,19 +39,32 @@ test("카카오 좌표·bbox 순서와 서울 밖 지도 이동을 유지",()=>{
   map.moveTo({latitude:35.1796,longitude:129.0756});
   assert.equal(fake.native[0].center.lat,35.1796);assert.equal(fake.native[0].center.lng,129.0756);
 });
-test("겹친 핀은 확대 후 펼치고 선택 핀은 키보드 버튼을 보존",()=>{
+test("클러스터 한 번 클릭은 포함 좌표 전체에 맞춰 확대하고 개별 핀으로 분리",()=>{
   const context=vm.createContext({window:{},document:document()});vm.runInContext(mapClient,context);
   const fake=sdk(), map=context.window.PedestrianMap.create(fake.maps,new Element()), selected=[], expanded=[];
   const first=item("first"), second=item("second",37.5101,127.0101), outside=item("outside",35,129);
   const render=(items,active=null)=>map.renderPins(items,active,id=>selected.push(id),ids=>expanded.push(Array.from(ids)));
   render([first,second,outside]);assert.equal(fake.overlays.length,1);
   const cluster=fake.overlays[0].content;assert.equal(cluster.attributes["aria-label"],"2곳의 횡단보도");
-  cluster.events.click();assert.equal(fake.native[0].level,2);assert.equal(expanded.length,0);
-  cluster.events.click();assert.deepEqual(expanded,[["first","second"]]);
-  render([first]);assert.equal(fake.overlays[0].map,null);
-  const pin=fake.overlays.at(-1).content;assert.equal(pin.type,"button");pin.events.click();
+  fake.native[0].level=14;cluster.events.click();
+  assert.deepEqual(fake.native[0].fit.bounds.points.map(p=>[p.lat,p.lng]),[[37.51,127.01],[37.5101,127.0101]]);
+  assert.deepEqual(Array.from(fake.native[0].fit.padding),[48,48,64,48]);assert.equal(expanded.length,0);
+  render([first,second]);assert.equal(fake.overlays[0].map,null);
+  assert.equal(fake.overlays.filter(pin=>pin.map).length,2);
+  const pin=fake.overlays.at(-2).content;assert.equal(pin.type,"button");pin.events.click();
   assert.deepEqual(selected,["first"]);render([first],"first");
-  assert.equal(fake.overlays.at(-1).content,pin);assert.equal(pin.attributes["aria-pressed"],"true");
+  assert.equal(fake.overlays.find(overlay=>overlay.map).content,pin);assert.equal(pin.attributes["aria-pressed"],"true");
+});
+test("서로 다른 좌표는 거리 배율에서 분리하고 동일 좌표는 위치를 바꾸지 않고 카드 제공",()=>{
+  const context=vm.createContext({window:{},document:document()});vm.runInContext(mapClient,context);
+  const fake=sdk(), map=context.window.PedestrianMap.create(fake.maps,new Element()), expanded=[];
+  fake.native[0].level=2;
+  map.renderPins([item("first"),item("near",37.51001,127.01001)],null,()=>{},()=>{});
+  assert.equal(fake.overlays.filter(pin=>pin.map).length,2);
+  map.renderPins([item("first"),item("same")],null,()=>{},ids=>expanded.push(Array.from(ids)));
+  const cluster=fake.overlays.at(-1);cluster.content.events.click();
+  assert.deepEqual(expanded,[["first","same"]]);assert.equal(fake.native[0].level,1);
+  assert.equal(cluster.position.lat,37.51);assert.equal(cluster.position.lng,127.01);
 });
 test("검토 지도는 시설·교차로를 구분하고 다음 후보에서 이전 점·참고선을 제거",()=>{
   const context=vm.createContext({window:{},document:document()});vm.runInContext(mapClient,context);
@@ -85,12 +100,12 @@ test("SDK 초기화 완료를 기다리고 무응답 제한 후 도착한 콜백
 });
 
 async function appHarness(mapAvailable){
-  const elements=new Map(), doc=document(), requests=[], callbacks={};
+  const elements=new Map(), doc=document(), requests=[], callbacks={}, moves=[];
   doc.getElementById=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
   const area=new Element();area.dataset={mapLat:"35.18",mapLon:"129.07"};area.disabled=true;
   doc.querySelectorAll=()=>[area];
   const crossing={...item("mega"),direction:"보행",coordinatePrecision:"facility"};
-  const map={bounds:()=>[37,126,38,128],onIdle:fn=>{callbacks.idle=fn;},moveTo:()=>{callbacks.idle();},renderPins:(items,selected,onSelect,onExpand)=>{callbacks.select=onSelect;callbacks.expand=onExpand;}};
+  const map={bounds:()=>[37,126,38,128],onIdle:fn=>{callbacks.idle=fn;},moveTo:(item,level)=>{moves.push({item,level});callbacks.idle();},renderPins:(items,selected,onSelect,onExpand)=>{callbacks.select=onSelect;callbacks.expand=onExpand;}};
   const context=vm.createContext({document:doc,window:{PedestrianMap:{load:async()=>{if(!mapAvailable)throw Error("지도 로딩 실패");return {};},create:()=>map}},
     localStorage:{removeItem(){}},setInterval(){},fetch:async(url,options)=>{
       requests.push({url,method:options?.method||"GET"});
@@ -100,12 +115,14 @@ async function appHarness(mapAvailable){
     }});
   vm.runInContext(appClient,context);
   const flush=async()=>{for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));};
-  await flush();return {elements,area,callbacks,requests,flush};
+  await flush();return {elements,area,callbacks,requests,moves,flush};
 }
 test("지도 이동·핀·클러스터·등록은 신호를 조회하지 않고 버튼 연속 클릭은 1회만 조회",async()=>{
   const app=await appHarness(true);
   app.area.events.click();app.callbacks.select("mega");app.callbacks.expand(["mega"]);await app.flush();
+  assert.equal(app.moves.at(-1).item.id,"mega");assert.equal(app.moves.at(-1).level,1);
   const card=app.elements.get("crosswalk-cards").children[0], save=card.children[2].children[1];
+  card.children[2].children[0].events.click();assert.equal(app.moves.at(-1).level,1);
   await save.events.click();assert.equal(app.requests.filter(r=>r.url.startsWith("/api/signal")).length,0);
   const check=app.elements.get("check");assert.equal(check.disabled,false);
   await Promise.all([check.events.click(),check.events.click()]);
