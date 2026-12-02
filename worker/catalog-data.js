@@ -144,4 +144,103 @@ export const catalogRecords = [
       }
     }
   },
+  {
+    "id": "hongdae-southwest",
+    "name": "홍대입구역 남서측 횡단보도",
+    "regionCode": "11",
+    "provider": "seoul",
+    "facilityId": "06-0000002854",
+    "latitude": 37.55500259,
+    "longitude": 126.9213562,
+    "coordinatePrecision": "crosswalk",
+    "intersectionId": "3633",
+    "direction": "양화로를 건너는 남서측 횡단보도",
+    "signalDirection": "nw",
+    "status": "approved",
+    "locationSource": "https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do",
+    "verification": {
+      "checkedOn": "2026-12-02",
+      "checkedBy": "개발 검토(에이전트)",
+      "method": "rule-map-review",
+      "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/28",
+      "mapSource": "https://www.openstreetmap.org/#map=18/37.55500259/126.9213562",
+      "roadReview": "북서쪽 월드컵북로에서 남동쪽으로 직진하는 차량의 오른쪽인 남서측 시설에 그룹 80/nw 적용.",
+      "note": "공식 시설 좌표와 OSM 도로 구조를 대조하고 공식 오른쪽 보행 그룹 규칙 적용. 최신 API 보행 필드 제공 확인. 현장 육안·사진·횡단 양 끝점 측량 없음.",
+      "signalCheck": {
+        "checkedAt": "2026-12-02T13:18:24.277Z",
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 161,
+        "transmittedAt": 1796217501437,
+        "payloadSha256": "71662b4321f00ff574f705738fb9435697557b81e1b0aa42147b9fb783b24511",
+        "quotaUsed": 7,
+        "upstreamCalls": 1
+      }
+    }
+  },
+  {
+    "id": "wangsimni-southeast",
+    "name": "왕십리역 남동측 횡단보도",
+    "regionCode": "11",
+    "provider": "seoul",
+    "facilityId": "06-0000011486",
+    "latitude": 37.56091617,
+    "longitude": 127.0355968,
+    "coordinatePrecision": "crosswalk",
+    "intersectionId": "2639",
+    "direction": "왕십리로를 건너는 남동측 횡단보도",
+    "signalDirection": "sw",
+    "status": "approved",
+    "locationSource": "https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do",
+    "verification": {
+      "checkedOn": "2026-12-02",
+      "checkedBy": "개발 검토(에이전트)",
+      "method": "rule-map-review",
+      "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/28",
+      "mapSource": "https://www.openstreetmap.org/#map=18/37.56091617/127.0355968",
+      "roadReview": "남서쪽 고산자로에서 북동쪽으로 직진하는 차량의 오른쪽인 남동측 시설에 그룹 70/sw 적용.",
+      "note": "공식 시설 좌표와 OSM 도로 구조를 대조하고 공식 오른쪽 보행 그룹 규칙 적용. 최신 API 보행 필드 제공 확인. 현장 육안·사진·횡단 양 끝점 측량 없음.",
+      "signalCheck": {
+        "checkedAt": "2026-12-02T13:18:28.712Z",
+        "state": "stop-And-Remain",
+        "remainingTenths": 1383,
+        "transmittedAt": 1796217504870,
+        "payloadSha256": "3240691ef49c0830a0a9cf5919b9e10fedc2cc905afbde866072f624dadc4583",
+        "quotaUsed": 8,
+        "upstreamCalls": 1
+      }
+    }
+  },
+  {
+    "id": "wangsimni-southwest",
+    "name": "왕십리역 남서측 횡단보도",
+    "regionCode": "11",
+    "provider": "seoul",
+    "facilityId": "06-0000011470",
+    "latitude": 37.56095066,
+    "longitude": 127.0353371,
+    "coordinatePrecision": "crosswalk",
+    "intersectionId": "2639",
+    "direction": "고산자로를 건너는 남서측 횡단보도",
+    "signalDirection": "nw",
+    "status": "approved",
+    "locationSource": "https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do",
+    "verification": {
+      "checkedOn": "2026-12-02",
+      "checkedBy": "개발 검토(에이전트)",
+      "method": "rule-map-review",
+      "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/28",
+      "mapSource": "https://www.openstreetmap.org/#map=18/37.56095066/127.0353371",
+      "roadReview": "북서쪽 왕십리로에서 남동쪽으로 직진하는 차량의 오른쪽인 남서측 시설에 그룹 80/nw 적용.",
+      "note": "공식 시설 좌표와 OSM 도로 구조를 대조하고 공식 오른쪽 보행 그룹 규칙 적용. 최신 API 보행 필드 제공 확인. 현장 육안·사진·횡단 양 끝점 측량 없음.",
+      "signalCheck": {
+        "checkedAt": "2026-12-02T13:18:28.712Z",
+        "state": "stop-And-Remain",
+        "remainingTenths": 633,
+        "transmittedAt": 1796217504870,
+        "payloadSha256": "3240691ef49c0830a0a9cf5919b9e10fedc2cc905afbde866072f624dadc4583",
+        "quotaUsed": 8,
+        "upstreamCalls": 1
+      }
+    }
+  },
 ];
