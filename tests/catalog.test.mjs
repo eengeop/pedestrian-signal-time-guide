@@ -51,7 +51,7 @@ test("규칙·지도 검토 지점은 당시 최신 보행 응답과 운영 호�
   }
 });
 
-test("신규 네 지점은 지정 교차로·보행 필드로만 수동 조회하고 호출량을 각각 1회 예약", async () => {
+test("지원 지점은 지정 교차로·보행 필드로만 수동 조회하고 호출량을 각각 1회 예약", async () => {
   let reservations = 0, requests = 0;
   const originalFetch = globalThis.fetch;
   const DB = { prepare(sql) { return { bind() { return { first: async () => {
@@ -64,10 +64,13 @@ test("신규 네 지점은 지정 교차로·보행 필드로만 수동 조회�
     return Response.json({ itstId: id, trsmUtcTime: Date.now(),
       etPdsgStatNm: "stop-And-Remain", etPdsgRmdrCs: 101,
       stPdsgStatNm: "stop-And-Remain", stPdsgRmdrCs: 202,
-      wtPdsgStatNm: "stop-And-Remain", wtPdsgRmdrCs: 303 });
+      wtPdsgStatNm: "stop-And-Remain", wtPdsgRmdrCs: 303,
+      swPdsgStatNm: "stop-And-Remain", swPdsgRmdrCs: 404,
+      nwPdsgStatNm: "stop-And-Remain", nwPdsgRmdrCs: 505 });
   };
   try {
-    for (const [id, expected] of [["hakdong-north",101],["hakdong-east",202],["hakdong-south",303],["gwanghwamun-south",303]]) {
+    for (const [id, expected] of [["hakdong-north",101],["hakdong-east",202],["hakdong-south",303],["gwanghwamun-south",303],
+      ["hongdae-southwest",505],["wangsimni-southeast",404],["wangsimni-southwest",505]]) {
       const before = requests;
       const response = await worker.fetch(new Request("https://signals.example/api/signal?signal=" + id, {
         headers: { cookie: "__Host-pedestrian_session=" + "a".repeat(64) },

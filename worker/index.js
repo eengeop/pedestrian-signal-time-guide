@@ -9,7 +9,7 @@ import { parseSeoulSignal } from "./signal-response.js";
 
 const escapeHtml = value => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const areas = [...new Map(crosswalks.map(item => [item.intersectionId, item])).values()];
-const areaButtons = areas.map(item => `<button class="clear" type="button" data-map-lat="${item.latitude}" data-map-lon="${item.longitude}">${escapeHtml(item.name.replace(/ [북동서남]측 횡단보도$/, ""))}</button>`).join(" ");
+const areaButtons = areas.map(item => `<button class="clear" type="button" data-map-lat="${item.latitude}" data-map-lon="${item.longitude}">${escapeHtml(item.name.replace(/ [북동서남]{1,2}측 횡단보도$/, ""))}</button>`).join(" ");
 
 const page = `<!doctype html>
 <html lang="ko">
