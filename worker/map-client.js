@@ -39,13 +39,21 @@ function create(maps, container, options = {}){
   let overlays = [], pins = new Map();
   function clear(){ overlays.forEach(overlay => overlay.setMap(null)); overlays = []; }
   function moveTo(item, level = 2){ map.setLevel(level); map.setCenter(position(item)); }
+  function fitCrosswalks(group){
+    const bounds = new maps.LatLngBounds();
+    group.forEach(item => bounds.extend(position(item)));
+    map.setBounds(bounds, 48, 48, 64, 48);
+  }
   function renderPins(items, selected, onSelect, onExpand){
     const bounds = map.getBounds(), projection = map.getProjection(), groups = new Map();
     for (const item of items) {
       const point = position(item);
       if (!bounds.contain(point)) continue;
       const pixel = projection.containerPointFromCoords(point);
-      const key = Math.floor(pixel.x / 56) + ":" + Math.floor(pixel.y / 56);
+      // At street level, preserve distinct crossing locations instead of grouping
+      // non-overlapping pins merely because they land in the same grid cell.
+      const key = map.getLevel() <= 2 ? item.latitude + ":" + item.longitude
+        : Math.floor(pixel.x / 56) + ":" + Math.floor(pixel.y / 56);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(item);
     }
@@ -61,10 +69,9 @@ function create(maps, container, options = {}){
         button.setAttribute("aria-label", button.title);
         button.addEventListener("click", () => {
           if (!clustered) { onSelect(first.id); return; }
-          if (map.getLevel() > 2) {
-            const center = {latitude:group.reduce((sum,item)=>sum+item.latitude,0)/group.length,longitude:group.reduce((sum,item)=>sum+item.longitude,0)/group.length};
-            moveTo(center, Math.max(2, map.getLevel() - 2));
-          } else onExpand(group.map(item => item.id));
+          const samePosition = group.every(item => item.latitude === first.latitude && item.longitude === first.longitude);
+          if (samePosition) { moveTo(first, 1); onExpand(group.map(item => item.id)); }
+          else fitCrosswalks(group);
         });
         const overlay = new maps.CustomOverlay({map, content:button, position:position(first), xAnchor:.5, yAnchor:.5, clickable:true, zIndex:3});
         pin = {button, overlay};

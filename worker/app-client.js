@@ -32,7 +32,7 @@ function choose(id){
   document.getElementById("selected-name").textContent = catalog.get(id).name;
   cards.querySelectorAll("[data-crosswalk-id]").forEach(card => card.classList.toggle("primary", card.dataset.crosswalkId === id));
   resetSignal();
-  if (map) renderMarkers();
+  if (map) { map.moveTo(catalog.get(id), 1); renderMarkers(); }
 }
 async function save(id, button){
   button.disabled = true;
