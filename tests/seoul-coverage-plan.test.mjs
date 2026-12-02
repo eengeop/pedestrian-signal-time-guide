@@ -12,6 +12,9 @@ test("같은 교차로는 한 번만 계획하고 API 제공과 지도 검토·�
   assert.equal(plan.intersections[0].intersectionId, "200");
   assert.deepEqual(plan.facilities.map(c => c.state), ["geometry-review", "observed-unavailable", "published", "needs-signal-check"]);
   assert.equal(plan.summary.pendingIntersections, 1);
-  assert.equal(coveragePlan(mapping, [{ ...check, checkedAt: "2026-11-30T11:00:00Z" }], [], now).summary.checkedIntersections, 0);
+  const historical = coveragePlan(mapping, [{ ...check, checkedAt: "2026-11-30T11:00:00Z" }], [], now);
+  assert.equal(historical.summary.checkedIntersections, 1);
+  assert.equal(historical.summary.freshIntersections, 0);
+  assert.equal(historical.facilities[0].state, "needs-refresh");
   assert.equal(coveragePlan(mapping, [{ ...check, checkedAt: "2026-12-03T11:00:00Z" }], [], now).summary.checkedIntersections, 0);
 });

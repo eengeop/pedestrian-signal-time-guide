@@ -8,7 +8,7 @@ export function coveragePlan(mapping, checks = [], catalog = [], now = Date.now(
   const latest = new Map(), intersections = new Map();
   for (const check of checks) {
     const time = Date.parse(check.checkedAt);
-    if (!/^\d{1,5}$/.test(check.intersectionId) || !Number.isFinite(time) || time > now || now - time > 86400000
+    if (!/^\d{1,5}$/.test(check.intersectionId) || !Number.isFinite(time) || time > now
       || check.httpStatus !== 200 || !check.directions) continue;
     if (!latest.has(check.intersectionId) || time > Date.parse(latest.get(check.intersectionId).checkedAt)) latest.set(check.intersectionId, check);
   }
@@ -22,21 +22,23 @@ export function coveragePlan(mapping, checks = [], catalog = [], now = Date.now(
       if (it.intersectionId === c.mapping.intersectionId && c.mapping.reviewPriority === "rule-match") entry.ruleMatchFacilityIds.add(c.facilityId);
     }
     const check = latest.get(c.mapping.intersectionId), observation = check?.directions[c.mapping.suggestedSignalDirection];
-    const state = published.has(c.facilityId) ? "published" : observation?.available === true ? "geometry-review"
+    const state = published.has(c.facilityId) ? "published" : check && now - Date.parse(check.checkedAt) > 86400000 ? "needs-refresh" : observation?.available === true ? "geometry-review"
       : observation?.available === false ? "observed-unavailable" : "needs-signal-check";
     return { facilityId: c.facilityId, intersectionId: c.mapping.intersectionId, suggestedDirection: c.mapping.suggestedSignalDirection,
       state, geometryWarnings: c.mapping.reasons, checkedAt: check?.checkedAt ?? null };
   });
   const queue = [...intersections.values()].map(it => ({ ...it, facilityIds: [...it.facilityIds], ruleMatchFacilityIds: [...it.ruleMatchFacilityIds],
-    checkedAt: latest.get(it.intersectionId)?.checkedAt ?? null }));
+    checkedAt: latest.get(it.intersectionId)?.checkedAt ?? null,
+    fresh: latest.has(it.intersectionId) && now - Date.parse(latest.get(it.intersectionId).checkedAt) <= 86400000 }));
   queue.sort((a, b) => Number(Boolean(a.checkedAt)) - Number(Boolean(b.checkedAt))
     || b.ruleMatchFacilityIds.length - a.ruleMatchFacilityIds.length || b.facilityIds.length - a.facilityIds.length
     || Number(a.intersectionId) - Number(b.intersectionId));
   return { generatedAt: new Date(now).toISOString(), checkFreshnessHours: 24,
     summary: { candidateFacilities: facilities.length, publishedCatalogRecords: catalog.filter(c => c.status === "approved").length,
       candidateIntersections: queue.length, checkedIntersections: queue.filter(it => it.checkedAt).length,
+      freshIntersections: queue.filter(it => it.fresh).length,
       pendingIntersections: queue.filter(it => !it.checkedAt).length,
-      facilityStates: Object.fromEntries(["published", "geometry-review", "observed-unavailable", "needs-signal-check"].map(state => [state, facilities.filter(c => c.state === state).length])) },
+      facilityStates: Object.fromEntries(["published", "geometry-review", "observed-unavailable", "needs-signal-check", "needs-refresh"].map(state => [state, facilities.filter(c => c.state === state).length])) },
     intersections: queue, facilities };
 }
 
