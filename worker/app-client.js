@@ -9,7 +9,7 @@ const detail = document.getElementById("detail");
 const updated = document.getElementById("updated");
 const check = document.getElementById("check");
 const catalog = new Map(), shown = new Set(), saved = new Set();
-let selected = null, last = null, busy = false, serverKey = false, map = null, layer = null, loadVersion = 0;
+let selected = null, last = null, busy = false, serverKey = false, map = null, loadVersion = 0;
 localStorage.removeItem("pedestrian-signal-api-key");
 localStorage.removeItem("pedestrian-selected-signal");
 
@@ -76,37 +76,13 @@ function updateSaveButtons(){
     button.setAttribute("aria-pressed", String(isSaved));
   });
 }
-function markerIcon(label, clustered, active){
-  const node = document.createElement("div"); node.className = "marker" + (clustered ? " cluster-marker" : active ? " selected-marker" : ""); node.textContent = label;
-  return L.divIcon({ className: "", html: node.outerHTML, iconSize: [38,38], iconAnchor: [19,19] });
-}
 function renderMarkers(){
-  if (!map || !layer) return;
-  layer.clearLayers();
-  const groups = new Map();
-  for (const item of catalog.values()) {
-    if (!map.getBounds().contains([item.latitude, item.longitude])) continue;
-    const point = map.latLngToLayerPoint([item.latitude, item.longitude]);
-    const key = Math.floor(point.x / 56) + ":" + Math.floor(point.y / 56);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(item);
-  }
-  for (const group of groups.values()) {
-    const first = group[0], clustered = group.length > 1;
-    const marker = L.marker([first.latitude, first.longitude], { icon: markerIcon(clustered ? String(group.length) : "🚶", clustered, selected === first.id), keyboard: true });
-    marker.bindTooltip(clustered ? group.length + "곳의 횡단보도" : first.name);
-    marker.on("click", () => {
-      if (!clustered) { addCard(first.id); choose(first.id); return; }
-      if (map.getZoom() < 18) map.fitBounds(L.latLngBounds(group.map(item => [item.latitude, item.longitude])).pad(0.5), { maxZoom: Math.min(18, map.getZoom() + 2) });
-      else group.forEach(item => addCard(item.id));
-    });
-    layer.addLayer(marker);
-  }
+  if (!map) return;
+  map.renderPins(catalog.values(), selected, id => {addCard(id);choose(id);}, ids => ids.forEach(addCard));
 }
 async function loadViewport(){
   if (!map) return;
-  const version = ++loadVersion, bounds = map.getBounds();
-  const bbox = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()].join(",");
+  const version = ++loadVersion, bbox = map.bounds().join(",");
   try {
     const response = await fetch("/api/crosswalks?bbox=" + encodeURIComponent(bbox), { cache: "no-store" });
     if (!response.ok) throw Error();
@@ -117,7 +93,7 @@ async function loadViewport(){
     document.getElementById("map-note").textContent = data.crosswalks.length
       ? "서울시 지원 횡단보도 " + data.crosswalks.length + "곳 · 핀을 눌러 선택하세요"
       : "현재 화면에 지원 횡단보도가 없습니다. 신호 조회는 서울시 내 지원 지점에서 제공됩니다.";
-  } catch { document.getElementById("map-note").textContent = "위치 목록을 불러오지 못했습니다. 지도를 다시 움직여 주세요."; }
+  } catch { if (version === loadVersion) document.getElementById("map-note").textContent = "위치 목록을 불러오지 못했습니다. 지도를 다시 움직여 주세요."; }
 }
 async function loadSaved(){
   try {
@@ -125,7 +101,7 @@ async function loadSaved(){
     if (!response.ok) throw Error();
     const data = await response.json();
     for (const item of data.crosswalks) { catalog.set(item.id, item); saved.add(item.id); addCard(item.id); }
-    updateSaveButtons();
+    updateSaveButtons(); renderMarkers();
   } catch { document.getElementById("crosswalk-message").textContent = "등록한 횡단보도를 불러오지 못했습니다."; }
 }
 function clock(){
@@ -160,14 +136,18 @@ async function refresh(){
 }
 check.addEventListener("click", refresh);
 resetSignal(); setInterval(clock, 250);
-fetch("/api/config", { cache: "no-store" }).then(response => response.json()).then(data => { serverKey = !!data.serverKeyConfigured; resetSignal(); }).catch(() => {});
 loadSaved();
-if (window.L) {
-  map = L.map("map", { zoomControl: true, scrollWheelZoom: false }).setView([37.6096353,127.0779762], 16);
-  document.querySelectorAll("[data-map-lat]").forEach(button => button.addEventListener("click", () => {
-    map.setView([Number(button.dataset.mapLat), Number(button.dataset.mapLon)], 18);
-  }));
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
-  layer = L.layerGroup().addTo(map); map.on("moveend", loadViewport); loadViewport();
-} else document.getElementById("map").textContent = "지도를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+fetch("/api/config", { cache: "no-store" }).then(response => { if(!response.ok)throw Error();return response.json(); }).then(async data => {
+  serverKey = !!data.serverKeyConfigured; resetSignal();
+  const maps = await window.PedestrianMap.load(data.kakaoMapJsKey);
+  map = window.PedestrianMap.create(maps, document.getElementById("map"));
+  document.querySelectorAll("[data-map-lat]").forEach(button => {button.disabled=false;button.addEventListener("click", () => {
+    map.moveTo({latitude:Number(button.dataset.mapLat),longitude:Number(button.dataset.mapLon)});
+  });});
+  map.onIdle(loadViewport); loadViewport();
+}).catch(error => {
+  document.getElementById("map").textContent = error.message || "지도 설정을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
+  document.getElementById("map").classList.add("map-error");
+  document.getElementById("map-note").hidden = true;
+});
 })();`;

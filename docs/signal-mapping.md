@@ -46,15 +46,15 @@
 
 ## 실행·검토
 
-Node 22.12 이상에서 실행한다. API 키가 필요 없고 상위 신호 API를 호출하지 않는다.
+Node 22.12 이상에서 실행한다. 후보 계산에는 API 키가 필요 없고 상위 신호 API를 호출하지 않는다. 배경지도에는 별도 카카오 JavaScript 키가 필요하다. [카카오맵 설정](kakao-map.md)을 참고한다.
 
 ```sh
 node scripts/catalog-candidates.mjs "횡단보도.csv" "교차로.csv" data-work/seoul-candidates.json
 node scripts/map-signal-directions.mjs data-work/seoul-candidates.json "신호연결.csv" data-work/seoul-mapping.json
-node scripts/review-signal-mapping.mjs data-work/seoul-mapping.json
+node scripts/review-signal-mapping.mjs data-work/seoul-mapping.json "카카오JavaScript키파일.txt"
 ```
 
-`http://127.0.0.1:4174`에서 분류·주소·시설·교차로 검색으로 검토한다. 파란 점은 시설, 주황 점은 근접 교차로, 회색은 주변 시설이다. 점선은 계산 방위선이며 실제 횡단 구간 선이 아니다. 배경은 OpenStreetMap이며 최신 시설·횡단 구간이 모두 표현된다고 보장하지 않는다. 배경 타일과 Leaflet CDN 로딩에는 인터넷이 필요하다.
+`http://127.0.0.1:4174`에서 분류·주소·시설·교차로 검색으로 검토한다. 파란 점은 시설, 주황 점은 근접 교차로, 회색은 주변 시설이다. 점선은 계산 방위선이며 실제 횡단 구간 선이 아니다. 배경은 카카오맵이며 최신 시설·횡단 구간이 모두 표현된다고 보장하지 않는다. SDK와 배경지도 로딩에는 인터넷이 필요하다. 키 누락·도메인 불일치 등으로 지도가 열리지 않으면 지도상 방향 일치 기록은 사용할 수 없고 후보 조회·보류 기록·내려받기는 유지된다.
 
 지도상 방향 일치·추가 확인 필요를 브라우저에 기록하고 JSON으로 내려받을 수 있다. 기록은 원본 후보·신호연결 파일 해시에 묶인다. 실시간 확인 상태는 별도로 `liveSignalChecked: false`로 남긴다. 브라우저 저장은 백업이 아니므로 검토 후 파일을 내려받는다.
 
