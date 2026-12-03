@@ -10,7 +10,9 @@ import { parseSeoulSignal } from "./signal-response.js";
 
 const escapeHtml = value => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const areas = [...new Map(crosswalks.map(item => [item.intersectionId, item])).values()];
-const areaButtons = areas.map(item => `<button class="clear" type="button" disabled data-map-lat="${item.latitude}" data-map-lon="${item.longitude}">${escapeHtml(item.name.replace(/ [북동서남]{1,2}측 횡단보도$/, ""))}</button>`).join(" ");
+const areaName = item => (item.district ? item.district+" · " : "") + item.name.replace(/ [북동서남]{1,2}측 횡단보도$/, "");
+const areaButtons = areas.slice(0,5).map(item => `<button class="clear" type="button" disabled data-map-lat="${item.latitude}" data-map-lon="${item.longitude}">${escapeHtml(areaName(item))}</button>`).join(" ");
+const areaOptions = areas.map(item => `<option value="${item.id}" data-map-lat="${item.latitude}" data-map-lon="${item.longitude}">${escapeHtml(areaName(item))}</option>`).join("");
 
 const page = `<!doctype html>
 <html lang="ko">
@@ -33,6 +35,7 @@ const page = `<!doctype html>
 <p class="intro">지도나 목록에서 횡단보도를 선택한 뒤 신호 확인 버튼을 누르세요. 버튼을 누를 때만 서울시 데이터를 조회합니다.</p>
 <div class="route"><b>현재 지원 범위</b><i>·</i>서울 내 지도에 표시된 횡단보도</div>
 <nav aria-label="지원 위치로 이동" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${areaButtons}</nav>
+<label for="map-area" style="display:block;margin-bottom:12px;font-size:14px">지원 위치 찾기 <select id="map-area" disabled style="font:inherit;max-width:100%;padding:9px;border:1px solid #cbd9ca;border-radius:9px;background:white"><option value="">지역·교차로를 선택하세요</option>${areaOptions}</select></label>
 <div class="mapwrap"><div id="map" aria-label="지원하는 횡단보도 위치 지도"></div><div class="mapnote" id="map-note">지원 위치 안내 · 실제 보행 경로는 현장에서 확인</div></div>
 <div class="heading"><h2>선택한 횡단보도</h2><small>핀을 눌러 추가</small></div>
 <p class="intro" id="crosswalk-empty">지도에서 핀을 누르면 횡단보도 카드가 여기에 표시됩니다.</p>

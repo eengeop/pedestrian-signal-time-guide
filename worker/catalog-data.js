@@ -1,3 +1,5 @@
+import {expandReviewedBatches} from "./catalog-batch.js";
+import {reviewedSeoulBatches} from "./catalog-reviewed-batches.js";
 // Only reviewed records belong here. Generated proximity candidates stay in data-work/.
 export const catalogRecords = [
   {
@@ -243,4 +245,104 @@ export const catalogRecords = [
       }
     }
   },
+  {
+    "id": "hongdae-northeast",
+    "name": "홍대입구역 북동측 횡단보도",
+    "regionCode": "11",
+    "provider": "seoul",
+    "facilityId": "06-0000031773",
+    "latitude": 37.55526803,
+    "longitude": 126.9216879,
+    "coordinatePrecision": "crosswalk",
+    "intersectionId": "3633",
+    "direction": "양화로를 건너는 북동측 횡단보도",
+    "signalDirection": "se",
+    "status": "approved",
+    "locationSource": "https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do",
+    "verification": {
+      "checkedOn": "2026-12-02",
+      "checkedBy": "개발 검토(에이전트)",
+      "method": "rule-map-review",
+      "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/28",
+      "mapSource": "https://www.openstreetmap.org/#map=18/37.55526803/126.9216879",
+      "roadReview": "남동쪽 홍익로에서 북서쪽으로 직진하는 차량 오른쪽인 북동측 양화로 횡단에 그룹 60/se 적용. 방사각 추정 st는 경계에 걸렸으며 실제 도로 방향으로 보정.",
+      "note": "공식 시설 좌표·지도 도로 구조·공식 오른쪽 보행 그룹 규칙 대조. 경계·중복 경고를 지도에서 검토하고 22:18의 동일 교차로 응답 재사용. 현장 육안·사진·양 끝점 측량 없음.",
+      "signalCheck": {
+        "checkedAt": "2026-12-02T13:18:24.277Z",
+        "state": "stop-And-Remain",
+        "remainingTenths": 941,
+        "transmittedAt": 1796217501437,
+        "payloadSha256": "71662b4321f00ff574f705738fb9435697557b81e1b0aa42147b9fb783b24511",
+        "quotaUsed": 7,
+        "upstreamCalls": 1
+      }
+    }
+  },
+  {
+    "id": "hongdae-northwest",
+    "name": "홍대입구역 북서측 횡단보도",
+    "regionCode": "11",
+    "provider": "seoul",
+    "facilityId": "06-0000031772",
+    "latitude": 37.55528771,
+    "longitude": 126.9213831,
+    "coordinatePrecision": "crosswalk",
+    "intersectionId": "3633",
+    "direction": "월드컵북로를 건너는 북서측 횡단보도",
+    "signalDirection": "ne",
+    "status": "approved",
+    "locationSource": "https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do",
+    "verification": {
+      "checkedOn": "2026-12-02",
+      "checkedBy": "개발 검토(에이전트)",
+      "method": "rule-map-review",
+      "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/28",
+      "mapSource": "https://www.openstreetmap.org/#map=18/37.55528771/126.9213831",
+      "roadReview": "북동쪽 양화로에서 남서쪽으로 직진하는 차량 오른쪽인 북서측 시설에 그룹 50/ne 적용. 경계 근접으로 보류됐지만 지도 구조로 대조.",
+      "note": "공식 시설 좌표·지도 도로 구조·공식 오른쪽 보행 그룹 규칙 대조. 경계·중복 경고를 지도에서 검토하고 22:18의 동일 교차로 응답 재사용. 현장 육안·사진·양 끝점 측량 없음.",
+      "signalCheck": {
+        "checkedAt": "2026-12-02T13:18:24.277Z",
+        "state": "stop-And-Remain",
+        "remainingTenths": 281,
+        "transmittedAt": 1796217501437,
+        "payloadSha256": "71662b4321f00ff574f705738fb9435697557b81e1b0aa42147b9fb783b24511",
+        "quotaUsed": 7,
+        "upstreamCalls": 1
+      }
+    }
+  },
+  {
+    "id": "hongdae-southeast",
+    "name": "홍대입구역 남동측 횡단보도",
+    "regionCode": "11",
+    "provider": "seoul",
+    "facilityId": "06-0000002853",
+    "latitude": 37.55495932,
+    "longitude": 126.9217446,
+    "coordinatePrecision": "crosswalk",
+    "intersectionId": "3633",
+    "direction": "홍익로를 건너는 남동측 횡단보도",
+    "signalDirection": "sw",
+    "status": "approved",
+    "locationSource": "https://data.seoul.go.kr/dataList/OA-22906/S/1/datasetView.do",
+    "verification": {
+      "checkedOn": "2026-12-02",
+      "checkedBy": "개발 검토(에이전트)",
+      "method": "rule-map-review",
+      "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/28",
+      "mapSource": "https://www.openstreetmap.org/#map=18/37.55495932/126.9217446",
+      "roadReview": "남서쪽 양화로에서 북동쪽으로 직진하는 차량 오른쪽인 남동측 시설에 그룹 70/sw 적용. 멀리 떨어진 별도 시설 06-0000001133은 제외.",
+      "note": "공식 시설 좌표·지도 도로 구조·공식 오른쪽 보행 그룹 규칙 대조. 경계·중복 경고를 지도에서 검토하고 22:18의 동일 교차로 응답 재사용. 현장 육안·사진·양 끝점 측량 없음.",
+      "signalCheck": {
+        "checkedAt": "2026-12-02T13:18:24.277Z",
+        "state": "stop-And-Remain",
+        "remainingTenths": 281,
+        "transmittedAt": 1796217501437,
+        "payloadSha256": "71662b4321f00ff574f705738fb9435697557b81e1b0aa42147b9fb783b24511",
+        "quotaUsed": 7,
+        "upstreamCalls": 1
+      }
+    }
+  },
+  ...expandReviewedBatches(reviewedSeoulBatches),
 ];

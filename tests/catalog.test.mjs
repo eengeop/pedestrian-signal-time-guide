@@ -62,15 +62,19 @@ test("지원 지점은 지정 교차로·보행 필드로만 수동 조회하고
     requests++;
     const id = new URL(url).searchParams.get("itstId");
     return Response.json({ itstId: id, trsmUtcTime: Date.now(),
+      ntPdsgStatNm: "stop-And-Remain", ntPdsgRmdrCs: 801,
       etPdsgStatNm: "stop-And-Remain", etPdsgRmdrCs: 101,
       stPdsgStatNm: "stop-And-Remain", stPdsgRmdrCs: 202,
       wtPdsgStatNm: "stop-And-Remain", wtPdsgRmdrCs: 303,
       swPdsgStatNm: "stop-And-Remain", swPdsgRmdrCs: 404,
-      nwPdsgStatNm: "stop-And-Remain", nwPdsgRmdrCs: 505 });
+      nwPdsgStatNm: "stop-And-Remain", nwPdsgRmdrCs: 505,
+      nePdsgStatNm: "stop-And-Remain", nePdsgRmdrCs: 606,
+      sePdsgStatNm: "stop-And-Remain", sePdsgRmdrCs: 707 });
   };
   try {
-    for (const [id, expected] of [["hakdong-north",101],["hakdong-east",202],["hakdong-south",303],["gwanghwamun-south",303],
-      ["hongdae-southwest",505],["wangsimni-southeast",404],["wangsimni-southwest",505]]) {
+    const values={nt:801,et:101,st:202,wt:303,sw:404,nw:505,ne:606,se:707};
+    for (const crossing of crosswalks) {
+      const id=crossing.id, expected=values[crossing.signalDirection];
       const before = requests;
       const response = await worker.fetch(new Request("https://signals.example/api/signal?signal=" + id, {
         headers: { cookie: "__Host-pedestrian_session=" + "a".repeat(64) },

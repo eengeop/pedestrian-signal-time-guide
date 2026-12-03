@@ -45,7 +45,7 @@ export function compileCatalog(records) {
     }
     if (item.regionCode !== "11" || item.provider !== "seoul") continue;
     const { id, name, latitude, longitude, regionCode, provider, intersectionId, direction, signalDirection, coordinatePrecision } = item;
-    supported.push(Object.freeze({ id, name, latitude, longitude, regionCode, provider, intersectionId,
+    supported.push(Object.freeze({ id, name, latitude, longitude, regionCode, provider, intersectionId, district:item.district || null,
       direction, signalDirection, coordinatePrecision, verificationMethod: review.method, verified: true }));
   }
   return Object.freeze(supported);

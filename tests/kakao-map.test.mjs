@@ -119,6 +119,10 @@ async function appHarness(mapAvailable){
 }
 test("지도 이동·핀·클러스터·등록은 신호를 조회하지 않고 버튼 연속 클릭은 1회만 조회",async()=>{
   const app=await appHarness(true);
+  const areaSelect=app.elements.get("map-area");
+  areaSelect.selectedOptions=[{dataset:{mapLat:"37.60159",mapLon:"127.079458"}}];
+  areaSelect.events.change();await app.flush();
+  assert.equal(app.moves.at(-1).item.latitude,37.60159);
   app.area.events.click();app.callbacks.select("mega");app.callbacks.expand(["mega"]);await app.flush();
   assert.equal(app.moves.at(-1).item.id,"mega");assert.equal(app.moves.at(-1).level,1);
   const card=app.elements.get("crosswalk-cards").children[0], save=card.children[2].children[1];
