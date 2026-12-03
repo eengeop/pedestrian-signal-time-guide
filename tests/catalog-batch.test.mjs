@@ -4,6 +4,7 @@ import {reviewedSeoulBatches} from "../worker/catalog-reviewed-batches.js";
 import {expandReviewedBatches} from "../worker/catalog-batch.js";
 import {compileCatalog} from "../worker/catalog.js";
 import {importReviewedCrosswalks} from "../scripts/import-reviewed-crosswalks.mjs";
+import {readFile} from "node:fs/promises";
 
 function fixture(){
   const batch=structuredClone(reviewedSeoulBatches[0]);
@@ -17,11 +18,11 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
-test("검토 묶음은 22개 교차로·84개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
+test("검토 묶음은 40개 교차로·156개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
-  assert.equal(reviewedSeoulBatches.length,22);assert.equal(compiled.length,84);
-  assert.equal(new Set(records.map(c=>c.facilityId)).size,84);
-  assert.ok(!records.some(c=>["216","2484","1071"].includes(c.intersectionId)));
+  assert.equal(reviewedSeoulBatches.length,40);assert.equal(compiled.length,156);
+  assert.equal(new Set(records.map(c=>c.facilityId)).size,156);
+  assert.ok(!records.some(c=>["216","2484","1071","3352","131"].includes(c.intersectionId)));
   assert.ok(!records.some(c=>c.facilityId==="06-0000012770"));
   assert.ok(compiled.every(c=>c.verificationMethod==="rule-map-review"));
 });
@@ -30,6 +31,19 @@ test("묶음의 같은 시설·방향 중복과 미승인·근거 누락은 빌�
   for(const patch of [{status:"held"},{roadReview:""},{observedFields:{}}])assert.throws(()=>expandReviewedBatches([{...source(),...patch}]));
   const duplicate=source();duplicate.crossings.push({...duplicate.crossings[0]});assert.throws(()=>expandReviewedBatches([duplicate]));
   const broken=source();broken.signalCheck.payloadSha256="";assert.throws(()=>compileCatalog(expandReviewedBatches([broken])));
+});
+
+test("12월 4일 지원 추가분은 명시적 지도 승인 72곳과 일치하고 보류 시설은 제외",async()=>{
+  const review=JSON.parse(await readFile(new URL('../catalog-reviews/2026-12-04.json',import.meta.url),'utf8'));
+  const expected=review.intersections.filter(c=>c.status==='approved').flatMap(c=>c.facilityIds).sort();
+  const batches=reviewedSeoulBatches.filter(b=>b.checkedOn==='2026-12-04');
+  const records=expandReviewedBatches(batches);
+  assert.equal(expected.length,72);
+  assert.deepEqual(records.map(c=>c.facilityId).sort(),expected);
+  const held=review.intersections.filter(c=>c.status==='held').flatMap(c=>c.facilityIds);
+  assert.ok(!records.some(c=>held.includes(c.facilityId)));
+  assert.ok(batches.every(b=>b.signalCheck.quotaDay==='2026-12-04'&&b.signalCheck.upstreamCalls===1));
+  assert.equal(new Set(batches.map(b=>b.signalCheck.quotaUsed)).size,18);
 });
 test("오프라인 가져오기는 지도 검토와 원본 해시·API 제공 근거를 결합하고 보류는 출력하지 않음",()=>{
   const f=fixture();const result=importReviewedCrosswalks(f.mapping,f.review,[f.check],[],f.now);

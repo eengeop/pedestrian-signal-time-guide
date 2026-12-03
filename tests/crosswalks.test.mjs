@@ -22,12 +22,15 @@ test("지도 범위에 있는 검증된 지점만 반환", async () => {
   const request = bounds => new Request(`https://signals.example/api/crosswalks?bbox=${bounds}`);
   const nearby = await handleCrosswalks(request("37.609,127.077,37.610,127.079"));
   assert.deepEqual((await nearby.json()).crosswalks.map(item => item.id), ["mega"]);
-  assert.deepEqual((await (await handleCrosswalks(request("37.50,127.07,37.52,127.09"))).json()).crosswalks, []);
+  const jamsil=(await (await handleCrosswalks(request("37.50,127.07,37.52,127.09"))).json()).crosswalks;
+  assert.equal(jamsil.length,4);
+  assert.ok(jamsil.every(c=>c.intersectionId==="1980"));
+  assert.deepEqual((await (await handleCrosswalks(request("35.1,129.0,35.2,129.1"))).json()).crosswalks, []);
   const nationwide = await handleCrosswalks(request("33,124,39,132"));
   assert.equal(nationwide.status, 200);
   const all=(await nationwide.json()).crosswalks;
-  assert.equal(all.length,95);
-  assert.equal(all.filter(c=>c.id.startsWith("seoul-")).length,84);
+  assert.equal(all.length,167);
+  assert.equal(all.filter(c=>c.id.startsWith("seoul-")).length,156);
   assert.equal(new Set(all.map(c=>c.district).filter(Boolean)).size,22);
   assert.ok(all.some(c=>c.id==="hongdae-northeast"));
   const junghwa=(await (await handleCrosswalks(request("37.601,127.079,37.602,127.080"))).json()).crosswalks;
