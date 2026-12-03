@@ -66,11 +66,14 @@ test("지원 지점은 지정 교차로·보행 필드로만 수동 조회하고
       stPdsgStatNm: "stop-And-Remain", stPdsgRmdrCs: 202,
       wtPdsgStatNm: "stop-And-Remain", wtPdsgRmdrCs: 303,
       swPdsgStatNm: "stop-And-Remain", swPdsgRmdrCs: 404,
-      nwPdsgStatNm: "stop-And-Remain", nwPdsgRmdrCs: 505 });
+      nwPdsgStatNm: "stop-And-Remain", nwPdsgRmdrCs: 505,
+      nePdsgStatNm: "stop-And-Remain", nePdsgRmdrCs: 606,
+      sePdsgStatNm: "stop-And-Remain", sePdsgRmdrCs: 707 });
   };
   try {
     for (const [id, expected] of [["hakdong-north",101],["hakdong-east",202],["hakdong-south",303],["gwanghwamun-south",303],
-      ["hongdae-southwest",505],["wangsimni-southeast",404],["wangsimni-southwest",505]]) {
+      ["hongdae-southwest",505],["wangsimni-southeast",404],["wangsimni-southwest",505],
+      ["hongdae-northeast",707],["hongdae-northwest",606],["hongdae-southeast",404]]) {
       const before = requests;
       const response = await worker.fetch(new Request("https://signals.example/api/signal?signal=" + id, {
         headers: { cookie: "__Host-pedestrian_session=" + "a".repeat(64) },
