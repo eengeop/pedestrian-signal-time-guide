@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { runChecks } from "../scripts/check-seoul-coverage.mjs";
+import { runChecks, reviewedRefreshIds } from "../scripts/check-seoul-coverage.mjs";
+
+test("명시적 지도 검토 재확인은 보류·최신·오늘 시도한 교차로를 제외",()=>{
+  const now=Date.parse("2026-12-03T14:00:00Z"),review={intersections:[{intersectionId:"1",status:"approved"},{intersectionId:"2",status:"held"},{intersectionId:"3",status:"approved"},{intersectionId:"4",status:"approved"}]};
+  const checks=new Map([["1",{checkedAt:"2026-12-02T13:00:00Z"}],["3",{checkedAt:"2026-12-03T13:00:00Z"}],["4",{checkedAt:"2026-12-02T13:00:00Z"}]]);
+  assert.deepEqual(reviewedRefreshIds(review,checks,{"2026-12-03:4":"attempted"},"2026-12-03",now),["1"]);
+});
 
 test("운영 누계 800회에서 중단하고 동일 교차로·실패 요청을 자동 재시도하지 않음", async () => {
   let used = 798, called = [], attempted = [], saved = [];

@@ -1,3 +1,5 @@
+import {expandReviewedBatches} from "./catalog-batch.js";
+import {reviewedSeoulBatches} from "./catalog-reviewed-batches.js";
 // Only reviewed records belong here. Generated proximity candidates stay in data-work/.
 export const catalogRecords = [
   {
@@ -342,4 +344,5 @@ export const catalogRecords = [
       }
     }
   },
+  ...expandReviewedBatches(reviewedSeoulBatches),
 ];

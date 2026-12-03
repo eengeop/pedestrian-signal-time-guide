@@ -14,6 +14,8 @@ await copyFile(resolve(root, "worker/guide.js"), resolve(dist, "server/guide.js"
 await copyFile(resolve(root, "worker/crosswalks.js"), resolve(dist, "server/crosswalks.js"));
 await copyFile(resolve(root, "worker/catalog.js"), resolve(dist, "server/catalog.js"));
 await copyFile(resolve(root, "worker/catalog-data.js"), resolve(dist, "server/catalog-data.js"));
+await copyFile(resolve(root, "worker/catalog-batch.js"), resolve(dist, "server/catalog-batch.js"));
+await copyFile(resolve(root, "worker/catalog-reviewed-batches.js"), resolve(dist, "server/catalog-reviewed-batches.js"));
 await copyFile(resolve(root, "worker/app-client.js"), resolve(dist, "server/app-client.js"));
 await copyFile(resolve(root, "worker/map-client.js"), resolve(dist, "server/map-client.js"));
 await copyFile(resolve(root, "worker/quota.js"), resolve(dist, "server/quota.js"));

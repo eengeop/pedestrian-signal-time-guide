@@ -141,9 +141,14 @@ fetch("/api/config", { cache: "no-store" }).then(response => { if(!response.ok)t
   serverKey = !!data.serverKeyConfigured; resetSignal();
   const maps = await window.PedestrianMap.load(data.kakaoMapJsKey);
   map = window.PedestrianMap.create(maps, document.getElementById("map"));
-  document.querySelectorAll("[data-map-lat]").forEach(button => {button.disabled=false;button.addEventListener("click", () => {
+  document.querySelectorAll("button[data-map-lat]").forEach(button => {button.disabled=false;button.addEventListener("click", () => {
     map.moveTo({latitude:Number(button.dataset.mapLat),longitude:Number(button.dataset.mapLon)});
   });});
+  const areaSelect=document.getElementById("map-area"); areaSelect.disabled=false;
+  areaSelect.addEventListener("change",()=>{
+    const option=areaSelect.selectedOptions[0];
+    if(option?.dataset.mapLat)map.moveTo({latitude:Number(option.dataset.mapLat),longitude:Number(option.dataset.mapLon)});
+  });
   map.onIdle(loadViewport); loadViewport();
 }).catch(error => {
   document.getElementById("map").textContent = error.message || "지도 설정을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";

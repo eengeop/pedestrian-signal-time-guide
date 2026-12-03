@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node tests/auth.test.mjs && node tests/guide.test.mjs && node tests/crosswalks.test.mjs && node tests/quota.test.mjs && node tests/signal-response.test.mjs && node tests/catalog-candidates.test.mjs && node tests/catalog.test.mjs && node tests/signal-mapping.test.mjs && node tests/kakao-map.test.mjs && node tests/seoul-coverage-plan.test.mjs && node tests/seoul-coverage-check.test.mjs",
+    "test": "node tests/auth.test.mjs && node tests/guide.test.mjs && node tests/crosswalks.test.mjs && node tests/quota.test.mjs && node tests/signal-response.test.mjs && node tests/catalog-candidates.test.mjs && node tests/catalog.test.mjs && node tests/signal-mapping.test.mjs && node tests/kakao-map.test.mjs && node tests/seoul-coverage-plan.test.mjs && node tests/seoul-coverage-check.test.mjs && node tests/catalog-batch.test.mjs",
     "check": "npm test && npm run build && npm run validate",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

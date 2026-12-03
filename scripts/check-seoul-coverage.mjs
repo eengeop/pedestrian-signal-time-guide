@@ -8,6 +8,10 @@ import { koreaDate } from "../worker/guide.js";
 import { parseSeoulSignal } from "../worker/signal-response.js";
 
 export const REVIEW_STOP = 800;
+export function reviewedRefreshIds(review, checks, attempts, day, now = Date.now()) {
+  return [...new Set(review.intersections.filter(it => it.status === "approved").map(it => it.intersectionId))]
+    .filter(id => !attempts[day + ":" + id] && (!checks.has(id) || now - Date.parse(checks.get(id).checkedAt) > 86400000));
+}
 // Reservations are conservative: an interrupted block is not refunded.
 export async function runChecks(ids, { reserve, check, saveAttempt, saveResult, day, progress = () => {} }) {
   const initialDay = day(); let done = 0;
@@ -33,18 +37,25 @@ export async function runChecks(ids, { reserve, check, saveAttempt, saveResult, 
 
 async function main() {
   const [planPath, keyPath, mode] = process.argv.slice(2);
+  const refresh = process.argv.includes("--refresh-reviewed");
   if (!planPath) throw Error("사용법: node scripts/check-seoul-coverage.mjs <계획.json> [키파일 --execute]");
   const plan = JSON.parse(await readFile(planPath, "utf8"));
-  const ids = plan.intersections.filter(it => !it.checkedAt).map(it => it.intersectionId);
+  const checks = new Map();
+  if (refresh) for (const entry of plan.intersections.filter(it => it.status === "approved")) {
+    if(!/^\d{1,5}$/.test(entry.intersectionId||""))throw Error("잘못된 교차로 ID입니다.");
+    try { checks.set(entry.intersectionId, JSON.parse(await readFile(resolve("data-work", "signal-"+entry.intersectionId+".json"),"utf8"))); }
+    catch(error) { if(error.code !== "ENOENT") throw Error("기존 관측을 읽지 못해 재확인을 중단합니다."); }
+  }
+  const ids = refresh ? reviewedRefreshIds(plan,checks,{},koreaDate()) : plan.intersections.filter(it => !it.checkedAt).map(it => it.intersectionId);
   if (mode !== "--execute") { console.log(JSON.stringify({ mode: "dry-run", pending: new Set(ids).size, stopAt: REVIEW_STOP })); return; }
   if (!keyPath) throw Error("키 파일 경로가 필요합니다.");
   const key = (await readFile(keyPath, "utf8")).replace(/^\uFEFF/, "").trim();
   if (!key || key.length > 512 || /\s/.test(key)) throw Error("키 파일 형식 오류. 값은 출력하지 않습니다.");
-  const journalPath = resolve("data-work/seoul-check-attempts.json");
+  const journalPath = resolve(refresh ? "data-work/seoul-reviewed-refresh-attempts.json" : "data-work/seoul-check-attempts.json");
   let attempts = {};
   try { attempts = JSON.parse(await readFile(journalPath, "utf8")); }
   catch (error) { if (error.code !== "ENOENT") throw Error("시도 기록을 읽지 못해 실행을 중단합니다."); }
-  const pending = ids.filter(id => !attempts[id]);
+  const pending = ids.filter(id => !attempts[refresh ? koreaDate()+":"+id : id]);
   console.log(JSON.stringify({ pending: pending.length, skippedAttempts: ids.length - pending.length, stopAt: REVIEW_STOP }));
   const run = promisify(execFile);
   const reserve = async size => {
@@ -74,7 +85,7 @@ async function main() {
       payloadSha256: createHash("sha256").update(JSON.stringify(payload)).digest("hex"), directions };
   };
   const result = await runChecks(pending, { reserve, check, day: () => koreaDate(),
-    saveAttempt: async id => { attempts[id] = new Date().toISOString(); await writeFile(journalPath, JSON.stringify(attempts, null, 2) + "\n"); },
+    saveAttempt: async id => { attempts[refresh ? koreaDate()+":"+id : id] = new Date().toISOString(); await writeFile(journalPath, JSON.stringify(attempts, null, 2) + "\n"); },
     saveResult: (id, result) => writeFile(resolve("data-work", `signal-${id}.json`), JSON.stringify(result, null, 2) + "\n"),
     progress: result => { if (result.done % 20 === 0) console.log(JSON.stringify(result)); } });
   console.log(JSON.stringify(result));
