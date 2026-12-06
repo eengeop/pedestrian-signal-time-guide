@@ -28,10 +28,20 @@ export function compileCatalog(records) {
       || !Number.isFinite(item.longitude) || item.longitude < -180 || item.longitude > 180
       || !["intersection", "crosswalk"].includes(item.coordinatePrecision)
       || !review || !validDate(review.checkedOn) || !text(review.checkedBy) || !text(review.note)
-      || !["user-report", "official-mapping", "field-record", "rule-map-review"].includes(review.method) || !url(review.reference)) {
+      || !["user-report", "official-mapping", "field-record", "rule-map-review", "single-map-review"].includes(review.method) || !url(review.reference)) {
       throw Error(`공개할 검수 근거·위치·보행 방향이 불완전합니다: ${item.id}`);
     }
-    if (review.method === "rule-map-review") {
+    if (review.method === "single-map-review") {
+      const single=review.standaloneEvidence;
+      if (!single || single.candidateFacilityCount!==1
+        || !Number.isFinite(single.centerDistanceMeters) || single.centerDistanceMeters<0 || single.centerDistanceMeters>=10
+        || !Array.isArray(single.providedDirections) || single.providedDirections.length!==1 || single.providedDirections[0]!==item.signalDirection
+        || !DIRECTIONS.has(single.originalSuggestedDirection)
+        || !Array.isArray(single.originalReasons) || !single.originalReasons.includes('near-center')
+        || single.originalReasons.some(reason=>!['near-center','sector-boundary','no-straight-group'].includes(reason)))
+        throw Error(`단일 시설·제어기·유일 보행 필드 대조 근거가 불완전합니다: ${item.id}`);
+    }
+    if (["rule-map-review","single-map-review"].includes(review.method)) {
       const evidence = review.signalCheck;
       if (!text(item.facilityId) || !url(review.mapSource) || !text(review.roadReview)
         || !evidence || !/^\d{4}-\d{2}-\d{2}T/.test(evidence.checkedAt)

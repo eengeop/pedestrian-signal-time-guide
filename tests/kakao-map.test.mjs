@@ -99,12 +99,12 @@ test("SDK 초기화 완료를 기다리고 무응답 제한 후 도착한 콜백
   }
 });
 
-async function appHarness(mapAvailable){
+async function appHarness(mapAvailable,verificationMethod){
   const elements=new Map(), doc=document(), requests=[], callbacks={}, moves=[];
   doc.getElementById=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
   const area=new Element();area.dataset={mapLat:"35.18",mapLon:"129.07"};area.disabled=true;
   doc.querySelectorAll=()=>[area];
-  const crossing={...item("mega"),direction:"보행",coordinatePrecision:"facility"};
+  const crossing={...item("mega"),direction:"보행",coordinatePrecision:"facility",verificationMethod};
   const map={bounds:()=>[37,126,38,128],onIdle:fn=>{callbacks.idle=fn;},moveTo:(item,level)=>{moves.push({item,level});callbacks.idle();},renderPins:(items,selected,onSelect,onExpand)=>{callbacks.select=onSelect;callbacks.expand=onExpand;}};
   const context=vm.createContext({document:doc,window:{PedestrianMap:{load:async()=>{if(!mapAvailable)throw Error("지도 로딩 실패");return {};},create:()=>map}},
     localStorage:{removeItem(){}},setInterval(){},fetch:async(url,options)=>{
@@ -138,6 +138,13 @@ test("지도 로딩 실패 시에도 저장된 횡단보도 선택과 수동 신
   const card=app.elements.get("crosswalk-cards").children[0];card.children[2].children[0].events.click();
   await app.elements.get("check").events.click();
   assert.equal(app.requests.filter(r=>r.url.startsWith("/api/signal")).length,1);
+});
+test("단일 시설 카드도 지도·제공 대조와 현장 육안 검증 전 안내를 표시",async()=>{
+  const app=await appHarness(true,'single-map-review');
+  const card=app.elements.get('crosswalk-cards').children[0];
+  assert.match(card.children[1].textContent,/단일 시설·제어기 위치와 지도·데이터 제공 확인/);
+  assert.match(card.children[1].textContent,/현장 육안 검증 전/);
+  assert.equal(app.requests.filter(r=>r.url.startsWith('/api/signal')).length,0);
 });
 test("공개 지도 키만 설정에 반환하고 서울 키·인증 비밀값은 노출하지 않음",async()=>{
   const DB={prepare(){return {bind(){return {first:async()=>({id:"test-member"})};}};}};

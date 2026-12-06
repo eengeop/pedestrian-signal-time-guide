@@ -62,6 +62,7 @@ function addCard(id){
     ? "서울시 실시간 신호 · 핀은 교차로 기준 위치입니다. 실제 횡단보도 위치를 확인하세요."
     : "서울시 실시간 신호 · " + item.direction;
   if (item.verificationMethod === "rule-map-review") sub.textContent += " · 공식 규칙·지도 대조 및 데이터 제공 확인. 현장 육안 검증 전입니다.";
+  if (item.verificationMethod === "single-map-review") sub.textContent += " · 단일 시설·제어기 위치와 지도·데이터 제공 확인. 현장 육안 검증 전입니다.";
   const actions = document.createElement("div"); actions.className = "crosswalk-actions";
   const chooseButton = document.createElement("button"); chooseButton.type = "button"; chooseButton.textContent = "이 횡단보도 선택"; chooseButton.addEventListener("click", () => choose(id));
   const saveButton = document.createElement("button"); saveButton.type = "button"; saveButton.textContent = saved.has(id) ? "등록 해제" : "내 횡단보도로 등록";
