@@ -1,4 +1,4 @@
-// Reviewed source records: catalog-reviews/2026-12-03.json (#37), 2026-12-04.json (#39), 2026-12-06-three-directions*.json (#45, #47), 2026-12-06-two-directions*.json (#49, #51).
+// Reviewed source records: catalog-reviews/2026-12-03.json (#37), 2026-12-04.json (#39), 2026-12-06-three-directions*.json (#45, #47), 2026-12-06-two-directions*.json (#49, #51), 2026-12-07-diagonal-directions.json (#55).
 // Coordinates and observed fields were checked before committing; no live API work occurs here.
 export const reviewedSeoulBatches = [
   {
@@ -9381,6 +9381,908 @@ export const reviewedSeoulBatches = [
         "latitude": 37.57754224,
         "longitude": 127.030472,
         "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2132",
+    "name": "석촌호수",
+    "district": "송파구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98,37.5087225,127.1039715",
+    "roadReview": "송파대로와 석촌호수로의 비스듬한 정형 교차부에서 네 주 횡단 표시를 대조했다. 북서·남동 방향 송파대로와 북동·남서 방향 석촌호수로의 진입축을 공식 구간에 대조해 nw·se·sw·ne 필드를 확인했으며 지하철 출입 통로와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.216Z",
+      "payloadSha256": "1359d470e8a54a261241a869ebb4c9a8fdc3c4c281e488d106f07077bb3682ec",
+      "quotaUsed": 1,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nw": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 172,
+        "transmittedAt": 1796576884993
+      },
+      "se": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 172,
+        "transmittedAt": 1796576884993
+      },
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 502,
+        "transmittedAt": 1796576884993
+      },
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 992,
+        "transmittedAt": 1796576884993
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000002889",
+        "latitude": 37.50847326,
+        "longitude": 127.1037357,
+        "signalDirection": "nw"
+      },
+      {
+        "facilityId": "06-0000008579",
+        "latitude": 37.50889369,
+        "longitude": 127.104245,
+        "signalDirection": "se"
+      },
+      {
+        "facilityId": "06-0000002841",
+        "latitude": 37.50847281,
+        "longitude": 127.1041997,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000008578",
+        "latitude": 37.50886212,
+        "longitude": 127.1038464,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "454",
+    "name": "장위사거리",
+    "district": "성북구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A5%EC%9C%84%EC%82%AC%EA%B1%B0%EB%A6%AC,37.6128468,127.0607109",
+    "roadReview": "한천로와 화랑로의 비스듬한 교차부에서 북서·남서·남동측 주 횡단 표시를 대조했다. 북동·북서·남서 진입축의 ne·nw·sw 그룹과 대응하며 남측 어긋난 출입부를 별도 시설로 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.228Z",
+      "payloadSha256": "4f196d7ffa8ef6450c6c14161d5f49cccec35dda0a1bbf8b8b49ffec3fe54a06",
+      "quotaUsed": 2,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 533,
+        "transmittedAt": 1796576884296
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 143,
+        "transmittedAt": 1796576884296
+      },
+      "ne": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 43,
+        "transmittedAt": 1796576884296
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000015799",
+        "latitude": 37.6126585,
+        "longitude": 127.0609002,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000015798",
+        "latitude": 37.612687,
+        "longitude": 127.0604987,
+        "signalDirection": "nw"
+      },
+      {
+        "facilityId": "06-0000016403",
+        "latitude": 37.61297899,
+        "longitude": 127.0605526,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3602",
+    "name": "월드컵파크4단지",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9B%94%EB%93%9C%EC%BB%B5%ED%8C%8C%ED%81%AC4%EB%8B%A8%EC%A7%80,37.5760153,126.8883805",
+    "roadReview": "월드컵북로와 상암산로1길의 비스듬한 교차부에서 북동·남서·남동측 주 횡단 표시를 대조했다. 남동·북서·남서 진입축의 se·nw·sw 그룹에 대응하며 단지 내부 통로와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.238Z",
+      "payloadSha256": "e80b62f67a6524fe9931e0a7da0f618d55a88b5d67ba14dccbe77a30523f3fc4",
+      "quotaUsed": 3,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nw": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 167,
+        "transmittedAt": 1796576884642
+      },
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 17,
+        "transmittedAt": 1796576884642
+      },
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 367,
+        "transmittedAt": 1796576884642
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000024974",
+        "latitude": 37.57578528,
+        "longitude": 126.8881657,
+        "signalDirection": "nw"
+      },
+      {
+        "facilityId": "06-0000018854",
+        "latitude": 37.57615583,
+        "longitude": 126.8885376,
+        "signalDirection": "se"
+      },
+      {
+        "facilityId": "06-0000024947",
+        "latitude": 37.57581167,
+        "longitude": 126.8885939,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3599",
+    "name": "월드컵파크5단지",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9B%94%EB%93%9C%EC%BB%B5%ED%8C%8C%ED%81%AC5%EB%8B%A8%EC%A7%80,37.5798174,126.8878838",
+    "roadReview": "월드컵북로와 월드컵북로54길의 비스듬한 교차부에서 북동·남동·남서측 주 횡단 표시를 대조했다. 남동·남서·북서 진입축의 se·sw·nw 그룹에 대응하며 단지 출입부와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.247Z",
+      "payloadSha256": "4ec98cbe7b4fcca5996e2b014a3db191de8900a0173b7c5c7e4f82f0507ba82b",
+      "quotaUsed": 4,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 471,
+        "transmittedAt": 1796576884431
+      },
+      "sw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 341,
+        "transmittedAt": 1796576884431
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 471,
+        "transmittedAt": 1796576884431
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000024990",
+        "latitude": 37.58001326,
+        "longitude": 126.8880982,
+        "signalDirection": "se"
+      },
+      {
+        "facilityId": "06-0000024978",
+        "latitude": 37.57963182,
+        "longitude": 126.8881186,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000024908",
+        "latitude": 37.57954587,
+        "longitude": 126.8876323,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3641",
+    "name": "청기와예식장",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%B2%AD%EA%B8%B0%EC%99%80%EC%98%88%EC%8B%9D%EC%9E%A5,37.5575423,126.9187651",
+    "roadReview": "월드컵북로와 월드컵북로5길의 비스듬한 교차부에서 북서·남서·남동측 주 횡단 표시를 대조했다. 북동·북서·남서 진입축의 ne·nw·sw 그룹과 대응하며 보도·별도 골목 출입부를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.256Z",
+      "payloadSha256": "9ee2f38fa01ecf5a2e066f785d760e8c0d7d0ed9b94b6e492f01f25da8ee1fa8",
+      "quotaUsed": 5,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 408,
+        "transmittedAt": 1796576884775
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 408,
+        "transmittedAt": 1796576884775
+      },
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 408,
+        "transmittedAt": 1796576884775
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000001044",
+        "latitude": 37.55737872,
+        "longitude": 126.9189096,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000001046",
+        "latitude": 37.55738972,
+        "longitude": 126.9185792,
+        "signalDirection": "nw"
+      },
+      {
+        "facilityId": "06-0000001039",
+        "latitude": 37.55763593,
+        "longitude": 126.9186467,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1537",
+    "name": "정동",
+    "district": "중구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A0%95%EB%8F%99,37.5683276,126.9691612",
+    "roadReview": "새문안로·송월길·정동길 접속부에서 북동·남서·남동측 주 횡단 표시를 대조했다. 남동·북서·남서 진입축의 se·nw·sw 그룹과 대응하며 남동측 작은 분리 출입 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.266Z",
+      "payloadSha256": "2e174d54f5088c94a8a6f81701604be6ce4ee0acd017d34001ea123abb2cf2e7",
+      "quotaUsed": 6,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 883,
+        "transmittedAt": 1796576884427
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 883,
+        "transmittedAt": 1796576884427
+      },
+      "sw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 353,
+        "transmittedAt": 1796576884427
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000002153",
+        "latitude": 37.56853118,
+        "longitude": 126.9695026,
+        "signalDirection": "se"
+      },
+      {
+        "facilityId": "06-0000001687",
+        "latitude": 37.56802137,
+        "longitude": 126.9688911,
+        "signalDirection": "nw"
+      },
+      {
+        "facilityId": "06-0000001686",
+        "latitude": 37.5681318,
+        "longitude": 126.9694183,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "991",
+    "name": "도레이첨단소재",
+    "district": "강서구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8F%84%EB%A0%88%EC%9D%B4%EC%B2%A8%EB%8B%A8%EC%86%8C%EC%9E%AC,37.5703981,126.8376845",
+    "roadReview": "양천로와 마곡동로·양천로47길 접속부에서 북서·남서·남동측 주 횡단 표시를 대조했다. 북측 접속로의 nt와 북서·남서 진입축의 nw·sw를 각각 대조했으며 북동측 꺾인 골목·별도 출입부와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.274Z",
+      "payloadSha256": "d896347bcb5b03ea507af894820ba3f4616480815b475b5a45a7f7dd6a84092e",
+      "quotaUsed": 7,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 454,
+        "transmittedAt": 1796576884637
+      },
+      "nw": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 124,
+        "transmittedAt": 1796576884637
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 894,
+        "transmittedAt": 1796576884637
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000013747",
+        "latitude": 37.57024781,
+        "longitude": 126.8378149,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000049449",
+        "latitude": 37.5701947,
+        "longitude": 126.8374796,
+        "signalDirection": "nw"
+      },
+      {
+        "facilityId": "06-0000049448",
+        "latitude": 37.57046587,
+        "longitude": 126.8374146,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1089",
+    "name": "노해근린공원",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EB%85%B8%ED%95%B4%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90,37.6491922,127.0695663",
+    "roadReview": "중계동 노해근린공원 앞 덕릉로와 북서·남동 도로의 교차부에서 북서·남서·남동측 주 횡단 표시를 대조했다. 북동·북서·남서 진입축의 ne·nw·sw 그룹에 대응하며 공원 통로·곡선 접속부를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.284Z",
+      "payloadSha256": "2974e28daffc1127baf7c76186fe4e01cb07b65fc56aa24a54296240692e751c",
+      "quotaUsed": 8,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 64,
+        "transmittedAt": 1796576885003
+      },
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 64,
+        "transmittedAt": 1796576885003
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 704,
+        "transmittedAt": 1796576885003
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000017196",
+        "latitude": 37.64932464,
+        "longitude": 127.0694445,
+        "signalDirection": "ne"
+      },
+      {
+        "facilityId": "06-0000017194",
+        "latitude": 37.64898348,
+        "longitude": 127.0697469,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000017184",
+        "latitude": 37.64903833,
+        "longitude": 127.0694098,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3595",
+    "name": "월드컵파크6단지",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9B%94%EB%93%9C%EC%BB%B5%ED%8C%8C%ED%81%AC6%EB%8B%A8%EC%A7%80,37.5815441,126.8849495",
+    "roadReview": "월드컵북로와 월드컵북로60길의 비스듬한 교차부에서 북동·남동·남서측 주 횡단 표시를 대조했다. 남동·남서·북서 진입축의 se·sw·nw 그룹에 대응하며 학교·단지 출입부와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.293Z",
+      "payloadSha256": "407a8bff9beb3fa65df4d87743b8cbee1a35b8560fbfac1cac0b5b955f5d50e6",
+      "quotaUsed": 9,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 395,
+        "transmittedAt": 1796576884435
+      },
+      "sw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 305,
+        "transmittedAt": 1796576884435
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 395,
+        "transmittedAt": 1796576884435
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000031818",
+        "latitude": 37.58173255,
+        "longitude": 126.8851853,
+        "signalDirection": "se"
+      },
+      {
+        "facilityId": "06-0000023812",
+        "latitude": 37.58132195,
+        "longitude": 126.8852354,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000023811",
+        "latitude": 37.58126308,
+        "longitude": 126.8847087,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3600",
+    "name": "디지털미디어시티",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EB%94%94%EC%A7%80%ED%84%B8%EB%AF%B8%EB%94%94%EC%96%B4%EC%8B%9C%ED%8B%B0,37.5782252,126.8905927",
+    "roadReview": "월드컵북로와 상암산로 접속부에서 북동·남동·남서측 주 횡단 표시를 대조했다. 북서·남동으로 기울어진 주 도로와 남서 접속로의 nw·se·sw 구간을 확인하고 건물 출입부와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.303Z",
+      "payloadSha256": "6dc9478249af5396a2c445288e86d10b9762ec67e445670e4a65b50985ee2a07",
+      "quotaUsed": 10,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 533,
+        "transmittedAt": 1796576884636
+      },
+      "sw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 283,
+        "transmittedAt": 1796576884636
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 533,
+        "transmittedAt": 1796576884636
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000024970",
+        "latitude": 37.57840533,
+        "longitude": 126.8908238,
+        "signalDirection": "se"
+      },
+      {
+        "facilityId": "06-0000024965",
+        "latitude": 37.57800303,
+        "longitude": 126.8908472,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000024969",
+        "latitude": 37.57792778,
+        "longitude": 126.8903381,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3138",
+    "name": "아차산역사거리",
+    "district": "광진구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%95%84%EC%B0%A8%EC%82%B0%EC%97%AD%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5500856,127.0908677",
+    "roadReview": "천호대로와 자양로 아차산역 교차부에서 북서·북동·남동측 일반 횡단 표시를 대조했다. 북동·남동·남서 진입축의 ne·se·sw 그룹에 대응하며 지하철 통로·어긋난 골목 출입부를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.311Z",
+      "payloadSha256": "71422234e34857844fd87b37596e19e6a043fd1ccb0be69d9df9b0ab72840e2f",
+      "quotaUsed": 11,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 225,
+        "transmittedAt": 1796576884209
+      },
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 885,
+        "transmittedAt": 1796576884209
+      },
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 295,
+        "transmittedAt": 1796576884209
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000012359",
+        "latitude": 37.54994754,
+        "longitude": 127.0910279,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000047239",
+        "latitude": 37.55019418,
+        "longitude": 127.0907226,
+        "signalDirection": "ne"
+      },
+      {
+        "facilityId": "06-0000037172",
+        "latitude": 37.55028109,
+        "longitude": 127.0910337,
+        "signalDirection": "se"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3603",
+    "name": "월드컵경기장사거리",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B2%BD%EA%B8%B0%EC%9E%A5%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5676804,126.8936262",
+    "roadReview": "월드컵북로와 월드컵로·지하차도 상부의 비스듬한 교차부에서 북동·남서·남동측 지상 횡단 표시를 대조했다. 남동·북서·남서 진입축의 se·nw·sw 그룹에 대응하며 지하차도 선형·경기장 내부 통로와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.320Z",
+      "payloadSha256": "219e88ff3daaefe21251d40dbcb637a39090f8fd4966a33cddbc6787259ea7e8",
+      "quotaUsed": 12,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 593,
+        "transmittedAt": 1796576884425
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 593,
+        "transmittedAt": 1796576884425
+      },
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 43,
+        "transmittedAt": 1796576884425
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000001919",
+        "latitude": 37.56782799,
+        "longitude": 126.8937608,
+        "signalDirection": "se"
+      },
+      {
+        "facilityId": "06-0000001924",
+        "latitude": 37.56741738,
+        "longitude": 126.8934077,
+        "signalDirection": "nw"
+      },
+      {
+        "facilityId": "06-0000001926",
+        "latitude": 37.56745021,
+        "longitude": 126.8938198,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3617",
+    "name": "상암사거리",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%83%81%EC%95%94%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5733958,126.898846",
+    "roadReview": "월드컵북로와 증산로 상암사거리에서 북동·남서·남동측 지상 주 횡단 표시를 대조했다. 남동·북서·남서 진입축의 se·nw·sw 그룹에 대응하며 교통섬의 짧은 우회 연결 구간을 주 횡단 표시와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.330Z",
+      "payloadSha256": "9bd785a1e86b694cad52235964b5061daf5cc4f35ed3e009ead081314c32672b",
+      "quotaUsed": 13,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 229,
+        "transmittedAt": 1796576884483
+      },
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 579,
+        "transmittedAt": 1796576884483
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 789,
+        "transmittedAt": 1796576884483
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000019400",
+        "latitude": 37.57323759,
+        "longitude": 126.8990367,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000019286",
+        "latitude": 37.57346748,
+        "longitude": 126.8989685,
+        "signalDirection": "se"
+      },
+      {
+        "facilityId": "06-0000019399",
+        "latitude": 37.57322526,
+        "longitude": 126.8987056,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3852",
+    "name": "합정역",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%ED%95%A9%EC%A0%95%EC%97%AD,37.5492487,126.9133996",
+    "roadReview": "합정역 양화로·월드컵로 접속부에서 서측 양화로 주 횡단 표시와 북서측 월드컵로 횡단 표시를 대조했다. 북측 월드컵로 진입 nt와 북동측 양화로 진입 ne의 오른쪽 구간에 대응하며 동측 독막로·지하철 통로를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.341Z",
+      "payloadSha256": "ed0587c9741333f361d7a54cdb0c23d79a3f0486e45d046abc1c596ea220e791",
+      "quotaUsed": 14,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1796576884432
+      },
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1796576884432
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000041187",
+        "latitude": 37.54931798,
+        "longitude": 126.9129705,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000001264",
+        "latitude": 37.54936167,
+        "longitude": 126.9132419,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3823",
+    "name": "MBC앞",
+    "district": "영등포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/MBC%EC%95%9E,37.524347,126.9285213",
+    "roadReview": "국제금융로와 여의나루로 접속부에서 북서·남서측 주 횡단 표시를 대조했다. 북동측 여의나루로 진입 ne와 북서측 국제금융로 진입 nw의 오른쪽 구간에 대응하며 교통섬의 짧은 우회 횡단 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.350Z",
+      "payloadSha256": "af1b60837233167b5c029965c679d92e7ffc33176a833a21133cb91f12260740",
+      "quotaUsed": 15,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 605,
+        "transmittedAt": 1796576884445
+      },
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 285,
+        "transmittedAt": 1796576884445
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000004900",
+        "latitude": 37.52442893,
+        "longitude": 126.9284056,
+        "signalDirection": "ne"
+      },
+      {
+        "facilityId": "06-0000004898",
+        "latitude": 37.52420865,
+        "longitude": 126.9283403,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3644",
+    "name": "경성고교입구",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B2%BD%EC%84%B1%EA%B3%A0%EA%B5%90%EC%9E%85%EA%B5%AC,37.5603006,126.9162955",
+    "roadReview": "월드컵북로와 성미산로 경성고교입구에서 북서·남서측 주 횡단 표시를 대조했다. 북동측 성미산로 진입 ne와 북서측 월드컵북로 진입 nw에 대응하며 주변 골목과 건물 출입부를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.361Z",
+      "payloadSha256": "ad8814b10ad794eb32594b5227e5c16614b4b27e9570c64445b81cc353ccee0c",
+      "quotaUsed": 16,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 515,
+        "transmittedAt": 1796576884765
+      },
+      "nw": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 75,
+        "transmittedAt": 1796576884765
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000000999",
+        "latitude": 37.56041817,
+        "longitude": 126.9161506,
+        "signalDirection": "ne"
+      },
+      {
+        "facilityId": "06-0000029505",
+        "latitude": 37.56013055,
+        "longitude": 126.9161079,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3590",
+    "name": "월드컵파크7단지",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-07",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/55",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9B%94%EB%93%9C%EC%BB%B5%ED%8C%8C%ED%81%AC7%EB%8B%A8%EC%A7%80,37.5832774,126.8820502",
+    "roadReview": "월드컵북로와 가양대로 월드컵파크7단지 교차부에서 남동·남서측 주 횡단 표시를 대조했다. 남서측 가양대로 진입 sw와 북서측 월드컵북로 진입 nw에 대응하며 교통섬의 짧은 우회 횡단 표시와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T17:08:08.411Z",
+      "payloadSha256": "32c494f52fad6f315e6d17495176919e972eac3ae9ad036c4522360807f1d4a3",
+      "quotaUsed": 17,
+      "quotaDay": "2026-12-07",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 675,
+        "transmittedAt": 1796576884651
+      },
+      "nw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 415,
+        "transmittedAt": 1796576884651
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000024899",
+        "latitude": 37.58311914,
+        "longitude": 126.8822134,
+        "signalDirection": "sw"
+      },
+      {
+        "facilityId": "06-0000026100",
+        "latitude": 37.58313647,
+        "longitude": 126.8818718,
+        "signalDirection": "nw"
       }
     ]
   }
