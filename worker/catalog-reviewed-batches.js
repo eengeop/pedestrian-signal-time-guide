@@ -1,4 +1,4 @@
-// Reviewed source records: catalog-reviews/2026-12-03.json (#37), 2026-12-04.json (#39), 2026-12-06-three-directions.json (#45).
+// Reviewed source records: catalog-reviews/2026-12-03.json (#37), 2026-12-04.json (#39), 2026-12-06-three-directions*.json (#45, #47).
 // Coordinates and observed fields were checked before committing; no live API work occurs here.
 export const reviewedSeoulBatches = [
   {
@@ -3749,6 +3749,1986 @@ export const reviewedSeoulBatches = [
         "latitude": 37.64789631,
         "longitude": 127.0766279,
         "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "880",
+    "name": "중랑전화국",
+    "district": "중랑구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A4%91%EB%9E%91%EC%A0%84%ED%99%94%EA%B5%AD,37.5913198,127.0801085",
+    "roadReview": "동일로와 봉우재로 접속부에서 북·남측 동일로 및 동측 봉우재로 횡단 표시를 대조했다. 서측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.563Z",
+      "payloadSha256": "309fa6bad96cf5e566a2c978b4e4dccbb12a8d1272132781d0d85b2581a04c03",
+      "quotaUsed": 95,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 617,
+        "transmittedAt": 1796557025701
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 177,
+        "transmittedAt": 1796557025701
+      },
+      "et": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 307,
+        "transmittedAt": 1796557025701
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000030647",
+        "latitude": 37.59135499,
+        "longitude": 127.0804208,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000016482",
+        "latitude": 37.59109504,
+        "longitude": 127.0801175,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000016481",
+        "latitude": 37.59145354,
+        "longitude": 127.0801522,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "32",
+    "name": "서울세관",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%9C%EC%9A%B8%EC%84%B8%EA%B4%80,37.5154125,127.0353462",
+    "roadReview": "학동로와 언주로 접속부에서 북·남측 언주로 및 동측 학동로 횡단 표시를 대조했다. 도로축의 기울기와 서측 별도 횡단 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.573Z",
+      "payloadSha256": "4c51c620996894cf39cf06978cbc8485f3c6a5bf94fb6d249dfda975edc005af",
+      "quotaUsed": 96,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 537,
+        "transmittedAt": 1796557026023
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 497,
+        "transmittedAt": 1796557026023
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 27,
+        "transmittedAt": 1796557026023
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000008368",
+        "latitude": 37.51517257,
+        "longitude": 127.0354034,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000008350",
+        "latitude": 37.51560839,
+        "longitude": 127.0354113,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000008369",
+        "latitude": 37.51545757,
+        "longitude": 127.035658,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "95",
+    "name": "대모산입구",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8C%80%EB%AA%A8%EC%82%B0%EC%9E%85%EA%B5%AC,37.4826564,127.0799056",
+    "roadReview": "광평로와 남북 접속 도로에서 북·남측 작은 횡단 표시 및 동측 광평로 횡단 표시를 대조했다. 서측 떨어진 별도 횡단 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.585Z",
+      "payloadSha256": "3f0af1be688e7e7e32ae99abde7738d6c9b8101fcc53df9f1e4b6a5b80741021",
+      "quotaUsed": 97,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1796557025682
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1796557025682
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1796557025682
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000008156",
+        "latitude": 37.48277667,
+        "longitude": 127.0798919,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000008599",
+        "latitude": 37.48267206,
+        "longitude": 127.0800354,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000008598",
+        "latitude": 37.48250775,
+        "longitude": 127.0799551,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2721",
+    "name": "장안교",
+    "district": "중랑구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A5%EC%95%88%EA%B5%90,37.5814126,127.0796671",
+    "roadReview": "사가정로와 동일로의 주 횡단 구간에서 북·남측 동일로 및 동측 사가정로 횡단 표시를 대조했다. 사방 우회전 교통섬의 작은 연결 횡단 표시와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.635Z",
+      "payloadSha256": "de9d9acc103d5f92b6f92af88be69d74decf075bb2c280c33d3742272e3e3ea7",
+      "quotaUsed": 98,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 412,
+        "transmittedAt": 1796557025334
+      },
+      "et": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 292,
+        "transmittedAt": 1796557025334
+      },
+      "wt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 52,
+        "transmittedAt": 1796557025334
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000040185",
+        "latitude": 37.58135651,
+        "longitude": 127.0799311,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000016631",
+        "latitude": 37.58156502,
+        "longitude": 127.0797049,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000016634",
+        "latitude": 37.58115765,
+        "longitude": 127.0796907,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1743",
+    "name": "상계2.6단지",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%83%81%EA%B3%842.6%EB%8B%A8%EC%A7%80,37.651439,127.0613584",
+    "roadReview": "동일로와 동일로216길 접속부에서 북·남측 동일로 및 동측 접속 도로 횡단 표시를 대조했다. 서측 동일로215길의 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.645Z",
+      "payloadSha256": "53b8762974ddb6897af5cb76c7f2550a3e20e9a1729db833661dc0fa4ee7c5c1",
+      "quotaUsed": 99,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 989,
+        "transmittedAt": 1796557025872
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 619,
+        "transmittedAt": 1796557025872
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 249,
+        "transmittedAt": 1796557025872
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000017260",
+        "latitude": 37.65146763,
+        "longitude": 127.061648,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000017849",
+        "latitude": 37.65160275,
+        "longitude": 127.0613278,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000017850",
+        "latitude": 37.65123558,
+        "longitude": 127.0614285,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "877",
+    "name": "장평교",
+    "district": "중랑구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A5%ED%8F%89%EA%B5%90,37.5717043,127.0800721",
+    "roadReview": "답십리로와 남북 주 도로 접속부에서 동·서측 답십리로 및 남측 주 도로 횡단 표시를 대조했다. 서남측 작은 교통섬과 북측 별도 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.655Z",
+      "payloadSha256": "0c32324816bdc3c82449fcd27af6a49fe80fa6beaa337a81e3dc9b2254071e46",
+      "quotaUsed": 100,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 6,
+        "transmittedAt": 1796557025635
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 246,
+        "transmittedAt": 1796557025635
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 246,
+        "transmittedAt": 1796557025635
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000024303",
+        "latitude": 37.57154942,
+        "longitude": 127.0800694,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000031238",
+        "latitude": 37.57169236,
+        "longitude": 127.0799015,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000014457",
+        "latitude": 37.57164382,
+        "longitude": 127.0803463,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "172",
+    "name": "태릉입구역",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%ED%83%9C%EB%A6%89%EC%9E%85%EA%B5%AC%EC%97%AD,37.6176423,127.0756441",
+    "roadReview": "화랑로와 동일로 태릉입구역 교차부에서 북·남측 동일로 및 동측 화랑로 횡단 표시를 대조했다. 지하철 출입 통로와 서측 별도 횡단 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.706Z",
+      "payloadSha256": "e44cebeac59739bb2d7d63183b7553c8a926110592a1d5f7e93d0118711b5b86",
+      "quotaUsed": 101,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 503,
+        "transmittedAt": 1796557025601
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1243,
+        "transmittedAt": 1796557025601
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1243,
+        "transmittedAt": 1796557025601
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000016619",
+        "latitude": 37.61770118,
+        "longitude": 127.0759041,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000017161",
+        "latitude": 37.61781357,
+        "longitude": 127.0755967,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000016618",
+        "latitude": 37.61739789,
+        "longitude": 127.0757242,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2207",
+    "name": "국기원입구",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B5%AD%EA%B8%B0%EC%9B%90%EC%9E%85%EA%B5%AC,37.4990122,127.0310323",
+    "roadReview": "테헤란로와 남북 접속 도로에서 북측 작은 횡단 표시 및 동·서측 테헤란로 횡단 표시를 대조했다. 남측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.756Z",
+      "payloadSha256": "ff21606231bc1ebcb16cbad34b76bca1fa91a04201e2cf2d7fb4b9bb82a27744",
+      "quotaUsed": 102,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 155,
+        "transmittedAt": 1796557025945
+      },
+      "st": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 155,
+        "transmittedAt": 1796557025945
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 365,
+        "transmittedAt": 1796557025945
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000054303",
+        "latitude": 37.49900397,
+        "longitude": 127.0308782,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000007555",
+        "latitude": 37.49894972,
+        "longitude": 127.0313183,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000007556",
+        "latitude": 37.49913562,
+        "longitude": 127.0309864,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "881",
+    "name": "면목2동",
+    "district": "중랑구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%A9%B4%EB%AA%A92%EB%8F%99,37.5866528,127.0798954",
+    "roadReview": "동일로와 겸재로 접속부에서 북·남측 동일로 및 동측 겸재로 주 횡단 표시를 대조했다. 북동측 작은 교통섬 연결 구간과 서측 별도 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.766Z",
+      "payloadSha256": "423ce0a778920e05de7b5d1517e4adf8209714175de75b918a270ef9c3b4ec49",
+      "quotaUsed": 103,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 595,
+        "transmittedAt": 1796557025162
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 265,
+        "transmittedAt": 1796557025162
+      },
+      "wt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 235,
+        "transmittedAt": 1796557025162
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000016691",
+        "latitude": 37.58663797,
+        "longitude": 127.0801385,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000016695",
+        "latitude": 37.58674833,
+        "longitude": 127.079931,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000041180",
+        "latitude": 37.58641621,
+        "longitude": 127.0799075,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1713",
+    "name": "강일동입구",
+    "district": "강동구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B0%95%EC%9D%BC%EB%8F%99%EC%9E%85%EA%B5%AC,37.5622027,127.1704096",
+    "roadReview": "아리수로와 남북 접속 도로에서 동·서측 아리수로 및 남측 주 횡단 표시를 대조했다. 남측 양쪽 우회전 분리 구간과 작은 교통섬을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.776Z",
+      "payloadSha256": "fe130bd24cd9a240e913112662c4e4b674afaf893fd1028d619346f2f860fda4",
+      "quotaUsed": 104,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1083,
+        "transmittedAt": 1796557025655
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 703,
+        "transmittedAt": 1796557025655
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 243,
+        "transmittedAt": 1796557025655
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000026919",
+        "latitude": 37.56202281,
+        "longitude": 127.170477,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000038027",
+        "latitude": 37.56220412,
+        "longitude": 127.1706281,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000037178",
+        "latitude": 37.56222186,
+        "longitude": 127.1702581,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2212",
+    "name": "선릉역",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%A0%EB%A6%89%EC%97%AD,37.5044875,127.0490277",
+    "roadReview": "테헤란로와 선릉로 교차부에서 동·서측 테헤란로 및 남측 선릉로 횡단 표시를 대조했다. 북측 별도 구간과 지하철 통로 표시를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.828Z",
+      "payloadSha256": "96afb3633548a6a0b189083a74cd608c4c3f07dfea46b62b309494aeab18307e",
+      "quotaUsed": 105,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 90,
+        "transmittedAt": 1796557025370
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 150,
+        "transmittedAt": 1796557025370
+      },
+      "nt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 90,
+        "transmittedAt": 1796557025370
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000032553",
+        "latitude": 37.50449585,
+        "longitude": 127.0494676,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000037632",
+        "latitude": 37.50423169,
+        "longitude": 127.0491258,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000029960",
+        "latitude": 37.50444358,
+        "longitude": 127.0485591,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2219",
+    "name": "르네상스호텔",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4%ED%98%B8%ED%85%94,37.5026163,127.0427921",
+    "roadReview": "테헤란로와 언주로 교차부에서 동·서측 테헤란로 및 남측 언주로 횡단 표시를 대조했다. 북측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.877Z",
+      "payloadSha256": "d909e9a411dd2b4a387911896f6c1fec1661a51a68917bf9a17771a748d10cbd",
+      "quotaUsed": 106,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 910,
+        "transmittedAt": 1796557025599
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 910,
+        "transmittedAt": 1796557025599
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 140,
+        "transmittedAt": 1796557025599
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000031302",
+        "latitude": 37.50257216,
+        "longitude": 127.0424766,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000031300",
+        "latitude": 37.5025462,
+        "longitude": 127.0430906,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000031304",
+        "latitude": 37.50230492,
+        "longitude": 127.0429116,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3778",
+    "name": "양남사거리",
+    "district": "영등포구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%96%91%EB%82%A8%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5222694,126.8900215",
+    "roadReview": "영등포로와 선유로 양남사거리에서 북·남측 선유로 및 서측 영등포로 주 횡단 표시를 대조했다. 네 귀퉁이의 우회전 교통섬 연결 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.888Z",
+      "payloadSha256": "17d277a940f03b94dbedd6c7f0b3b7803658b405442e2e2e4a423d9f779d2d87",
+      "quotaUsed": 107,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1135,
+        "transmittedAt": 1796557025783
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 365,
+        "transmittedAt": 1796557025783
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1135,
+        "transmittedAt": 1796557025783
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000036891",
+        "latitude": 37.52237767,
+        "longitude": 126.8900633,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000040315",
+        "latitude": 37.52224526,
+        "longitude": 126.8898755,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000012578",
+        "latitude": 37.52206566,
+        "longitude": 126.8899958,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "4620",
+    "name": "잠실리센츠",
+    "district": "송파구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A0%EC%8B%A4%EB%A6%AC%EC%84%BC%EC%B8%A0,37.5140013,127.0849521",
+    "roadReview": "잠실리센츠와 맞은편 단지 사이 남북 주 도로의 북·남측 횡단 표시 및 동측 단지 진입부 횡단 표시를 대조했다. 서측 버스 회차·별도 진입부 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.938Z",
+      "payloadSha256": "cdb1abf9f3afe012c34be045f1aa156bf1493c289c32628487caaf43ea098a35",
+      "quotaUsed": 108,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 297,
+        "transmittedAt": 1796557025162
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 297,
+        "transmittedAt": 1796557025162
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 817,
+        "transmittedAt": 1796557025162
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000028927",
+        "latitude": 37.51419376,
+        "longitude": 127.0849562,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000028930",
+        "latitude": 37.51371959,
+        "longitude": 127.085061,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000028928",
+        "latitude": 37.51396114,
+        "longitude": 127.0851782,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1173",
+    "name": "노원구청",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%85%B8%EC%9B%90%EA%B5%AC%EC%B2%AD,37.6536533,127.0576018",
+    "roadReview": "노해로와 노원구청 남북 접속 도로에서 북측 청사 진입부·남측 작은 횡단 표시 및 동측 노해로 횡단 표시를 대조했다. 서측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:09.991Z",
+      "payloadSha256": "6dd4b8eac998b3e1aa5f722e039a8d4c1a66c1c678d0191c7490e391e000eace",
+      "quotaUsed": 109,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 138,
+        "transmittedAt": 1796557025523
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 778,
+        "transmittedAt": 1796557025523
+      },
+      "wt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 188,
+        "transmittedAt": 1796557025523
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000003068",
+        "latitude": 37.65378416,
+        "longitude": 127.0575508,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000017116",
+        "latitude": 37.65364078,
+        "longitude": 127.0577872,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000017115",
+        "latitude": 37.65346521,
+        "longitude": 127.0576621,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1014",
+    "name": "선사사거리",
+    "district": "강동구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%A0%EC%82%AC%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5547665,127.1291998",
+    "roadReview": "고덕로와 올림픽로 선사사거리에서 동·서측 고덕로 및 남측 올림픽로 횡단 표시를 대조했다. 북측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:10.042Z",
+      "payloadSha256": "b4b95f5bc25fd111a18d3ad4be3cd3bf9a03996977898525967da4bea353d09b",
+      "quotaUsed": 110,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 0,
+        "transmittedAt": 1796557025613
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 505,
+        "transmittedAt": 1796557025613
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 945,
+        "transmittedAt": 1796557025613
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000037129",
+        "latitude": 37.5545922,
+        "longitude": 127.1291684,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000037128",
+        "latitude": 37.55472248,
+        "longitude": 127.1290203,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000010330",
+        "latitude": 37.55473795,
+        "longitude": 127.1294548,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "4069",
+    "name": "상계주공4단지",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%83%81%EA%B3%84%EC%A3%BC%EA%B3%B54%EB%8B%A8%EC%A7%80,37.6528721,127.0678409",
+    "roadReview": "노원로와 동일로216길 접속부에서 북·남측 노원로 및 서측 접속 도로 횡단 표시를 대조했다. 동측 학교 방향 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:10.053Z",
+      "payloadSha256": "d4043ff18524f8dab3292e9bfd00a9038dccba8d24e173cf07cb2f3351480837",
+      "quotaUsed": 111,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 299,
+        "transmittedAt": 1796557026071
+      },
+      "et": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 249,
+        "transmittedAt": 1796557026071
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 659,
+        "transmittedAt": 1796557026071
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000023395",
+        "latitude": 37.6526235,
+        "longitude": 127.067939,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000017310",
+        "latitude": 37.65300494,
+        "longitude": 127.0678206,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000017311",
+        "latitude": 37.65283878,
+        "longitude": 127.0676563,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "132",
+    "name": "목동7단지",
+    "district": "양천구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%AA%A9%EB%8F%997%EB%8B%A8%EC%A7%80,37.5277056,126.8641695",
+    "roadReview": "목동동로와 목동로25길 접속부에서 북·남측 목동동로 및 서측 작은 횡단 표시를 대조했다. 동측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:10.103Z",
+      "payloadSha256": "7835c5c7625928b1ea0219476163eb2c5bea5ad591bb313bdc52faa9faf65793",
+      "quotaUsed": 112,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 90,
+        "transmittedAt": 1796557027646
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 90,
+        "transmittedAt": 1796557027646
+      },
+      "nt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 10,
+        "transmittedAt": 1796557027646
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000003557",
+        "latitude": 37.52782444,
+        "longitude": 126.8641217,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000052706",
+        "latitude": 37.52747073,
+        "longitude": 126.864157,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000011920",
+        "latitude": 37.52767018,
+        "longitude": 126.8639719,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2822",
+    "name": "광희동사거리",
+    "district": "중구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B4%91%ED%9D%AC%EB%8F%99%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5642275,127.007184",
+    "roadReview": "퇴계로와 장충단로 접속부에서 북·남측 장충단로 및 동측 퇴계로 주 횡단 표시를 대조했다. 북동측 교통섬 연결 표시와 광희문 방향 별도 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:10.115Z",
+      "payloadSha256": "067718cfadd55071ad8b73dc5f03c24075ecc90493d7a38c7c15265039b5ab9c",
+      "quotaUsed": 113,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 155,
+        "transmittedAt": 1796557025453
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 675,
+        "transmittedAt": 1796557025453
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 675,
+        "transmittedAt": 1796557025453
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000029347",
+        "latitude": 37.56416202,
+        "longitude": 127.0074371,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000029344",
+        "latitude": 37.56431611,
+        "longitude": 127.0072132,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000029348",
+        "latitude": 37.56396831,
+        "longitude": 127.0071534,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3176",
+    "name": "천동초교입구",
+    "district": "강동구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%B2%9C%EB%8F%99%EC%B4%88%EA%B5%90%EC%9E%85%EA%B5%AC,37.5409755,127.1411647",
+    "roadReview": "양재대로와 천중로 접속부에서 동·서측 천중로 및 남측 양재대로 횡단 표시를 대조했다. 북측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:10.165Z",
+      "payloadSha256": "a0fb6e4d06882f4314ddbad90c2b46e3a3b74ebe6c24bbc869e6ec74d14951e8",
+      "quotaUsed": 114,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 131,
+        "transmittedAt": 1796557025676
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 811,
+        "transmittedAt": 1796557025676
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 811,
+        "transmittedAt": 1796557025676
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000011360",
+        "latitude": 37.54075503,
+        "longitude": 127.1411502,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000011361",
+        "latitude": 37.54091415,
+        "longitude": 127.1414017,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000011363",
+        "latitude": 37.54094366,
+        "longitude": 127.1409764,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2259",
+    "name": "신수천주교회",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%8B%A0%EC%88%98%EC%B2%9C%EC%A3%BC%EA%B5%90%ED%9A%8C,37.5474106,126.9343399",
+    "roadReview": "독막로와 신수로 접속부에서 북측 신수로 및 동·서측 독막로 일반 횡단 표시를 대조했다. 대각 횡단 표시와 남측 별도 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.357Z",
+      "payloadSha256": "1759a3cc53ec40798e1b242e808c374fcec0b0195dd53a0741dda144623ec91e",
+      "quotaUsed": 115,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 330,
+        "transmittedAt": 1796557027058
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 790,
+        "transmittedAt": 1796557027058
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 790,
+        "transmittedAt": 1796557027058
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000020551",
+        "latitude": 37.54749961,
+        "longitude": 126.9343176,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000053956",
+        "latitude": 37.54736995,
+        "longitude": 126.9341311,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000001322",
+        "latitude": 37.54736279,
+        "longitude": 126.934517,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "46",
+    "name": "도산공원",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8F%84%EC%82%B0%EA%B3%B5%EC%9B%90,37.5215493,127.0338285",
+    "roadReview": "도산대로와 언주로 교차부에서 북·남측 언주로 및 동측 도산대로 일반 횡단 표시를 대조했다. 대각 횡단 표시와 서측 별도 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.413Z",
+      "payloadSha256": "a3498e2cb698ac171ae5d0ba40dc0a5a95dbc49ebb879709e005290eeb8c4548",
+      "quotaUsed": 116,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 862,
+        "transmittedAt": 1796557027487
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 862,
+        "transmittedAt": 1796557027487
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 102,
+        "transmittedAt": 1796557027487
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000008425",
+        "latitude": 37.52129437,
+        "longitude": 127.0339401,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000008422",
+        "latitude": 37.5216837,
+        "longitude": 127.0337784,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000008426",
+        "latitude": 37.52154782,
+        "longitude": 127.0340582,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "440",
+    "name": "신도봉사거리",
+    "district": "도봉구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%8B%A0%EB%8F%84%EB%B4%89%EC%82%AC%EA%B1%B0%EB%A6%AC,37.6712681,127.043892",
+    "roadReview": "도봉로와 시루봉로·동측 접속 도로 교차부에서 북·남측 도봉로 및 동측 작은 횡단 표시를 대조했다. 서측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.471Z",
+      "payloadSha256": "2fa596c39569007a3c54d3feb32fe1b46b0b1687384cd0d6965e21371c7932d8",
+      "quotaUsed": 117,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 503,
+        "transmittedAt": 1796557027479
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 883,
+        "transmittedAt": 1796557027479
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 113,
+        "transmittedAt": 1796557027479
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000031346",
+        "latitude": 37.6713928,
+        "longitude": 127.0439481,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000017739",
+        "latitude": 37.67121801,
+        "longitude": 127.0441133,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000017740",
+        "latitude": 37.6710721,
+        "longitude": 127.0438902,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1017",
+    "name": "명일여고앞",
+    "district": "강동구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%AA%85%EC%9D%BC%EC%97%AC%EA%B3%A0%EC%95%9E,37.5491714,127.1493232",
+    "roadReview": "명일로와 구천면로 접속부에서 동·서측 구천면로 및 남측 명일로 일반 횡단 표시를 대조했다. 대각 횡단 표시와 북측 별도 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.529Z",
+      "payloadSha256": "321cb0ac9d8271ca9271cca545733a4ec62e47278a2177a02cc814016691ff59",
+      "quotaUsed": 118,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 803,
+        "transmittedAt": 1796557027560
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 803,
+        "transmittedAt": 1796557027560
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 803,
+        "transmittedAt": 1796557027560
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000009904",
+        "latitude": 37.54897353,
+        "longitude": 127.1493607,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000009903",
+        "latitude": 37.54911323,
+        "longitude": 127.1495589,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000009905",
+        "latitude": 37.54913609,
+        "longitude": 127.1491986,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2140",
+    "name": "장지교",
+    "district": "송파구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A5%EC%A7%80%EA%B5%90,37.4759038,127.1270737",
+    "roadReview": "장지교 남단 송파대로와 동서 접속 도로에서 북측 교량 쪽 횡단 표시 및 동·서측 지상 주 횡단 표시를 대조했다. 동측 지하차도·하천 보행로 표시와 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.549Z",
+      "payloadSha256": "26becf1bcd143657a49b522702cc0b0ec237d892c8970253335d3a3d837e0227",
+      "quotaUsed": 119,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 245,
+        "transmittedAt": 1796557027675
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 245,
+        "transmittedAt": 1796557027675
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1435,
+        "transmittedAt": 1796557027675
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000009015",
+        "latitude": 37.47580076,
+        "longitude": 127.1274353,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000032258",
+        "latitude": 37.47584023,
+        "longitude": 127.1266536,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000009014",
+        "latitude": 37.47607496,
+        "longitude": 127.1270877,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3199",
+    "name": "선정릉역사거리",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%A0%EC%A0%95%EB%A6%89%EC%97%AD%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5102876,127.0438705",
+    "roadReview": "봉은사로와 선릉로 교차부에서 북·남측 선릉로 및 동측 봉은사로 횡단 표시를 대조했다. 서측 별도 구간과 지하철 출입 통로를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.607Z",
+      "payloadSha256": "6683923fa48e59949ea3095ca4ca7a3c85baabedf957b90fadbc9ccb18db59e0",
+      "quotaUsed": 120,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 117,
+        "transmittedAt": 1796557027614
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 117,
+        "transmittedAt": 1796557027614
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 707,
+        "transmittedAt": 1796557027614
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000039327",
+        "latitude": 37.51040766,
+        "longitude": 127.0438134,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000039330",
+        "latitude": 37.51001165,
+        "longitude": 127.0439555,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000039329",
+        "latitude": 37.51030113,
+        "longitude": 127.044096,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1167",
+    "name": "우리은행태릉역지점",
+    "district": "중랑구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9A%B0%EB%A6%AC%EC%9D%80%ED%96%89%ED%83%9C%EB%A6%89%EC%97%AD%EC%A7%80%EC%A0%90,37.6155455,127.0763599",
+    "roadReview": "동일로와 중랑역로 접속부에서 북·남측 동일로 및 동측 중랑역로 작은 횡단 표시를 대조했다. 서측 어긋난 별도 횡단 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.628Z",
+      "payloadSha256": "4d02b6aa02c4590c968c9680b5bf1f452542c3305e629fbdf8f88e0c9dd1e3ad",
+      "quotaUsed": 121,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1186,
+        "transmittedAt": 1796557027719
+      },
+      "wt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 186,
+        "transmittedAt": 1796557027719
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 186,
+        "transmittedAt": 1796557027719
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000016550",
+        "latitude": 37.6156634,
+        "longitude": 127.0763035,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000016548",
+        "latitude": 37.61531463,
+        "longitude": 127.07642,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000016549",
+        "latitude": 37.61558517,
+        "longitude": 127.07659,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "4065",
+    "name": "중계1공단",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A4%91%EA%B3%841%EA%B3%B5%EB%8B%A8,37.6453083,127.0707475",
+    "roadReview": "노원로와 노원로20길 접속부에서 북·남측 노원로 및 동측 작은 횡단 표시를 대조했다. 서측 도로의 떨어진 별도 횡단 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.647Z",
+      "payloadSha256": "3a8754ced14a35cb9979dfcf3d8914f496d903f22c4f5f9cc9e8f475c7f2f678",
+      "quotaUsed": 122,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 54,
+        "transmittedAt": 1796557027252
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 594,
+        "transmittedAt": 1796557027252
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 74,
+        "transmittedAt": 1796557027252
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000017250",
+        "latitude": 37.64512457,
+        "longitude": 127.0708355,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000017246",
+        "latitude": 37.64534121,
+        "longitude": 127.0709626,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000017243",
+        "latitude": 37.64540912,
+        "longitude": 127.0707263,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "248",
+    "name": "도선사거리",
+    "district": "성동구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8F%84%EC%84%A0%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5660623,127.0365221",
+    "roadReview": "왕십리로와 마장로 접속부에서 동·서측 마장로 및 남측 왕십리로 주 횡단 표시를 대조했다. 서남측 작은 교통섬 연결 구간과 지하차도 표시는 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.668Z",
+      "payloadSha256": "62b5d7fc1889f9e1e542eaec413104257b3ced08f31ca678a5a7b45a2ab36d21",
+      "quotaUsed": 123,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1080,
+        "transmittedAt": 1796557027482
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 650,
+        "transmittedAt": 1796557027482
+      },
+      "wt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 170,
+        "transmittedAt": 1796557027482
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000040363",
+        "latitude": 37.5659823,
+        "longitude": 127.0367841,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000013738",
+        "latitude": 37.56603086,
+        "longitude": 127.036334,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000040362",
+        "latitude": 37.56588541,
+        "longitude": 127.0365219,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1795",
+    "name": "길동사거리",
+    "district": "강동구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B8%B8%EB%8F%99%EC%82%AC%EA%B1%B0%EB%A6%AC,37.5339461,127.1385557",
+    "roadReview": "천호대로와 양재대로 길동사거리에서 동·서측 천호대로 및 남측 양재대로 주 횡단 표시를 대조했다. 사방 우회전 교통섬 연결 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.726Z",
+      "payloadSha256": "152de14a0dc12ddffa0ae36a24f734a7f3bcc4e807d969ad52f52b864b546d20",
+      "quotaUsed": 124,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1042,
+        "transmittedAt": 1796557027872
+      },
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1042,
+        "transmittedAt": 1796557027872
+      },
+      "wt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 322,
+        "transmittedAt": 1796557027872
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000036973",
+        "latitude": 37.53384698,
+        "longitude": 127.13888,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000036972",
+        "latitude": 37.53399055,
+        "longitude": 127.1383246,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000036974",
+        "latitude": 37.53368496,
+        "longitude": 127.1385117,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2380",
+    "name": "동대문경찰서",
+    "district": "동대문구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B2%BD%EC%B0%B0%EC%84%9C,37.583135,127.0442696",
+    "roadReview": "약령시로와 남북 접속 도로에서 북측 작은 횡단 표시 및 동·서측 약령시로 횡단 표시를 대조했다. 남측 별도 구간과 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.745Z",
+      "payloadSha256": "f95f7d8729092b79ac72ac04b27b8abc27a9c6e92d57bd57e966fdcd9c8827c6",
+      "quotaUsed": 125,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 36001,
+        "transmittedAt": 1796557027301
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1796557027301
+      },
+      "st": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 36001,
+        "transmittedAt": 1796557027301
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000014181",
+        "latitude": 37.58308753,
+        "longitude": 127.0440453,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000014182",
+        "latitude": 37.58323724,
+        "longitude": 127.0442192,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000014180",
+        "latitude": 37.58311383,
+        "longitude": 127.0444652,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "899",
+    "name": "상계백병원",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%83%81%EA%B3%84%EB%B0%B1%EB%B3%91%EC%9B%90,37.648984,127.0621377",
+    "roadReview": "동일로와 동일로214길 접속부에서 북·남측 동일로 및 동측 작은 횡단 표시를 대조했다. 병원 출입부와 서측 어긋난 별도 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.765Z",
+      "payloadSha256": "cacc105c2b6ab79bd66507e49dc3cd4c9be76dfd3d856921a26eab9bbfb538ce",
+      "quotaUsed": 126,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 647,
+        "transmittedAt": 1796557027351
+      },
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 257,
+        "transmittedAt": 1796557027351
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1007,
+        "transmittedAt": 1796557027351
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000017461",
+        "latitude": 37.64912488,
+        "longitude": 127.062069,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000017462",
+        "latitude": 37.64880354,
+        "longitude": 127.0622288,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000018704",
+        "latitude": 37.64900628,
+        "longitude": 127.0624253,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2217",
+    "name": "역삼역",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%97%AD%EC%82%BC%EC%97%AD,37.500825,127.0369311",
+    "roadReview": "테헤란로와 논현로 역삼역 교차부에서 동·서측 테헤란로 및 남측 논현로 횡단 표시를 대조했다. 북측 별도 구간과 지하철 출입 통로를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.823Z",
+      "payloadSha256": "fdf43ed27081e822406fe06ace29a6818d2add62a3f659b25c2ab735db6d767f",
+      "quotaUsed": 127,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 548,
+        "transmittedAt": 1796557027226
+      },
+      "nt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 308,
+        "transmittedAt": 1796557027226
+      },
+      "st": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 308,
+        "transmittedAt": 1796557027226
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000036074",
+        "latitude": 37.50049872,
+        "longitude": 127.0370471,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000032530",
+        "latitude": 37.50078732,
+        "longitude": 127.0366761,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000032534",
+        "latitude": 37.50073888,
+        "longitude": 127.0372025,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1819",
+    "name": "종로1가",
+    "district": "종로구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A2%85%EB%A1%9C1%EA%B0%80,37.5702264,126.9829758",
+    "roadReview": "종로와 우정국로 접속부에서 북측 우정국로 및 동·서측 종로 주 횡단 표시를 대조했다. 남측 별도 구간·교통섬 연결 표시·지하철 출입 통로를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.884Z",
+      "payloadSha256": "052f32729aa54ef2351836e6a04647f01a16222dbe6e4337431699ea526c9bda",
+      "quotaUsed": 128,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 209,
+        "transmittedAt": 1796557027522
+      },
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 309,
+        "transmittedAt": 1796557027522
+      },
+      "nt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 209,
+        "transmittedAt": 1796557027522
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000036535",
+        "latitude": 37.57016815,
+        "longitude": 126.9831586,
+        "signalDirection": "st"
+      },
+      {
+        "facilityId": "06-0000044681",
+        "latitude": 37.57034399,
+        "longitude": 126.9830196,
+        "signalDirection": "et"
+      },
+      {
+        "facilityId": "06-0000031139",
+        "latitude": 37.57016669,
+        "longitude": 126.9827711,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "443",
+    "name": "도봉역",
+    "district": "도봉구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8F%84%EB%B4%89%EC%97%AD,37.6806069,127.04548",
+    "roadReview": "도봉교 남단 도봉로와 동서 접속 도로에서 동·서측 작은 횡단 표시 및 남측 도봉로 횡단 표시를 대조했다. 서측의 떨어진 별도 구간과 도봉역 출입 통로를 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.903Z",
+      "payloadSha256": "2eb8fbd1ac5a8d62286a9aa497164db831629e5f5407c6ea563fbac2f2be6e19",
+      "quotaUsed": 129,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 874,
+        "transmittedAt": 1796557027296
+      },
+      "wt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 304,
+        "transmittedAt": 1796557027296
+      },
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 874,
+        "transmittedAt": 1796557027296
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000018028",
+        "latitude": 37.68063641,
+        "longitude": 127.0453264,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000045032",
+        "latitude": 37.68041033,
+        "longitude": 127.0454825,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000017721",
+        "latitude": 37.68052219,
+        "longitude": 127.0457399,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "4833",
+    "name": "사이언스파크1차",
+    "district": "강서구",
+    "status": "approved",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/47",
+    "mapSource": "https://map.kakao.com/link/map/%EC%82%AC%EC%9D%B4%EC%96%B8%EC%8A%A4%ED%8C%8C%ED%81%AC1%EC%B0%A8,37.5637652,126.8340088",
+    "roadReview": "마곡중앙10로와 남북 접속 도로에서 동·서측 주 횡단 표시 및 남측 작은 횡단 표시를 대조했다. 서남측 교통섬 연결 구간과 북측 별도 구간을 구분했다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-06T11:37:11.960Z",
+      "payloadSha256": "95dc9910748483bfa825d9289984f156fb452bf93c3d475f2ab87a685a7d2481",
+      "quotaUsed": 130,
+      "quotaDay": "2026-12-06",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 570,
+        "transmittedAt": 1796557027444
+      },
+      "wt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 320,
+        "transmittedAt": 1796557027444
+      },
+      "st": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 570,
+        "transmittedAt": 1796557027444
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000049559",
+        "latitude": 37.56373619,
+        "longitude": 126.8337822,
+        "signalDirection": "nt"
+      },
+      {
+        "facilityId": "06-0000049560",
+        "latitude": 37.56362134,
+        "longitude": 126.8339562,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000049561",
+        "latitude": 37.56371471,
+        "longitude": 126.834163,
+        "signalDirection": "st"
       }
     ]
   }
