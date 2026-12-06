@@ -18,10 +18,10 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
-test("검토 묶음은 197개 교차로·541개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
+test("검토 묶음은 210개 교차로·567개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
-  assert.equal(reviewedSeoulBatches.length,197);assert.equal(compiled.length,541);
-  assert.equal(new Set(records.map(c=>c.facilityId)).size,541);
+  assert.equal(reviewedSeoulBatches.length,210);assert.equal(compiled.length,567);
+  assert.equal(new Set(records.map(c=>c.facilityId)).size,567);
   assert.ok(!records.some(c=>["216","2484","1071","3352","131"].includes(c.intersectionId)));
   assert.ok(!records.some(c=>c.facilityId==="06-0000012770"));
   assert.ok(compiled.every(c=>c.verificationMethod==="rule-map-review"));
@@ -39,18 +39,20 @@ test('12월 6일 방향 묶음별 승인 시설과 공개 목록이 같고 보�
     assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),Array.from({length:count+(unavailableQuota?1:0)},(_,i)=>i+quotaStart).filter(value=>value!==unavailableQuota));
   }
 });
-test('대각 방향 묶음은 승인 48개 시설만 공개하고 보류 31개 시설과 구분',async()=>{
-  const review=JSON.parse(await readFile(new URL('../catalog-reviews/2026-12-07-diagonal-directions.json',import.meta.url),'utf8'));
-  const batches=reviewedSeoulBatches.filter(b=>b.reference===review.reference);
-  const records=expandReviewedBatches(batches);
-  const approved=review.intersections.filter(e=>e.status==='approved').flatMap(e=>e.facilityIds).sort();
-  const held=review.intersections.filter(e=>e.status==='held').flatMap(e=>e.facilityIds);
-  assert.equal(batches.length,17);assert.equal(approved.length,48);assert.equal(held.length,31);
-  assert.deepEqual(records.map(c=>c.facilityId).sort(),approved);
-  assert.ok(!records.some(c=>held.includes(c.facilityId)));
-  assert.ok(batches.every(b=>b.signalCheck.quotaDay==='2026-12-07'&&b.signalCheck.upstreamCalls===1));
-  assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),Array.from({length:17},(_,i)=>i+1));
-  const lake=compileCatalog(records).filter(c=>c.intersectionId==='2132');
+test('대각 방향 묶음별 승인 시설만 공개하고 보류 시설과 구분',async()=>{
+  for(const [file,count,facilityCount,heldCount,quotaStart] of [['2026-12-07-diagonal-directions.json',17,48,31,1],['2026-12-07-diagonal-followup.json',13,26,30,19]]){
+    const review=JSON.parse(await readFile(new URL('../catalog-reviews/'+file,import.meta.url),'utf8'));
+    const batches=reviewedSeoulBatches.filter(b=>b.reference===review.reference);
+    const records=expandReviewedBatches(batches);
+    const approved=review.intersections.filter(e=>e.status==='approved').flatMap(e=>e.facilityIds).sort();
+    const held=review.intersections.filter(e=>e.status==='held').flatMap(e=>e.facilityIds);
+    assert.equal(batches.length,count);assert.equal(approved.length,facilityCount);assert.equal(held.length,heldCount);
+    assert.deepEqual(records.map(c=>c.facilityId).sort(),approved);
+    assert.ok(!records.some(c=>held.includes(c.facilityId)));
+    assert.ok(batches.every(b=>b.signalCheck.quotaDay==='2026-12-07'&&b.signalCheck.upstreamCalls===1));
+    assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),Array.from({length:count},(_,i)=>i+quotaStart));
+  }
+  const lake=compileCatalog(expandReviewedBatches(reviewedSeoulBatches)).filter(c=>c.intersectionId==='2132');
   assert.deepEqual(new Set(lake.map(c=>c.signalDirection)),new Set(['nw','se','sw','ne']));
   assert.ok(lake.every(c=>c.verificationMethod==='rule-map-review'&&c.coordinatePrecision==='crosswalk'));
   assert.equal(lake.find(c=>c.signalDirection==='ne').name,'석촌호수 북서측 횡단보도');
