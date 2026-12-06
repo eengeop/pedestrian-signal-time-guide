@@ -30,6 +30,40 @@ test('단일 시설은 중심 방위 추정과 다른 명시적 보행 필드를
   assert.ok(!records[0].verification.roadReview.includes('직진 시 오른쪽'));
 });
 
+function noncentralFixture(){
+  const f=fixture(), candidate=f.mapping.candidates[0];
+  candidate.intersections[0].distanceMeters=15;
+  candidate.mapping.reasons=[];
+  candidate.mapping.suggestedSignalDirection=f.batch.crossings[0].signalDirection;
+  return f;
+}
+
+test('중심 밖 단일 시설은 경고 없는 유일 후보·제안 일치·유일 제공 근거로만 가져오며 이름에 방위를 붙이지 않음',()=>{
+  for(const distance of [10,60]){
+    const f=noncentralFixture();f.mapping.candidates[0].intersections[0].distanceMeters=distance;
+    const [batch]=importReviewedCrosswalks(f.mapping,f.review,[f.check],[],f.now);
+    const [published]=compileCatalog(expandReviewedBatches([batch]));
+    assert.equal(batch.standaloneEvidence.candidateIntersectionCount,1);
+    assert.deepEqual(batch.standaloneEvidence.originalReasons,[]);
+    assert.equal(published.name,f.batch.name+' 횡단보도');
+    assert.equal(published.verificationMethod,'single-map-review');
+  }
+});
+
+test('중심 밖 단일 경로는 거리 초과·다른 제안·계산 경고·복수 교차로를 가져오기와 공개 단계에서 차단',()=>{
+  for(const change of [
+    f=>f.mapping.candidates[0].intersections[0].distanceMeters=60.1,
+    f=>f.mapping.candidates[0].mapping.suggestedSignalDirection='et',
+    f=>f.mapping.candidates[0].mapping.reasons=['sector-boundary'],
+    f=>f.mapping.candidates[0].intersections.push({...f.mapping.candidates[0].intersections[0],intersectionId:'99999'}),
+  ]){const f=noncentralFixture();change(f);assert.throws(()=>importReviewedCrosswalks(f.mapping,f.review,[f.check],[],f.now));}
+  const f=noncentralFixture(), [source]=importReviewedCrosswalks(f.mapping,f.review,[f.check],[],f.now);
+  for(const patch of [{centerDistanceMeters:60.1},{originalSuggestedDirection:'et'},{originalReasons:['shared-field']},{candidateIntersectionCount:2},{candidateIntersectionCount:undefined}]){
+    const batch=structuredClone(source);Object.assign(batch.standaloneEvidence,patch);
+    assert.throws(()=>compileCatalog(expandReviewedBatches([batch])));
+  }
+});
+
 test('명시적 단일 검토가 없는 중심점·추정 방향을 일반 사거리 경로로 공개하지 않음',()=>{
   const f=fixture();delete f.review.intersections[0].kind;
   assert.throws(()=>importReviewedCrosswalks(f.mapping,f.review,[f.check],[],f.now));
@@ -60,7 +94,7 @@ test('커밋된 단일 소스에서도 보행·지도·독립 검토 근거가 �
 });
 
 test('단일 지원 시설은 묶음별 명시적 승인 목록과 같고 지도·제공 보류 시설은 제외',async()=>{
-  for(const [file,count,held] of [['2026-12-06-standalone.json',45,3],['2026-12-06-standalone-followup.json',26,5]]){
+  for(const [file,count,held] of [['2026-12-06-standalone.json',45,3],['2026-12-06-standalone-followup.json',26,5],['2026-12-07-standalone-noncentral.json',27,5]]){
     const review=JSON.parse(await readFile(new URL('../catalog-reviews/'+file,import.meta.url),'utf8'));
     const batches=reviewedStandaloneBatches.filter(b=>b.reference===review.reference);
     const records=expandReviewedBatches(batches);
@@ -69,6 +103,14 @@ test('단일 지원 시설은 묶음별 명시적 승인 목록과 같고 지도
     assert.deepEqual(records.map(c=>c.facilityId).sort(),review.intersections.filter(e=>e.status==='approved').flatMap(e=>e.facilityIds).sort());
     assert.ok(!records.some(c=>review.intersections.some(e=>e.status==='held'&&e.intersectionId===c.intersectionId)));
     assert.ok(records.every(c=>c.verification.method==='single-map-review'));
+    if(file==='2026-12-07-standalone-noncentral.json'){
+      assert.ok(batches.every(b=>b.standaloneEvidence.centerDistanceMeters>=10&&b.standaloneEvidence.centerDistanceMeters<=60
+        &&b.standaloneEvidence.candidateIntersectionCount===1&&b.standaloneEvidence.originalReasons.length===0
+        &&b.standaloneEvidence.originalSuggestedDirection===b.crossings[0].signalDirection
+        &&b.signalCheck.quotaDay==='2026-12-07'&&b.signalCheck.upstreamCalls===1));
+      assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),Array.from({length:28},(_,i)=>i+32).filter(q=>q!==55));
+      assert.equal(review.intersections.find(e=>e.intersectionId==='3029').signalCheck.reason,'보행신호 데이터가 누락됐습니다.');
+    }
   }
-  assert.equal(reviewedStandaloneBatches.length,71);
+  assert.equal(reviewedStandaloneBatches.length,98);
 });

@@ -2,7 +2,7 @@
 import {readFile,writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
-import {expandReviewedBatches} from "../worker/catalog-batch.js";
+import {expandReviewedBatches,validStandaloneEvidence} from "../worker/catalog-batch.js";
 import {compileCatalog} from "../worker/catalog.js";
 
 export function importReviewedCrosswalks(mapping, review, checks, existing=[], now=Date.now()) {
@@ -35,13 +35,10 @@ export function importReviewedCrosswalks(mapping, review, checks, existing=[], n
         const candidates=mapping.candidates.filter(candidate=>candidate.mapping.intersectionId===entry.intersectionId);
         const providedDirections=Object.keys(check.directions).filter(key=>check.directions[key].available===true);
         const distance=c.intersections[0]?.distanceMeters;
-        if(entry.facilityIds.length!==1 || candidates.length!==1 || !Number.isFinite(distance) || distance<0 || distance>=10
-          || providedDirections.length!==1 || providedDirections[0]!==field
-          || !c.mapping.reasons.includes('near-center')
-          || c.mapping.reasons.some(reason=>!['near-center','sector-boundary','no-straight-group'].includes(reason)))
-          throw Error("단일 시설·근접 제어기·유일 보행 필드의 명시적 대조가 필요합니다: "+id);
-        standaloneEvidence={candidateFacilityCount:candidates.length,centerDistanceMeters:distance,providedDirections,
+        standaloneEvidence={candidateFacilityCount:candidates.length,candidateIntersectionCount:c.intersections.length,centerDistanceMeters:distance,providedDirections,
           originalSuggestedDirection:c.mapping.suggestedSignalDirection,originalReasons:[...c.mapping.reasons]};
+        if(entry.facilityIds.length!==1 || !validStandaloneEvidence(standaloneEvidence,field))
+          throw Error("단일 시설·근접 제어기·유일 보행 필드의 명시적 대조가 필요합니다: "+id);
       }
       usedFacilities.add(id);center=c.intersections[0]; name=center.name; district=c.district;
       crossings.push({facilityId:id,latitude:c.latitude,longitude:c.longitude,signalDirection:field});

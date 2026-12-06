@@ -1,5 +1,6 @@
 import { catalogRecords } from "./catalog-data.js";
 import { parseSeoulSignal } from "./signal-response.js";
+import { validStandaloneEvidence } from "./catalog-batch.js";
 
 const DIRECTIONS = new Set(["nt", "et", "st", "wt", "ne", "se", "sw", "nw"]);
 const text = value => typeof value === "string" && value.trim().length > 0;
@@ -32,13 +33,7 @@ export function compileCatalog(records) {
       throw Error(`공개할 검수 근거·위치·보행 방향이 불완전합니다: ${item.id}`);
     }
     if (review.method === "single-map-review") {
-      const single=review.standaloneEvidence;
-      if (!single || single.candidateFacilityCount!==1
-        || !Number.isFinite(single.centerDistanceMeters) || single.centerDistanceMeters<0 || single.centerDistanceMeters>=10
-        || !Array.isArray(single.providedDirections) || single.providedDirections.length!==1 || single.providedDirections[0]!==item.signalDirection
-        || !DIRECTIONS.has(single.originalSuggestedDirection)
-        || !Array.isArray(single.originalReasons) || !single.originalReasons.includes('near-center')
-        || single.originalReasons.some(reason=>!['near-center','sector-boundary','no-straight-group'].includes(reason)))
+      if (!validStandaloneEvidence(review.standaloneEvidence,item.signalDirection))
         throw Error(`단일 시설·제어기·유일 보행 필드 대조 근거가 불완전합니다: ${item.id}`);
     }
     if (["rule-map-review","single-map-review"].includes(review.method)) {
