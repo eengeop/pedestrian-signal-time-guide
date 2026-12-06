@@ -59,11 +59,16 @@ test('커밋된 단일 소스에서도 보행·지도·독립 검토 근거가 �
   ]){const b=structuredClone(reviewedStandaloneBatches[0]);change(b);assert.throws(()=>compileCatalog(expandReviewedBatches([b])));}
 });
 
-test('45개 단일 지원 시설은 명시적 지도 승인 목록과 같고 보류 세 곳은 제외',async()=>{
-  const review=JSON.parse(await readFile(new URL('../catalog-reviews/2026-12-06-standalone.json',import.meta.url),'utf8'));
-  const records=expandReviewedBatches(reviewedStandaloneBatches);
-  assert.equal(records.length,45);
-  assert.deepEqual(records.map(c=>c.facilityId).sort(),review.intersections.filter(e=>e.status==='approved').flatMap(e=>e.facilityIds).sort());
-  assert.ok(!records.some(c=>['2578','23124','20846'].includes(c.intersectionId)));
-  assert.ok(records.every(c=>c.verification.method==='single-map-review'));
+test('단일 지원 시설은 묶음별 명시적 승인 목록과 같고 지도·제공 보류 시설은 제외',async()=>{
+  for(const [file,count,held] of [['2026-12-06-standalone.json',45,3],['2026-12-06-standalone-followup.json',26,5]]){
+    const review=JSON.parse(await readFile(new URL('../catalog-reviews/'+file,import.meta.url),'utf8'));
+    const batches=reviewedStandaloneBatches.filter(b=>b.reference===review.reference);
+    const records=expandReviewedBatches(batches);
+    assert.equal(records.length,count);
+    assert.equal(review.intersections.filter(e=>e.status==='held').length,held);
+    assert.deepEqual(records.map(c=>c.facilityId).sort(),review.intersections.filter(e=>e.status==='approved').flatMap(e=>e.facilityIds).sort());
+    assert.ok(!records.some(c=>review.intersections.some(e=>e.status==='held'&&e.intersectionId===c.intersectionId)));
+    assert.ok(records.every(c=>c.verification.method==='single-map-review'));
+  }
+  assert.equal(reviewedStandaloneBatches.length,71);
 });
