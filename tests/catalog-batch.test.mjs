@@ -18,16 +18,16 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
-test("검토 묶음은 132개 교차로·397개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
+test("검토 묶음은 180개 교차로·493개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
-  assert.equal(reviewedSeoulBatches.length,132);assert.equal(compiled.length,397);
-  assert.equal(new Set(records.map(c=>c.facilityId)).size,397);
+  assert.equal(reviewedSeoulBatches.length,180);assert.equal(compiled.length,493);
+  assert.equal(new Set(records.map(c=>c.facilityId)).size,493);
   assert.ok(!records.some(c=>["216","2484","1071","3352","131"].includes(c.intersectionId)));
   assert.ok(!records.some(c=>c.facilityId==="06-0000012770"));
   assert.ok(compiled.every(c=>c.verificationMethod==="rule-map-review"));
 });
-test('12월 6일 방향 묶음별 승인 시설과 공개 목록이 같고 지도 보류 시설은 제외',async()=>{
-  for(const [file,count,heldCount,quotaStart,facilitiesPerGroup] of [['2026-12-06-three-directions.json',21,9,74,3],['2026-12-06-three-directions-followup.json',36,24,95,3],['2026-12-06-two-directions.json',35,10,131,2]]){
+test('12월 6일 방향 묶음별 승인 시설과 공개 목록이 같고 보류 시설은 제외',async()=>{
+  for(const [file,count,heldCount,quotaStart,facilitiesPerGroup,unavailableQuota] of [['2026-12-06-three-directions.json',21,9,74,3],['2026-12-06-three-directions-followup.json',36,24,95,3],['2026-12-06-two-directions.json',35,10,131,2],['2026-12-06-two-directions-followup.json',48,34,166,2,172]]){
     const review=JSON.parse(await readFile(new URL('../catalog-reviews/'+file,import.meta.url),'utf8'));
     const batches=reviewedSeoulBatches.filter(b=>b.reference===review.reference);
     const records=expandReviewedBatches(batches);
@@ -36,7 +36,7 @@ test('12월 6일 방향 묶음별 승인 시설과 공개 목록이 같고 지�
     const held=review.intersections.filter(e=>e.status==='held').flatMap(e=>e.facilityIds);
     assert.equal(held.length,heldCount);assert.ok(!records.some(c=>held.includes(c.facilityId)));
     assert.ok(batches.every(b=>b.crossings.length===facilitiesPerGroup&&b.signalCheck.quotaDay==='2026-12-06'&&b.signalCheck.upstreamCalls===1));
-    assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),Array.from({length:count},(_,i)=>i+quotaStart));
+    assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),Array.from({length:count+(unavailableQuota?1:0)},(_,i)=>i+quotaStart).filter(value=>value!==unavailableQuota));
   }
 });
 test("묶음의 같은 시설·방향 중복과 미승인·근거 누락은 빌드 차단",()=>{
