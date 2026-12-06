@@ -1,0 +1,541 @@
+{
+  "checkedOn": "2026-12-06",
+  "checkedBy": "개발 검토(에이전트)",
+  "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/41",
+  "mappingSources": {
+    "ruleSource": "https://t-data.seoul.go.kr/dataprovide/download.do?id=10000",
+    "candidatesSha256": "d9d5fd9e1cbea8f2f1ea1b4dd6b6266896e279ff3fc25051a05692802485ce93",
+    "connectionSource": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146",
+    "connectionsSha256": "647aaabcc2c612b67b22601564058fe8aba3792b69ff4e95e77847d42242efc4"
+  },
+  "intersections": [
+    {
+      "intersectionId": "2969",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "강남대로 북측 별도 횡단 구간과 남측 정류장을 구분했다. 중앙섬을 거치는 중간 횡단 구간에 시설·제어기 좌표가 모인다. 단일 시설에 대해 유일하게 관측된 보행 필드 wt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000022314"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "2112",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "양재대로를 가로지르는 주 횡단 구간에 시설·제어기 좌표가 모인다. 서측 진황도로의 측면 횡단 표시와 위치를 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 et를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000011697"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "1650",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "양천로 북서~남동 도로를 가로지르는 중간 횡단 구간에 시설·제어기 좌표가 모인다. 주변 주유소 출입부의 별도 횡단 표시와 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 ne를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000037767"
+      ],
+      "standaloneSignalDirection": "ne"
+    },
+    {
+      "intersectionId": "1112",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "봉천로를 남북으로 가로지르는 횡단 표시와 시설·제어기 좌표를 대조했다. 접속 골목과 주 도로 횡단 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000004327"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "380",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "능동로 횡단 구간과 시설·제어기 좌표를 대조했다. 동측 골목 접속부의 횡단 표시와 주 도로를 건너는 시설 위치를 구별했다. 단일 시설에 대해 유일하게 관측된 보행 필드 wt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000050634"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "3357",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "중앙로 고척근린시장 입구의 주 도로 횡단 구간과 시설·제어기 좌표를 대조했다. 시장 연결 골목을 주 도로 횡단 위치와 구별했다. 단일 시설에 대해 유일하게 관측된 보행 필드 wt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000005527"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "32538",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "시흥대로에서 북측 시흥사거리 본 교차로와 남측 연등 횡단 구간을 구분했다. 중앙 구간을 포함해 도로를 가로지르는 남측 횡단 위치에 시설·제어기 좌표가 모인다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000004710"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "4095",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "화랑로와 북측 녹지 가장자리를 잇는 중간 횡단 표시를 대조했다. 서측 교차로의 별도 횡단 표시와 분리된 시설·제어기 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000048855"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "21174",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "해등로 창원초교 동측 횡단 표시와 시설·제어기 좌표를 대조했다. 남쪽 큰 교차로와 학교 앞 연등 시설을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000018244"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "22356",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "천호대로 아파트 사이 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 서측 용두4교 연결부의 별도 횡단 표시와 분리된 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 nt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000014536"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "7591",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "상도로 신대방삼거리 본 교차로 동측의 중간 횡단 표시를 대조했다. 지하철 출구 통로와 지상 시설 위치를 구별했다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000024190"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "23867",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "망원로 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 동측 월드컵로·망원우체국 교차로의 별도 횡단 표시와 분리된 연등 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 nt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000047220"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "2578",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "held",
+      "roadReview": "가재울미래로와 접속도로 주변에 여러 횡단 표시가 있고 시설·제어기 좌표가 두 주 도로 횡단 위치 사이에 놓인다. 유일 보행 필드 se가 어느 횡단 구간인지 위치만으로 확정하지 않고 보류한다.",
+      "facilityIds": [
+        "06-0000000867"
+      ],
+      "standaloneSignalDirection": "se"
+    },
+    {
+      "intersectionId": "23305",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "사평대로 제일약품 본사 앞 연등 횡단 표시와 시설·제어기 좌표를 대조했다. 동측 서운로 교차로의 별도 횡단 표시와 분리된 서측 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 nt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000046067"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "23124",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "held",
+      "roadReview": "좌표 부근에는 한양대 진입 연결부의 짧은 횡단 표시가 있고 왕십리로 본선의 큰 횡단 표시는 동측에 떨어져 있다. et 보행 필드의 정확한 적용 횡단 구간과 시설 위치를 더 대조해야 하므로 보류한다.",
+      "facilityIds": [
+        "06-0000029709"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "20846",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "held",
+      "roadReview": "내부순환로 고가와 길음교교차로·램프가 중첩된다. 좌표 부근 횡단 표시가 어느 지상 접속부에 속하는지와 st 필드 적용 범위를 더 확인해야 해 보류한다.",
+      "facilityIds": [
+        "06-0000014991"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "3277",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "동남로 문정1동주민센터 앞 횡단 표시와 시설·제어기 좌표를 대조했다. 주변 골목의 작은 횡단 표시와 주 도로를 가로지르는 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 nw를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000009879"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "21486",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "등촌역 삼각 분리부 동남측 공항대로 접속 횡단 표시와 시설·제어기 좌표를 대조했다. 북서측 등촌역 본 교차로의 횡단 표시와 분리된 연등 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 nw를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000030295"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "23937",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "대림로 신영초교 인근 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 주변 접속 골목의 작은 횡단 표시와 주 도로 횡단 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 se를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000005361"
+      ],
+      "standaloneSignalDirection": "se"
+    },
+    {
+      "intersectionId": "20980",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "만리재로 분리 연결부 남동측 횡단 표시와 시설·제어기 좌표를 대조했다. 북동쪽 큰 교차로와 북서측 별도 연결 구간의 횡단 표시를 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 nw를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000045183"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "1843",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "삼일대로 낙원상가 북측 횡단 표시와 시설·제어기 좌표를 대조했다. 인사동·상가 연결 골목의 횡단 표시와 주 도로 횡단 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 et를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000002003"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "32865",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "동호로 훈련원공원 서측 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 주변 골목과 공원 출입부를 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 et를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000002382"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "3077",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "망우로 우체국 동측 횡단 표시와 시설·제어기 좌표를 대조했다. 서측 골목과 동측 버스정류장 중앙섬을 이 횡단 구간과 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 nt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000047177"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "33007",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "역삼초교 동측 남북 도로의 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 학교 출입부와 주변 골목을 주 도로 횡단 구간과 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000051528"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "34956",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "양재대로 솔베뉴 단지 서측 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 북측 양재대로151길 접속부의 별도 횡단 표시를 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000047629"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "21481",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "양천로를 가로지르는 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 북서·남동측에 떨어진 다른 횡단 표시와 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 ne를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000039756"
+      ],
+      "standaloneSignalDirection": "ne"
+    },
+    {
+      "intersectionId": "33101",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "봉천로 현대시장입구 동측 연등 횡단 표시와 시설·제어기 좌표를 대조했다. 서측 본 교차로 횡단 표시와 분리된 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 wt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000004244"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "1698",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "자양로 자양아파트 인근 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 학교·골목 출입부를 주 도로 횡단 구간과 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 wt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000040188"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "1307",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "경인로 신도림SK뷰 북측 주 도로 횡단 표시와 시설·제어기 좌표를 대조했다. 양쪽 아파트 연결도로의 작은 횡단 표시와 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 nw를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000005840"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "20366",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "덕릉로 당고개주유소 인근 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 남측 교차로와 별도 연결된 연등 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 se를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000017519"
+      ],
+      "standaloneSignalDirection": "se"
+    },
+    {
+      "intersectionId": "21972",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "장한로 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 북측 배봉초교 본 교차로와 이 남측 연등 위치를 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 et를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000033661"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "2449",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "신촌역 광장 남측 도로의 북측 횡단 표시와 시설·제어기 좌표를 대조했다. 동서 연결 골목 횡단 표시와 주 도로를 가로지르는 해당 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 et를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000001822"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "20063",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "방배중앙로 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 남측 방배로 본 교차로와 분리된 연등 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 et를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000004222"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "34903",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "돌곶이로8길 아트리치 단지·공원 북측 횡단 표시와 시설·제어기 좌표를 대조했다. 동측 한천로 교차로 및 단지 출입부의 별도 횡단 표시와 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 wt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000047404"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "33277",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "동남로 문정1동주민센터 북동측의 연등 횡단 표시와 시설·제어기 좌표를 대조했다. 남서쪽 3277 제어기 위치와 분리된 다른 횡단 구간이다. 단일 시설에 대해 유일하게 관측된 보행 필드 nw를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000024700"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "30133",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-04",
+      "status": "approved",
+      "roadReview": "목동역 본 교차로 서측의 오목로 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 북측 신정중앙로와 동측 목동역 교차로의 별도 횡단 표시를 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 nt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000011921"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "23912",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "도림초교 인근 가마산로 동측 사선 도로의 횡단 표시와 시설·제어기 좌표를 대조했다. 북측 골목의 별도 횡단 표시와 학교 앞 연등 시설을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 sw를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000006418"
+      ],
+      "standaloneSignalDirection": "sw"
+    },
+    {
+      "intersectionId": "2144",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "이촌로 분리 차도 남측 횡단 표시와 시설·제어기 좌표를 대조했다. 북쪽 별도 차도의 횡단 표시와 구별했으며 이 시설은 남측 구간만 가리킨다. 단일 시설에 대해 유일하게 관측된 보행 필드 nw를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000038916"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "1831",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "대학로 혜화역 1번 출구 남측 횡단 표시와 시설·제어기 좌표를 대조했다. 지하철 통로 표시 및 북측 동숭길 접속부와 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 wt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000048894"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "3265",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "서울광장 동측 도로를 가로지르는 횡단 표시와 시설·제어기 좌표를 대조했다. 소공로 남측 분기와 광장 내부 보행선을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 se를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000045251"
+      ],
+      "standaloneSignalDirection": "se"
+    },
+    {
+      "intersectionId": "1165",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "동일로 먹골역 교차로 북측 횡단 표시와 시설·제어기 좌표를 대조했다. 남측 동일로163길·공릉로 접속 교차로와 분리된 주 도로 횡단 구간이다. 기존 먹골 카페 앞 20883 지점과 별개다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000016002"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "329",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "개포로의 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 주변 개포로15길 접속부와 북측 골목을 주 도로 횡단 구간과 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000049070"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "2915",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "양재대로 명일시장 인근 주 도로 횡단 표시와 시설·제어기 좌표를 대조했다. 북쪽 양재대로138길 등 접속 골목과 구분된 해당 횡단 위치다. 단일 시설에 대해 유일하게 관측된 보행 필드 wt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000010068"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "22276",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "양천로27길 방화2단지와 공원 사이의 횡단 표시와 시설·제어기 좌표를 대조했다. 단지 내부 출입부 및 공원 내부 보행로와 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000013517"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "1203",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "봉천로의 진광공업사 인근 주 도로 횡단 표시와 시설·제어기 좌표를 대조했다. 봉천로47길 접속부의 작은 횡단 표시와 주 도로 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 st를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000004713"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "2321",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "고산자로 광성상가 인근 주 도로 횡단 표시와 시설·제어기 좌표를 대조했다. 고산자로40길 및 약령중앙로6길 접속부와 해당 횡단 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 et를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000014055"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "22439",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "모래내로 홍은2동주민센터 인근 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 주변 골목 접속부와 주 도로 횡단 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 se를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000000435"
+      ],
+      "standaloneSignalDirection": "se"
+    },
+    {
+      "intersectionId": "33006",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-06",
+      "status": "approved",
+      "roadReview": "사임당로 서이초교와 아파트 사이의 중간 횡단 표시와 시설·제어기 좌표를 대조했다. 학교·아파트 내부 출입부와 주 도로 횡단 구간을 구분했다. 단일 시설에 대해 유일하게 관측된 보행 필드 nt를 명시적으로 선택하며, 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000049635"
+      ],
+      "standaloneSignalDirection": "nt"
+    }
+  ]
+}
