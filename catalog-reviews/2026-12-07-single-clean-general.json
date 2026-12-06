@@ -1,0 +1,337 @@
+{
+  "checkedOn": "2026-12-07",
+  "checkedBy": "개발 검토(에이전트)",
+  "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/61",
+  "mappingSources": {
+    "ruleSource": "https://t-data.seoul.go.kr/dataprovide/download.do?id=10000",
+    "candidatesSha256": "d9d5fd9e1cbea8f2f1ea1b4dd6b6266896e279ff3fc25051a05692802485ce93",
+    "connectionSource": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146",
+    "connectionsSha256": "647aaabcc2c612b67b22601564058fe8aba3792b69ff4e95e77847d42242efc4"
+  },
+  "intersections": [
+    {
+      "intersectionId": "20745",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "통일로와 통일로92길 접속부를 대조했다. 남측 주 도로 횡단 표시의 양 끝에 wt 시설과 nw 경고 시설이 함께 놓여 같은 횡단 구간의 중복·분리 시설 여부가 불명확하다. 중심 위치와 실제 진입 도로 대응을 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000000561"
+      ]
+    },
+    {
+      "intersectionId": "2784",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "아리수로와 아리수로87길·아파트 출입부를 대조했다. 중심 남측 wt 시설이 주 도로의 서측 횡단 표시와 가까우나 중심 방위와 실제 접속로·횡단 구간이 어긋나 있어 필드 대응을 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000022927"
+      ]
+    },
+    {
+      "intersectionId": "1042",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "봉천로의 주 횡단 표시에 et·ne·nw 시설이 나뉘어 놓인다. 북측 구간의 et 시설이 별도 접속로 횡단인지 분리된 주 횡단 구간인지와 중앙 부분의 신호 대응을 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000004115"
+      ]
+    },
+    {
+      "intersectionId": "2104",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "청파로 서측 주 횡단 표시와 전자랜드 교차로 중심을 대조했다. 청파로 북측 진입 차량의 직진 오른쪽 서측 횡단 구간을 nt에 연결한다. 남측 wt 공유 후보와 동측 별도 시설은 이번 선택에 포함하지 않는다.",
+      "facilityIds": [
+        "06-0000011626"
+      ]
+    },
+    {
+      "intersectionId": "4469",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "효령로와 남측 효령로50길 접속부를 대조했다. 효령로 서측 진입 차량의 직진 오른쪽인 남측 접속로 횡단 표시를 wt에 연결하고 주 도로의 별도 sw 중심 근처 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000005643"
+      ]
+    },
+    {
+      "intersectionId": "2960",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "강남대로·마방로와 서측 진출입로20의 네 갈래를 대조했다. 서측 진입 차량의 직진 오른쪽인 강남대로 남측 주 횡단 구간을 wt에 연결하고 서측 nw·동측 별도 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000007469"
+      ]
+    },
+    {
+      "intersectionId": "3499",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "서달로 동작전화국입구의 중앙분리대·양쪽 주 횡단 구간과 남측 갈림길을 대조했다. 서측 nt 시설과 nw 시설이 중앙분리대를 기준으로 나뉘어 있어 구간별 필드 대응을 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000005065"
+      ]
+    },
+    {
+      "intersectionId": "4986",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "중앙보훈병원 정문과 진황도로 서측 출입부의 횡단 표시를 대조했다. 진황도로 북측 진입 차량의 직진 오른쪽인 서측 병원 진입 구간을 nt에 연결하고 남측 주 도로 wt 후보는 제외했다.",
+      "facilityIds": [
+        "06-0000034964"
+      ]
+    },
+    {
+      "intersectionId": "479",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "은평로·응암로·연서로의 굽은 접속부를 대조했다. 남측 연서로 진입 차량의 직진 오른쪽인 동측 은평로 횡단 표시를 st에 연결한다. 북서측·남측 공유·교통섬 분리 구간은 제외했다.",
+      "facilityIds": [
+        "06-0000000194"
+      ]
+    },
+    {
+      "intersectionId": "29",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "영동대로와 학동로의 도로축·실제 진입 방향을 대조했다. 영동대로 남측 진입 차량의 직진 오른쪽인 동측 학동로 횡단 구간을 st에 연결하고 다른 방향의 경계 후보는 포함하지 않았다.",
+      "facilityIds": [
+        "06-0000008934"
+      ]
+    },
+    {
+      "intersectionId": "4623",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "마천터널 교차로의 강일IC 쪽 서측 도로와 구마로 남서측 횡단 표시를 대조했다. 서측 진입 차량의 직진 오른쪽인 구마로 주 횡단 구간을 wt에 연결하고 교통섬 우회 구간과 북측·동측 경고 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000051250"
+      ]
+    },
+    {
+      "intersectionId": "2950",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "남부순환로와 대치미도아파트 출입부를 대조했다. 중심이 주 횡단 표시보다 서측에 치우쳐 있고 wt 시설은 남측 좁은 출입부에 놓여 주 도로 신호와 출입부 신호의 대응을 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000007907"
+      ]
+    },
+    {
+      "intersectionId": "2961",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "대모산입구역의 영동대로와 개포로 도로축을 대조했다. 영동대로 남측 진입 차량의 직진 오른쪽인 동측 개포로 횡단 표시를 st에 연결하고 교통섬 우회 통로와 경계·중심 근처 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000019633"
+      ]
+    },
+    {
+      "intersectionId": "2951",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "대치역의 삼성로와 남부순환로 도로축을 대조했다. 삼성로 남측 진입 차량의 직진 오른쪽인 동측 남부순환로 주 횡단 표시를 st에 연결하고 다른 방향의 경고 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000032257"
+      ]
+    },
+    {
+      "intersectionId": "22269",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "시흥대로 유통상가정문 서측 출입부와 횡단 표시를 대조했다. 시흥대로 북측 진입 차량의 직진 오른쪽인 서측 출입부 횡단 구간을 nt에 연결하고 남측 주 도로 횡단 구간은 제외했다.",
+      "facilityIds": [
+        "06-0000004603"
+      ]
+    },
+    {
+      "intersectionId": "3667",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "신촌로와 남측 좁은 접속부의 횡단 표시를 대조했다. 신촌로 서측 진입 차량의 직진 오른쪽 남측 접속로 구간을 wt에 연결한다. 주 도로 서측·동측 시설과 북측 별도 시설은 이번 선택에 포함하지 않는다.",
+      "facilityIds": [
+        "06-0000001083"
+      ]
+    },
+    {
+      "intersectionId": "894",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "방학로와 도당로의 네 갈래 도로축을 대조했다. 방학로 동측 진입 차량의 직진 오른쪽인 북측 도당로 횡단 표시를 et에 연결하고 나머지 근접 교차로 후보가 있는 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000017427"
+      ]
+    },
+    {
+      "intersectionId": "2638",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "신흥로와 회나무로 접속부를 대조했다. 동측 st 시설 주변에 삼각 교통섬·우회 구간이 있고 북측 et 공유 후보도 있어 어느 분리 횡단 구간에 필드가 대응하는지 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000011120"
+      ]
+    },
+    {
+      "intersectionId": "622",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "녹천교 동측 미술관길과 지하차도·동부간선도로 접속부를 대조했다. 남측 wt 시설 주변의 지상 횡단 구간과 지하차도·램프의 높이 및 분리 구간 대응이 불명확해 보류한다.",
+      "facilityIds": [
+        "06-0000017847"
+      ]
+    },
+    {
+      "intersectionId": "2043",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "등촌로와 등촌아이파크아파트 서측 접속부의 횡단 표시를 대조했다. 등촌로 북측 진입 차량의 직진 오른쪽인 서측 접속로 구간을 nt에 연결하고 남측 주 도로 횡단 구간과 구분했다.",
+      "facilityIds": [
+        "06-0000034372"
+      ]
+    },
+    {
+      "intersectionId": "388",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "종암로와 종암로8길 동측 접속부의 횡단 표시를 대조했다. 종암로 남측 진입 차량의 직진 오른쪽인 동측 골목 횡단 구간을 st에 연결하고 북측 주 도로·곡선 접속부의 별도 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000015061"
+      ]
+    },
+    {
+      "intersectionId": "2138",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "송파대로와 문정로 접속부의 도로축·횡단 표시를 대조했다. 송파대로 남측 진입 차량의 직진 오른쪽인 동측 문정로 횡단 구간을 st에 연결하고 북측·남측 주 도로 경고 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000003125"
+      ]
+    },
+    {
+      "intersectionId": "456",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "월릉교의 화랑로·북부간선도로·동부간선도로와 램프 접속부를 대조했다. 북측 et 시설이 교량·램프 주변 분리 구간과 가까워 지상 횡단 구간의 신호 대응을 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000015969"
+      ]
+    },
+    {
+      "intersectionId": "2869",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "퇴계로5가의 동호로와 퇴계로 도로축을 대조했다. 동호로 남측 진입 차량의 직진 오른쪽인 동측 퇴계로 횡단 표시를 st에 연결하고 서측 교통섬 우회 구간과 다른 경고 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000002487"
+      ]
+    },
+    {
+      "intersectionId": "761",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "동작대로 정금마을의 서측 좁은 접속부와 횡단 표시를 대조했다. 동작대로 북측 진입 차량의 직진 오른쪽 서측 구간을 nt에 연결하고 중앙분리대로 나뉜 북측·남측 주 도로 횡단 시설과 구분했다.",
+      "facilityIds": [
+        "06-0000039258"
+      ]
+    },
+    {
+      "intersectionId": "890",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "당현3교와 섬밭로의 접속부를 대조했다. 교량 서측 진입 차량의 직진 오른쪽인 남측 섬밭로 횡단 표시를 wt에 연결하고 동측 주 도로의 별도 시설과 구분했다.",
+      "facilityIds": [
+        "06-0000017570"
+      ]
+    },
+    {
+      "intersectionId": "1900",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "한글비석로와 중계9단지 양측 출입부를 대조했다. 서측 출입로 진입 차량의 직진 오른쪽인 한글비석로 남측 주 횡단 표시를 wt에 연결하고 중심 근처의 북측 et 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000041848"
+      ]
+    },
+    {
+      "intersectionId": "1958",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "중앙로와 중앙로5길·6길의 기울어진 교차로를 대조했다. 서측 nt 시설의 중심 계산은 통과하지만 실제 북측 진입 도로축이 방향 구간 경계에 가까우므로 진입각·필드 대응을 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000006291"
+      ]
+    },
+    {
+      "intersectionId": "2374",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "천호대로 용두교 동측과 남측 접속부를 대조했다. 천호대로 서측 진입 차량의 직진 오른쪽 남측 접속로 횡단 표시를 wt에 연결하고 내부순환로 고가·동측 분리 st 공유 구간과 구분했다.",
+      "facilityIds": [
+        "06-0000015100"
+      ]
+    },
+    {
+      "intersectionId": "2360",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "사가정로 장안지하차도와 램프 접속부를 대조했다. 북측 et 시설 주변의 지하차도·지상 램프·교통섬 분리 구간이 결합돼 있어 해당 횡단 구간과 필드 대응을 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000029299"
+      ]
+    },
+    {
+      "intersectionId": "179",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "천호대로와 서측 청호로의 접속부를 대조했다. 천호대로 북측 진입 차량의 직진 오른쪽인 서측 청호로 횡단 표시를 nt에 연결하고 북측 주 도로의 경계 후보와 구분했다.",
+      "facilityIds": [
+        "06-0000003322"
+      ]
+    },
+    {
+      "intersectionId": "805",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "신반포로 구반포삼거리의 동측 도로축과 북측 도로 횡단 표시를 대조했다. 동측 진입 차량의 직진 오른쪽인 북측 횡단 구간을 et에 연결하고 남측 곡선·동측 경고 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000004745"
+      ]
+    },
+    {
+      "intersectionId": "1190",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "양천로와 금낭화로 방화사거리의 도로축을 대조했다. 양천로 동측 진입 차량의 직진 오른쪽인 북측 금낭화로 주 횡단 표시를 et에 연결하고 동측 분리·서측 경계 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000013645"
+      ]
+    },
+    {
+      "intersectionId": "2060",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "한강대로·원효로와 남영역의 북측 접속부를 대조했다. 북측 et 좌표가 지도상 주 횡단 표시와 떨어져 있고 굽은 본선·측면 통로의 대응을 확정하기 어려워 추가 위치 확인을 위해 보류한다.",
+      "facilityIds": [
+        "06-0000012803"
+      ]
+    },
+    {
+      "intersectionId": "93",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "고개로와 자곡로의 도로축·횡단 표시를 대조했다. 고개로 남측 진입 차량의 직진 오른쪽인 동측 자곡로 주 횡단 구간을 st에 연결하고 서측 작은 접속로·다른 근접 후보 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000037137"
+      ]
+    },
+    {
+      "intersectionId": "1376",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "중앙로와 남측 좁은 접속로의 횡단 표시를 대조했다. 중앙로 서측 진입 차량의 직진 오른쪽인 남측 접속부 횡단 구간을 wt에 연결하고 본선 서측·동측 횡단 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000046179"
+      ]
+    }
+  ]
+}

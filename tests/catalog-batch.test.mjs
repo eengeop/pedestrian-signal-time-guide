@@ -18,14 +18,30 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
-test("검토 묶음은 210개 교차로·567개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
+test("검토 묶음은 235개 교차로·592개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
-  assert.equal(reviewedSeoulBatches.length,210);assert.equal(compiled.length,567);
-  assert.equal(new Set(records.map(c=>c.facilityId)).size,567);
+  assert.equal(reviewedSeoulBatches.length,235);assert.equal(compiled.length,592);
+  assert.equal(new Set(records.map(c=>c.facilityId)).size,592);
   assert.ok(!records.some(c=>["216","2484","1071","3352","131"].includes(c.intersectionId)));
   assert.ok(!records.some(c=>c.facilityId==="06-0000012770"));
   assert.ok(compiled.every(c=>c.verificationMethod==="rule-map-review"));
 });
+test('일반 교차로의 한 시설 추가도 일반 검증·방위 이름을 유지하고 지도 보류 11곳을 공개하지 않음',async()=>{
+  const review=JSON.parse(await readFile(new URL('../catalog-reviews/2026-12-07-single-clean-general.json',import.meta.url),'utf8'));
+  const batches=reviewedSeoulBatches.filter(b=>b.reference===review.reference);
+  const records=expandReviewedBatches(batches),compiled=compileCatalog(records);
+  assert.equal(batches.length,25);
+  assert.deepEqual(records.map(c=>c.facilityId).sort(),review.intersections.filter(e=>e.status==='approved').flatMap(e=>e.facilityIds).sort());
+  const held=review.intersections.filter(e=>e.status==='held');assert.equal(held.length,11);
+  assert.ok(!records.some(c=>held.some(e=>e.intersectionId===c.intersectionId)));
+  assert.ok(batches.every(b=>b.kind===undefined&&b.standaloneEvidence===undefined&&b.crossings.length===1
+    &&b.signalCheck.quotaDay==='2026-12-07'&&b.signalCheck.upstreamCalls===1));
+  assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),Array.from({length:25},(_,i)=>i+60));
+  assert.ok(compiled.every(c=>c.verificationMethod==='rule-map-review'&&/(서측|북측|동측|남측) 횡단보도$/.test(c.name)));
+  assert.equal(compiled.find(c=>c.intersectionId==='2104').name,'전자랜드 서측 횡단보도');
+  assert.equal(compiled.find(c=>c.intersectionId==='2138').name,'문정역 동측 횡단보도');
+});
+
 test('12월 6일 방향 묶음별 승인 시설과 공개 목록이 같고 보류 시설은 제외',async()=>{
   for(const [file,count,heldCount,quotaStart,facilitiesPerGroup,unavailableQuota] of [['2026-12-06-three-directions.json',21,9,74,3],['2026-12-06-three-directions-followup.json',36,24,95,3],['2026-12-06-two-directions.json',35,10,131,2],['2026-12-06-two-directions-followup.json',48,34,166,2,172]]){
     const review=JSON.parse(await readFile(new URL('../catalog-reviews/'+file,import.meta.url),'utf8'));
