@@ -8,7 +8,7 @@
 
 ## 현재 지원 범위
 
-지원 카탈로그에는 기존·미반영 11곳, [12월 3일 묶음 84곳](docs/fourth-seoul-batch.md), [12월 4일 묶음 72곳](docs/fifth-seoul-batch.md), [단일 시설 45곳](docs/standalone-seoul-batch.md), [단일 시설 후속 26곳](docs/standalone-seoul-followup.md), [3방향 교차로 묶음 63곳](docs/sixth-seoul-batch.md), [3방향 후속 묶음 108곳](docs/seventh-seoul-batch.md), [두 시설 묶음 70곳](docs/eighth-seoul-batch.md)을 합한 **479곳**이 포함됩니다. 서울 25개 구에 지원 지점이 있지만 각 구의 전체 횡단보도를 지원하는 뜻은 아닙니다. 먹골의 사용자 육안 확인, 일반 교차로의 공식 규칙·지도 대조, 단일 시설의 위치·유일 보행 필드 대조를 구분하며 현장 육안 검증 전인 지점은 카드에 표시합니다. 운영 반영은 승인된 PR 병합·배포 후 이뤄집니다. 모호한 보류 후보는 표시하지 않습니다. 배경지도는 서울 밖도 탐색할 수 있습니다. 초기 실사용은 지인 대상 서울권으로 제공하며 이용 가이드 콘텐츠는 계속 보류합니다.
+지원 카탈로그에는 기존·미반영 11곳, [12월 3일 묶음 84곳](docs/fourth-seoul-batch.md), [12월 4일 묶음 72곳](docs/fifth-seoul-batch.md), [단일 시설 45곳](docs/standalone-seoul-batch.md), [단일 시설 후속 26곳](docs/standalone-seoul-followup.md), [3방향 교차로 묶음 63곳](docs/sixth-seoul-batch.md), [3방향 후속 묶음 108곳](docs/seventh-seoul-batch.md), [두 시설 묶음 70곳](docs/eighth-seoul-batch.md), [두 시설 후속 묶음 96곳](docs/ninth-seoul-batch.md)을 합한 **575곳**이 포함됩니다. 서울 25개 구에 지원 지점이 있지만 각 구의 전체 횡단보도를 지원하는 뜻은 아닙니다. 먹골의 사용자 육안 확인, 일반 교차로의 공식 규칙·지도 대조, 단일 시설의 위치·유일 보행 필드 대조를 구분하며 현장 육안 검증 전인 지점은 카드에 표시합니다. 운영 반영은 승인된 PR 병합·배포 후 이뤄집니다. 모호한 보류 후보는 표시하지 않습니다. 배경지도는 서울 밖도 탐색할 수 있습니다. 초기 실사용은 지인 대상 서울권으로 제공하며 이용 가이드 콘텐츠는 계속 보류합니다.
 
 현재 시범 지점은 교차로 `20883`의 `et`(동쪽) 보행신호 필드를 사용합니다. 서울시 신호 그룹 설명상 필드의 방향은 교차로 기준이며, 이 횡단보도와의 현장 대응은 [이슈 #16](https://github.com/eengeop/pedestrian-signal-time-guide/issues/16)에 기록한 사용자 육안 확인 보고를 근거로 검증 완료 처리했습니다. 응답의 교차로 ID·방향별 상태·잔여시간·전송 시각이 맞지 않으면 시간을 숨깁니다. 표시 시간은 참고용이며 횡단 전에는 실제 신호등을 확인하세요.
 
