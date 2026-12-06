@@ -1,0 +1,376 @@
+{
+  "checkedOn": "2026-12-07",
+  "checkedBy": "개발 검토(에이전트)",
+  "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/59",
+  "mappingSources": {
+    "ruleSource": "https://t-data.seoul.go.kr/dataprovide/download.do?id=10000",
+    "candidatesSha256": "d9d5fd9e1cbea8f2f1ea1b4dd6b6266896e279ff3fc25051a05692802485ce93",
+    "connectionSource": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146",
+    "connectionsSha256": "647aaabcc2c612b67b22601564058fe8aba3792b69ff4e95e77847d42242efc4"
+  },
+  "intersections": [
+    {
+      "intersectionId": "933",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "한천로 휘경여중 동측의 단일 주 횡단 표시와 근접 제어기 위치를 대조했다. 학교 내부 통로·동측 골목 출입부와 구분하고 해당 시설을 유일한 보행 제공 필드 wt에 명시적으로 연결한다.",
+      "facilityIds": [
+        "06-0000015143"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "36",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "국제기술학교 인근 남북 주 도로의 단일 횡단 표시와 근접 제어기를 대조했다. 동서측 작은 골목의 횡단 표시와 주 도로 시설을 구분하고 유일한 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000008122"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "31",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "학동로의 단일 주 횡단 표시와 근접 제어기 위치를 대조했다. 북측 학동로45길·남측 건물 출입부의 작은 횡단 구간과 구분하고 유일한 보행 제공 필드 st를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000003463"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "588",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "정릉로와 정릉로31길·내부순환로 교각 부근에서 시설 좌표가 북측 좁은 접속로에 있고 제어기 중심은 주 도로에 놓인다. 고가·지상·접속로 횡단 구간의 신호 대응을 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000014874"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "2375",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "고산자로 제기새마을금고 인근의 단일 주 횡단 표시와 근접 제어기를 대조했다. 고산자로50길의 작은 출입 구간·정류장과 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000014789"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "1091",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "강서로 내발산초교 앞의 단일 주 횡단 표시와 근접 제어기를 대조했다. 양측 좁은 접속로·건물 출입부의 작은 횡단 구간과 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000012089"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "23019",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "도곡로의 단일 주 횡단 표시와 근접 제어기를 대조했다. 도곡로23길 등 좁은 출입부의 작은 횡단 표시와 구분하고 유일 보행 제공 필드 st를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000007962"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "23005",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "봉은사로 구서울의료원 인근 시설 좌표 주변에서 주 도로를 가로지르는 횡단 표시가 지도상 명확히 구분되지 않는다. 실제 횡단 구간 위치와 신호 대응을 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000009137"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "3629",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "탄천1교·삼전로·대치지하차도와 램프가 결합돼 있다. 시설 좌표가 가리키는 지상 횡단 구간과 램프·교통섬 연결 구간의 신호 대응을 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000037895"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "3604",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "노해로 상계주공6단지 정문 인근의 단일 주 횡단 표시와 근접 제어기를 대조했다. 단지 출입부·주변 정류장과 구분하고 유일 보행 제공 필드 st를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000017321"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "2652",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "노량진로와 노량진로17길 접속부의 북측 단일 횡단 표시와 근접 제어기를 대조했다. 주 도로 반대편 골목·교통섬 통로와 구분하고 유일 보행 제공 필드 et를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000004889"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "23361",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "도곡로 역삼중 앞의 단일 주 횡단 표시와 근접 제어기를 대조했다. 도곡로43길·학교 출입부의 작은 횡단 표시와 구분하고 유일 보행 제공 필드 st를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000007500"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "4046",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "서초대로 서초아르누보호텔 인근 단일 주 횡단 표시와 근접 제어기를 대조했다. 서초대로 북측 작은 출입로·우측 고속도로 인접 구간과 구분하고 유일 보행 제공 필드 st를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000006818"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "2814",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "양재대로 러스크강동병원 인근 단일 주 횡단 표시와 근접 제어기를 대조했다. 양재대로133길의 작은 접속부와 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000015623"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "2999",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "논현로 광성빌딩 인근의 단일 주 횡단 표시와 근접 제어기를 대조했다. 논현로32길과 서측 작은 출입부·정류장을 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000007991"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "37",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "언주로 관세청입구 북측의 단일 주 횡단 표시와 근접 제어기를 대조했다. 언주로140길·기관 출입부의 작은 횡단 구간과 구분하고 유일 보행 제공 필드 et를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000008451"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "197",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "난곡로 난우지구대 인근의 단일 주 횡단 표시와 근접 제어기를 대조했다. 난곡로63길 등 작은 출입부의 횡단 표시와 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000044677"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "1754",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "화랑로 삼육대 정문 진입부의 북서측 단일 횡단 표시와 근접 제어기를 대조했다. 주 도로·학교 내부 통로·교통섬 우회 구간을 구분하고 유일 보행 제공 필드 ne를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000016910"
+      ],
+      "standaloneSignalDirection": "ne"
+    },
+    {
+      "intersectionId": "384",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "양재IC의 염곡동지하차도·램프·주 도로가 결합돼 있으며 시설 좌표는 남동측 램프에 있다. 지상 횡단 표시와 제어기·다른 높이 도로의 신호 대응을 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000008666"
+      ],
+      "standaloneSignalDirection": "sw"
+    },
+    {
+      "intersectionId": "33",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "학동로 학동치안센터 인근 단일 주 횡단 표시와 근접 제어기를 대조했다. 학동로33길 등 작은 접속로·지하철 표기와 구분하고 유일 보행 제공 필드 st를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000003468"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "205",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "경인로 한영대학교 인근 북측 접속부의 단일 횡단 표시와 근접 제어기를 대조했다. 주 도로·동측 다른 골목·주변 출입부를 구분하고 유일 보행 제공 필드 et를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000005739"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "24040",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "반포대로 서초3동우체국 인근 단일 주 횡단 표시와 근접 제어기를 대조했다. 반포대로22길과 반대편 좁은 접속로의 횡단 구간을 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000003933"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "26",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "삼성로 삼성동센트럴아이파크 인근 단일 주 횡단 표시와 근접 제어기를 대조했다. 봉은사로116길·단지 출입부의 작은 횡단 구간을 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000008384"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "23045",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "선릉로 역삼영동아파트 인근 단일 주 횡단 표시와 근접 제어기를 대조했다. 선릉로63길·60길과 건물 출입부의 작은 횡단 표시를 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000007506"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "996",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "남부순환로 까치고개 남측 인헌길 접속부의 단일 횡단 표시와 근접 제어기를 대조했다. 주 도로·북측 다른 골목을 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000004131"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "23778",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "영등포로 양남사거리 인근의 단일 주 횡단 표시와 근접 제어기를 대조했다. 영등포로11길과 남측 좁은 출입부의 횡단 표시를 구분하고 유일 보행 제공 필드 nt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000049364"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "2987",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "언주로 개포경남아파트 인근의 단일 주 횡단 표시와 근접 제어기를 대조했다. 단지 출입부·주변 정류장과 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000007732"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "3029",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "선릉로 구룡중 앞의 단일 주 횡단 표시와 근접 제어기를 대조했다. 학교 출입부·동측 단지 내부 통로와 구분하고 유일 보행 제공 필드 wt를 명시적으로 선택한다. 2026-12-07 명시적 재확인에서 유일한 대상 보행 제공 필드 조건을 충족하지 못해 지원 반영을 보류했다. 재시도하지 않았다.",
+      "facilityIds": [
+        "06-0000008255"
+      ],
+      "standaloneSignalDirection": "wt",
+      "signalCheck": {
+        "checkedAt": "2026-12-06T18:52:09.119Z",
+        "httpStatus": 200,
+        "payloadSha256": "74812881a05121036de1869538f74bb4d18f9b408706f4cac794a683ad94d6c5",
+        "quotaDay": "2026-12-07",
+        "quotaUsed": 55,
+        "upstreamCalls": 1,
+        "expectedDirection": "wt",
+        "providedDirections": [],
+        "reason": "보행신호 데이터가 누락됐습니다."
+      }
+    },
+    {
+      "intersectionId": "4011",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "잠원로 한신종합상가 인근 단일 주 횡단 표시와 근접 제어기를 대조했다. 단지 출입부·작은 접속로와 구분하고 유일 보행 제공 필드 st를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000007094"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "2390",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "회기로 홍릉초교 인근의 단일 주 횡단 표시와 근접 제어기를 대조했다. 양측 학교·기관 출입부의 작은 횡단 표시와 구분하고 유일 보행 제공 필드 st를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000015095"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "434",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "방학로 동부센트레빌아파트 인근의 단일 주 횡단 표시와 근접 제어기를 대조했다. 도봉로 인접 골목·남측 단지 출입부의 작은 횡단 표시와 구분하고 유일 보행 제공 필드 nt를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000017405"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "4075",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "노원로 선경아파트입구의 단일 주 횡단 표시와 근접 제어기를 대조했다. 단지 출입로·북측 작은 골목의 횡단 표시와 구분하고 유일 보행 제공 필드 sw를 명시적으로 선택한다.",
+      "facilityIds": [
+        "06-0000017025"
+      ],
+      "standaloneSignalDirection": "sw"
+    }
+  ]
+}

@@ -1,6 +1,19 @@
 const sides = {nt:"서측",et:"북측",st:"동측",wt:"남측",ne:"북서측",se:"북동측",sw:"남동측",nw:"남서측"};
 const ingress = {nt:"북측",et:"동측",st:"남측",wt:"서측",ne:"북동측",se:"남동측",sw:"남서측",nw:"북서측"};
 
+// The importer and production compiler use the same single-facility evidence rules.
+export function validStandaloneEvidence(single, signalDirection) {
+  if (!single || single.candidateFacilityCount!==1
+    || !Number.isFinite(single.centerDistanceMeters) || single.centerDistanceMeters<0 || single.centerDistanceMeters>60
+    || !Array.isArray(single.providedDirections) || single.providedDirections.length!==1 || single.providedDirections[0]!==signalDirection
+    || !Object.hasOwn(ingress,signalDirection) || !Object.hasOwn(ingress,single.originalSuggestedDirection)
+    || !Array.isArray(single.originalReasons)) return false;
+  if(single.centerDistanceMeters<10) return single.originalReasons.includes('near-center')
+    && single.originalReasons.every(reason=>['near-center','sector-boundary','no-straight-group'].includes(reason));
+  return single.candidateIntersectionCount===1 && single.originalReasons.length===0
+    && single.originalSuggestedDirection===signalDirection;
+}
+
 // This consumes reviewed source records only, never proximity candidates or live responses.
 // compileCatalog subsequently validates every emitted position and historical signal observation.
 export function expandReviewedBatches(batches) {
