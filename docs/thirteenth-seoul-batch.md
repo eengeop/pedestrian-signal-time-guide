@@ -42,4 +42,8 @@
 
 ## 다음 작업
 
-사용자 승인 후 병합·자동 배포·운영 확인이 필요하다. 나머지 서울 후보와 보류 시설의 추가 근거를 검토한다. 일반 교차로에서 한 시설만 통과한 것과 실제 단일 시설을 구분하며 전체 확대 [이슈 #28](https://github.com/eengeop/pedestrian-signal-time-guide/issues/28)은 유지한다. 이용 가이드 콘텐츠는 보류한다.
+나머지 서울 후보와 보류 시설의 추가 근거를 검토한다. 일반 교차로에서 한 시설만 통과한 것과 실제 단일 시설을 구분하며 전체 확대 [이슈 #28](https://github.com/eengeop/pedestrian-signal-time-guide/issues/28)은 유지한다. 이용 가이드 콘텐츠는 보류한다.
+
+## 운영 반영 완료
+
+2026-12-07 사용자 승인으로 [PR #62](https://github.com/eengeop/pedestrian-signal-time-guide/pull/62)을 병합했다. 병합 커밋은 `8fbb7131587b60108350b1c61594e9f0da4c9be6`이고 이슈 #61이 자동 종료됐다. Cloudflare 배포 `55581bca`의 `Ready`(29초)를 확인했다. 운영 전자랜드의 서측 핀 1개·카드·현장 육안 검증 전 안내를 확인했고 신호 확인 버튼은 누르지 않았다. 운영 카탈로그는 701곳이다.
