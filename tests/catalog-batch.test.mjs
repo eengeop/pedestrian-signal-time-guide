@@ -18,16 +18,16 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
-test("검토 묶음은 387개 교차로·744개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
+test("검토 묶음은 419개 교차로·776개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
-  assert.equal(reviewedSeoulBatches.length,387);assert.equal(compiled.length,744);
-  assert.equal(new Set(records.map(c=>c.facilityId)).size,744);
+  assert.equal(reviewedSeoulBatches.length,419);assert.equal(compiled.length,776);
+  assert.equal(new Set(records.map(c=>c.facilityId)).size,776);
   assert.ok(!records.some(c=>["216","2484","1071","3352","131"].includes(c.intersectionId)));
   assert.ok(!records.some(c=>c.facilityId==="06-0000012770"));
   assert.ok(compiled.every(c=>c.verificationMethod==="rule-map-review"));
 });
 test('일반 교차로의 한 시설 추가도 일반 검증·방위 이름을 유지하고 묶음별 지도 보류를 공개하지 않음',async()=>{
-  for(const [file,count,heldCount,quotaStart] of [['2026-12-07-single-clean-general.json',25,11,60],['2026-12-07-single-clean-followup.json',31,9,85],['2026-12-07-single-clean-third.json',33,7,116],['2026-12-07-single-clean-fourth.json',33,7,149],['2026-12-07-single-clean-fifth.json',25,15,182],['2026-12-07-single-clean-sixth.json',30,10,207]]){
+  for(const [file,count,heldCount,quotaStart] of [['2026-12-07-single-clean-general.json',25,11,60],['2026-12-07-single-clean-followup.json',31,9,85],['2026-12-07-single-clean-third.json',33,7,116],['2026-12-07-single-clean-fourth.json',33,7,149],['2026-12-07-single-clean-fifth.json',25,15,182],['2026-12-07-single-clean-sixth.json',30,10,207],['2026-12-07-single-clean-seventh.json',32,10,237]]){
   const review=JSON.parse(await readFile(new URL('../catalog-reviews/'+file,import.meta.url),'utf8'));
   const batches=reviewedSeoulBatches.filter(b=>b.reference===review.reference);
   const records=expandReviewedBatches(batches),compiled=compileCatalog(records);
@@ -54,9 +54,12 @@ test('일반 교차로의 한 시설 추가도 일반 검증·방위 이름을 �
   }else if(file==='2026-12-07-single-clean-fifth.json'){
     assert.equal(compiled.find(c=>c.intersectionId==='49').name,'신사역 동측 횡단보도');
     assert.equal(compiled.find(c=>c.intersectionId==='424').name,'우이교 북동측 횡단보도');
-  }else{
+  }else if(file==='2026-12-07-single-clean-sixth.json'){
     assert.equal(compiled.find(c=>c.intersectionId==='878').name,'면목4치안센터 동측 횡단보도');
     assert.equal(compiled.find(c=>c.intersectionId==='4089').name,'서울여대 북서측 횡단보도');
+  }else{
+    assert.equal(compiled.find(c=>c.intersectionId==='3843').name,'당인리발전소 남측 횡단보도');
+    assert.equal(compiled.find(c=>c.intersectionId==='1676').name,'광장자이아파트 북서측 횡단보도');
   }
   }
 });
