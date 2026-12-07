@@ -3,7 +3,7 @@
 ## 제품 목표와 현재 범위
 
 - 목표는 사용자가 **지원되는 횡단보도**를 선택하고 버튼을 눌러 보행신호 상태와 남은 시간을 확인하는 서비스다. 먹골역은 첫 시범 지역이며 서비스명, 데이터 모델, 화면 구조를 특정 지역에 고정하지 않는다.
-- 지원 카탈로그는 일반·기존 700곳과 단일 시설 98곳을 합한 798곳이다. 서울 25개 구에 지원 지점이 있으나 서울 전체 지원은 아니다. `catalog-reviews/`와 `worker/catalog-reviewed-batches.js`, `worker/catalog-reviewed-standalone.js`에서 근거를 추적한다. 먹골은 사용자 육안 확인, 일반 교차로는 `rule-map-review`, 단일 시설은 `single-map-review`로 구분하며 현장 육안 검증 전임을 카드에 안내한다. 운영 반영은 승인·병합·배포 후다. 보류 후보는 지원 핀으로 표시하지 않는다.
+- 지원 카탈로그는 일반·기존 725곳과 단일 시설 98곳을 합한 823곳이다. 서울 25개 구에 지원 지점이 있으나 서울 전체 지원은 아니다. `catalog-reviews/`와 `worker/catalog-reviewed-batches.js`, `worker/catalog-reviewed-standalone.js`에서 근거를 추적한다. 먹골은 사용자 육안 확인, 일반 교차로는 `rule-map-review`, 단일 시설은 `single-map-review`로 구분하며 현장 육안 검증 전임을 카드에 안내한다. 운영 반영은 승인·병합·배포 후다. 보류 후보는 지원 핀으로 표시하지 않는다.
 - 배포 대상은 Cloudflare Workers이며 GitHub 저장소 `eengeop/pedestrian-signal-time-guide`를 소스 기준으로 삼는다. 서버 비밀값과 회원·등록 정보는 GitHub에 넣지 않는다.
 - 이 문서는 구현 지침이다. 사용자가 추후 내리는 구체적인 요구가 이 문서와 다르면 사용자 요구를 우선하고 문서도 함께 갱신한다.
 

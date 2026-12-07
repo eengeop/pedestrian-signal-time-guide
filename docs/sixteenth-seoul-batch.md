@@ -42,4 +42,8 @@
 
 ## 다음 작업
 
-사용자 승인 후 병합·자동 배포·운영 확인이 필요하다. 나머지 서울 후보와 보류 시설의 근거를 검토하고 전체 확대 [이슈 #28](https://github.com/eengeop/pedestrian-signal-time-guide/issues/28)은 유지한다. 이용 가이드 콘텐츠는 보류한다.
+나머지 서울 후보와 보류 시설의 근거를 검토하고 전체 확대 [이슈 #28](https://github.com/eengeop/pedestrian-signal-time-guide/issues/28)은 유지한다. 이용 가이드 콘텐츠는 보류한다.
+
+## 운영 반영 완료
+
+2026-12-07 사용자 승인으로 [PR #68](https://github.com/eengeop/pedestrian-signal-time-guide/pull/68)을 병합했다. 병합 커밋은 `0e6b1c7b8551a9302560e2f0898aa0eccfa94f08`이고 이슈 #67이 자동 종료됐다. Cloudflare 배포 `ea95d5bf`의 `Ready`(43초)를 확인했다. 운영 서라벌고교의 서측 핀 1개·카드·현장 육안 검증 전 안내를 확인했고 신호 확인 버튼은 누르지 않았다. 운영 카탈로그는 798곳이다.
