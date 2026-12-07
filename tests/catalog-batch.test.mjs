@@ -18,10 +18,10 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
-test("검토 묶음은 419개 교차로·776개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
+test("검토 묶음은 427개 교차로·787개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
-  assert.equal(reviewedSeoulBatches.length,419);assert.equal(compiled.length,776);
-  assert.equal(new Set(records.map(c=>c.facilityId)).size,776);
+  assert.equal(reviewedSeoulBatches.length,427);assert.equal(compiled.length,787);
+  assert.equal(new Set(records.map(c=>c.facilityId)).size,787);
   assert.ok(!records.some(c=>["216","2484","1071","3352","131"].includes(c.intersectionId)));
   assert.ok(!records.some(c=>c.facilityId==="06-0000012770"));
   assert.ok(compiled.every(c=>c.verificationMethod==="rule-map-review"));
@@ -61,6 +61,31 @@ test('일반 교차로의 한 시설 추가도 일반 검증·방위 이름을 �
     assert.equal(compiled.find(c=>c.intersectionId==='3843').name,'당인리발전소 남측 횡단보도');
     assert.equal(compiled.find(c=>c.intersectionId==='1676').name,'광장자이아파트 북서측 횡단보도');
   }
+  }
+});
+
+test('부분 제공은 승인 시설만 공개하고 미제공·보류 시설과 복수 필드 일반 검토를 구분',async()=>{
+  const review=JSON.parse(await readFile(new URL('../catalog-reviews/2026-12-07-partial-fields.json',import.meta.url),'utf8'));
+  const approved=review.intersections.filter(e=>e.status==='approved'),held=review.intersections.filter(e=>e.status==='held');
+  const batches=reviewedSeoulBatches.filter(b=>b.reference===review.reference);
+  const records=expandReviewedBatches(batches),compiled=compileCatalog(records);
+  assert.equal(approved.length,8);assert.equal(held.length,8);assert.equal(records.length,11);
+  assert.deepEqual(records.map(c=>c.facilityId).sort(),approved.flatMap(e=>e.facilityIds).sort());
+  const excluded=new Set(review.intersections.flatMap(e=>[...(e.status==='held'?e.facilityIds:[]),...e.unavailableFacilityIds]));
+  assert.ok(!records.some(c=>excluded.has(c.facilityId)));
+  assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),Array.from({length:8},(_,i)=>269+i));
+  assert.ok(batches.every(b=>b.kind===undefined&&b.standaloneEvidence===undefined&&b.signalCheck.upstreamCalls===1&&b.signalCheck.quotaDay==='2026-12-07'));
+  assert.deepEqual(batches.find(b=>b.intersectionId==='1175').crossings.map(c=>c.signalDirection).sort(),['et','st','wt']);
+  assert.deepEqual(batches.find(b=>b.intersectionId==='823').crossings.map(c=>c.signalDirection).sort(),['et','wt']);
+  for(const id of ['23299','551']){
+    assert.equal(approved.find(e=>e.intersectionId===id).providedDirections.length,2);
+    assert.equal(batches.find(b=>b.intersectionId===id).crossings[0].signalDirection,'wt');
+    assert.equal(compiled.find(c=>c.intersectionId===id).verificationMethod,'rule-map-review');
+    assert.match(compiled.find(c=>c.intersectionId===id).name,/남측 횡단보도$/);
+  }
+  for(const batch of batches){
+    const provided=approved.find(e=>e.intersectionId===batch.intersectionId).providedDirections;
+    assert.ok(batch.crossings.every(c=>provided.includes(c.signalDirection)));
   }
 });
 
