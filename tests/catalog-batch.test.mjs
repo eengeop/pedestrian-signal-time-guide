@@ -18,16 +18,16 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
-test("검토 묶음은 332개 교차로·689개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
+test("검토 묶음은 357개 교차로·714개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
-  assert.equal(reviewedSeoulBatches.length,332);assert.equal(compiled.length,689);
-  assert.equal(new Set(records.map(c=>c.facilityId)).size,689);
+  assert.equal(reviewedSeoulBatches.length,357);assert.equal(compiled.length,714);
+  assert.equal(new Set(records.map(c=>c.facilityId)).size,714);
   assert.ok(!records.some(c=>["216","2484","1071","3352","131"].includes(c.intersectionId)));
   assert.ok(!records.some(c=>c.facilityId==="06-0000012770"));
   assert.ok(compiled.every(c=>c.verificationMethod==="rule-map-review"));
 });
 test('일반 교차로의 한 시설 추가도 일반 검증·방위 이름을 유지하고 묶음별 지도 보류를 공개하지 않음',async()=>{
-  for(const [file,count,heldCount,quotaStart] of [['2026-12-07-single-clean-general.json',25,11,60],['2026-12-07-single-clean-followup.json',31,9,85],['2026-12-07-single-clean-third.json',33,7,116],['2026-12-07-single-clean-fourth.json',33,7,149]]){
+  for(const [file,count,heldCount,quotaStart] of [['2026-12-07-single-clean-general.json',25,11,60],['2026-12-07-single-clean-followup.json',31,9,85],['2026-12-07-single-clean-third.json',33,7,116],['2026-12-07-single-clean-fourth.json',33,7,149],['2026-12-07-single-clean-fifth.json',25,15,182]]){
   const review=JSON.parse(await readFile(new URL('../catalog-reviews/'+file,import.meta.url),'utf8'));
   const batches=reviewedSeoulBatches.filter(b=>b.reference===review.reference);
   const records=expandReviewedBatches(batches),compiled=compileCatalog(records);
@@ -48,9 +48,12 @@ test('일반 교차로의 한 시설 추가도 일반 검증·방위 이름을 �
   }else if(file==='2026-12-07-single-clean-third.json'){
     assert.equal(compiled.find(c=>c.intersectionId==='2589').name,'숭실대정문 서측 횡단보도');
     assert.equal(compiled.find(c=>c.intersectionId==='3934').name,'대림우성2차아파트 북서측 횡단보도');
-  }else{
+  }else if(file==='2026-12-07-single-clean-fourth.json'){
     assert.equal(compiled.find(c=>c.intersectionId==='3918').name,'서라벌고교 서측 횡단보도');
     assert.equal(compiled.find(c=>c.intersectionId==='477').name,'역촌사거리 북서측 횡단보도');
+  }else{
+    assert.equal(compiled.find(c=>c.intersectionId==='49').name,'신사역 동측 횡단보도');
+    assert.equal(compiled.find(c=>c.intersectionId==='424').name,'우이교 북동측 횡단보도');
   }
   }
 });
