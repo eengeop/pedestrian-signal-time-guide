@@ -1,0 +1,373 @@
+{
+  "checkedOn": "2026-12-07",
+  "checkedBy": "개발 검토(에이전트)",
+  "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/71",
+  "mappingSources": {
+    "ruleSource": "https://t-data.seoul.go.kr/dataprovide/download.do?id=10000",
+    "candidatesSha256": "d9d5fd9e1cbea8f2f1ea1b4dd6b6266896e279ff3fc25051a05692802485ce93",
+    "connectionSource": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146",
+    "connectionsSha256": "647aaabcc2c612b67b22601564058fe8aba3792b69ff4e95e77847d42242efc4"
+  },
+  "intersections": [
+    {
+      "intersectionId": "878",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "면목4치안센터 동일로와 면목로27길 접속부를 대조했다. 남측 진입 차량의 직진 오른쪽인 동측 골목 횡단 표시를 st에 연결하고 본선 북측 중심 근처 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000016246"
+      ]
+    },
+    {
+      "intersectionId": "3307",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "성락주유소앞 가마산로와 신길로의 기울어진 도로축을 대조했다. 남서측 nw 시설에 대응하는 북측 진입 도로가 nw·nt 경계 주변이므로 실제 방향 코드를 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000022557"
+      ]
+    },
+    {
+      "intersectionId": "858",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "성북구청입구 동소문로와 북서측 접속부를 대조했다. 북서측 진입 차량의 직진 오른쪽인 동소문로 남서측 주 횡단 표시를 nw에 연결하고 북측 여러 공유 후보·동측 경계·남동측 별도 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000015792"
+      ]
+    },
+    {
+      "intersectionId": "415",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "두산약국삼거리 덕릉로와 북서측 접속부를 대조했다. 덕릉로 동측 진입 차량의 직진 오른쪽인 북측 접속부 횡단 표시를 et에 연결하고 본선 양측 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000018780"
+      ]
+    },
+    {
+      "intersectionId": "3733",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "영등포경찰서 국회대로와 영신로의 지상 접속부를 대조했다. 국회대로 서측 진입 차량의 직진 오른쪽인 영신로 남측 횡단 표시를 wt에 연결하고 본선 시설·신월여의지하도로 표기를 구분했다.",
+      "facilityIds": [
+        "06-0000012752"
+      ]
+    },
+    {
+      "intersectionId": "928",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "신가초교앞 양재대로와 송이로의 회전된 도로축을 대조했다. 북서측 진입 차량의 직진 오른쪽인 양재대로 남서측 주 횡단 표시를 nw에 연결하고 북서측 공유·동측·남동측 경계 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000038322"
+      ]
+    },
+    {
+      "intersectionId": "2932",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "화곡사거리 강서로와 곰달래로의 기울어진 도로축을 대조했다. 서측 nt 시설에 대응하는 북측 본선 진입각이 nt·nw 경계에 가까워 추가 확인을 위해 보류한다.",
+      "facilityIds": [
+        "06-0000039692"
+      ]
+    },
+    {
+      "intersectionId": "2183",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "신정푸른마을입구 신월로와 남측 접속로를 대조했다. 서측 진입 차량의 직진 오른쪽인 남측 접속로 횡단 표시를 wt에 연결하고 본선 양측 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000035759"
+      ]
+    },
+    {
+      "intersectionId": "91",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "율현삼거리 헌릉로와 밤고개로25길의 회전된 도로축을 대조했다. 헌릉로 북동측 진입 차량의 직진 오른쪽인 북서측 접속로 횡단 표시를 ne에 연결하고 남서측 본선 시설·위례터널 표기를 구분했다.",
+      "facilityIds": [
+        "06-0000008157"
+      ]
+    },
+    {
+      "intersectionId": "1286",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "외발산사거리 방화대로와 외발산지하차도 주변의 교통섬·분리 본선을 대조했다. nt 선택 시설의 주 횡단 구간과 우회·분리 구간 대응이 불명확하고 주변 공유 후보가 있어 추가 확인을 위해 보류한다.",
+      "facilityIds": [
+        "06-0000023874"
+      ]
+    },
+    {
+      "intersectionId": "23888",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "신길삼거리(연등)1 영등포로의 굽은 본선과 신길로 접속부를 대조했다. 남서측 nw 시설에 대응하는 북측 본선 진입 방향이 nw·nt 경계 주변이므로 실제 코드 추가 확인을 위해 보류한다.",
+      "facilityIds": [
+        "06-0000005951"
+      ]
+    },
+    {
+      "intersectionId": "2830",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "한양공고앞 을지로와 퇴계로의 비대칭 접속부를 대조했다. nw 선택 좌표는 남서측에 있으나 실제 서쪽으로 굽은 본선 진입축과 대응이 불명확하고 교통섬·분리 구간이 있어 보류한다.",
+      "facilityIds": [
+        "06-0000012414"
+      ]
+    },
+    {
+      "intersectionId": "4871",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "힐스테이트청량리 왕산로의 굽은 본선과 남서측 접속로를 대조했다. 북서측 진입 차량의 직진 오른쪽인 남서측 접속부 횡단 표시를 nw에 연결하고 북서측 본선·남동측 별도 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000053270"
+      ]
+    },
+    {
+      "intersectionId": "1525",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "목동13.14단지 목동동로와 목동동로8길의 지상 도로축을 대조했다. 남측 진입 차량의 직진 오른쪽인 동측 접속부 횡단 표시를 st에 연결하고 서측·북측 시설 및 남서쪽 철도 표기를 구분했다.",
+      "facilityIds": [
+        "06-0000028697"
+      ]
+    },
+    {
+      "intersectionId": "989",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "대림삼거리 시흥대로의 갈라지는 본선과 중앙 분리 공간을 대조했다. 서측 nt 선택 시설이 본선 분기 사이의 횡단 구간에 있어 주 도로·우회 구간과 필드 대응을 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000005859"
+      ]
+    },
+    {
+      "intersectionId": "2042",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "가양3.5단지 양천로와 허준로의 회전된 도로축을 대조했다. 남서측 진입 차량의 직진 오른쪽인 양천로 남동측 주 횡단 표시를 sw에 연결하고 북측·남서측 다수 공유 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000036923"
+      ]
+    },
+    {
+      "intersectionId": "3698",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "서울가든호텔 마포대로와 양측 접속로의 회전된 도로축을 대조했다. 북동측 진입 차량의 직진 오른쪽인 북서측 접속부 횡단 표시를 ne에 연결하고 남측·남서측 경계·분리 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000018997"
+      ]
+    },
+    {
+      "intersectionId": "1412",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "궁동터널입구 신정로의 굽은 본선과 북측 접속부를 대조했다. 북서측 ne 선택 시설에 대응하는 북동측 본선 진입각이 ne·et 경계 주변이므로 실제 방향 코드를 더 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000025360"
+      ]
+    },
+    {
+      "intersectionId": "3003",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "봉은공원 봉은사로와 남측 접속로를 대조했다. 서측 진입 차량의 직진 오른쪽인 남측 접속부 횡단 표시를 wt에 연결하고 서측 본선 경계 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000019426"
+      ]
+    },
+    {
+      "intersectionId": "2431",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "북가좌삼거리 수색로와 응암로의 회전된 도로축을 대조했다. 수색로 남동측 진입 차량의 직진 오른쪽인 북동측 응암로 횡단 표시를 se에 연결하고 북서측 본선 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000000847"
+      ]
+    },
+    {
+      "intersectionId": "422",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "수송초교 한천로와 양측 접속로의 회전된 도로축을 대조했다. 남서측 진입 차량의 직진 오른쪽인 한천로 남동측 주 횡단 표시를 sw에 연결하고 북서측 본선 별도 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000018167"
+      ]
+    },
+    {
+      "intersectionId": "3959",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "예일여고 연서로와 양측 접속부를 대조했다. 남서측 진입 차량의 직진 오른쪽인 남동측 접속로 횡단 표시를 sw에 연결하고 북동측 중심 근처·서측·남측 경계 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000000727"
+      ]
+    },
+    {
+      "intersectionId": "1070",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "석관지구대앞 한천로와 북동측 접속로를 대조했다. 한천로 남동측 진입 차량의 직진 오른쪽인 북동측 접속부 횡단 표시를 se에 연결하고 본선 양측·동측·서측 경고 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000015814"
+      ]
+    },
+    {
+      "intersectionId": "4019",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "고속터미널 신반포로와 반포대로의 도로축을 대조했다. 신반포로 서측 진입 차량의 직진 오른쪽인 반포대로 남측 주 횡단 표시를 wt에 연결하고 양 끝 교통섬 우회 통로·북측·서측 별도 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000055754"
+      ]
+    },
+    {
+      "intersectionId": "3045",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "역삼영동아파트 선릉로와 선릉로68길 접속부를 대조했다. 서측 진입 차량의 직진 오른쪽인 선릉로 남측 주 횡단 표시를 wt에 연결하고 서측 접속로 별도 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000008498"
+      ]
+    },
+    {
+      "intersectionId": "1571",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "관악현대아파트 관악로와 성현로 접속부를 대조했다. 관악로 남측 진입 차량의 직진 오른쪽인 동측 접속로 횡단 표시를 st에 연결하고 서측 공유·남측 본선 시설 및 북쪽 육교를 구분했다.",
+      "facilityIds": [
+        "06-0000003977"
+      ]
+    },
+    {
+      "intersectionId": "22803",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "강서교육지원청입구(연등) 화곡로와 월정로의 도로축을 대조했다. 화곡로 서측 진입 차량의 직진 오른쪽인 월정로 남측 횡단 표시를 wt에 연결하고 동측 본선·북서측 접속부 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000012376"
+      ]
+    },
+    {
+      "intersectionId": "3103",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "서울대입구역사거리 남부순환로와 관악로의 도로축을 대조했다. 남부순환로 서측 진입 차량의 직진 오른쪽인 관악로 남측 주 횡단 표시를 wt에 연결하고 다른 세 측면의 시설·양 끝 교통섬 우회 통로·지하철 출입 표기를 구분했다.",
+      "facilityIds": [
+        "06-0000044750"
+      ]
+    },
+    {
+      "intersectionId": "2237",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "잠실학원사거리 석촌호수로와 삼전로의 기울어진 도로축을 대조했다. 석촌호수로 서측 진입 차량의 직진 오른쪽인 삼전로 남측 주 횡단 표시를 wt에 연결하고 끝부분 교통섬 우회 통로·다른 측면 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000011524"
+      ]
+    },
+    {
+      "intersectionId": "4930",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "LG에스엘씨 마곡중앙8로와 마곡중앙6로 접속부를 대조했다. 서측 진입 차량의 직진 오른쪽인 남측 접속로 횡단 표시를 wt에 연결하고 본선 서측·남동측 경계 후보를 구분했다.",
+      "facilityIds": [
+        "06-0000051458"
+      ]
+    },
+    {
+      "intersectionId": "2506",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "광명대교남단 서부샛길과 가산디지털2로의 고가·교량·분리 구간을 대조했다. wt 선택 좌표 주변에 교통섬과 여러 보행 후보가 나뉘어 있고 주 구간·우회 구간의 필드 대응을 확정하기 어려워 보류한다.",
+      "facilityIds": [
+        "06-0000037610"
+      ]
+    },
+    {
+      "intersectionId": "70",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "방이사거리 오금로와 위례성대로의 회전된 도로축을 대조했다. 북동측 se 시설에 대응하는 남동측 본선 진입각이 se·et 경계 주변이므로 실제 방향 코드를 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000009514"
+      ]
+    },
+    {
+      "intersectionId": "57",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "가로수길교차로 압구정로와 가로수길의 도로축을 대조했다. 남측 진입 차량의 직진 오른쪽인 압구정로 동측 주 횡단 표시를 st에 연결하고 북측 중심 근처·서측·남측 별도 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000003462"
+      ]
+    },
+    {
+      "intersectionId": "2453",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "연가교 모래내로와 연가교의 지상 접속부를 대조했다. 연가교 남동측 진입 차량의 직진 오른쪽인 모래내로 북동측 주 횡단 표시를 se에 연결하고 내부순환로 고가·램프 및 다른 공유 시설과 구분했다.",
+      "facilityIds": [
+        "06-0000026944"
+      ]
+    },
+    {
+      "intersectionId": "2446",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "송림기사식당 모래내로와 가좌로의 회전된 도로축을 대조했다. 북동측 진입 차량의 직진 오른쪽인 북서측 가좌로 접속부 횡단 표시를 ne에 연결하고 본선 양측 시설·내부순환로 고가를 구분했다.",
+      "facilityIds": [
+        "06-0000000856"
+      ]
+    },
+    {
+      "intersectionId": "23864",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "동명여고(연등) 통일로와 동측 접속로를 대조했다. 통일로 남동측 진입 차량의 직진 오른쪽인 북동측 접속부 횡단 표시를 se에 연결하고 북서측 본선 별도 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000005127"
+      ]
+    },
+    {
+      "intersectionId": "3818",
+      "mapCheckedOn": "2026-12-07",
+      "status": "held",
+      "roadReview": "서울교 여의대방로의 교량·고가·다중 교통섬을 대조했다. 북서측 ne 선택 시설이 램프와 분리 구간 주변에 있어 주 횡단 구간·우회 구간의 대응을 추가 확인하기 위해 보류한다.",
+      "facilityIds": [
+        "06-0000004691"
+      ]
+    },
+    {
+      "intersectionId": "56",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "광림교회 압구정로와 압구정로20길 접속부를 대조했다. 압구정로 남서측 진입 차량의 직진 오른쪽인 남동측 접속부 횡단 표시를 sw에 연결하고 본선 북동측 경계 시설은 제외했다.",
+      "facilityIds": [
+        "06-0000007861"
+      ]
+    },
+    {
+      "intersectionId": "3851",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "메세나폴리스몰 양화로와 월드컵로3길 접속부를 대조했다. 양화로 북측 진입 차량의 직진 오른쪽인 서측 월드컵로3길 횡단 표시를 nt에 연결하고 본선 남측 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000018873"
+      ]
+    },
+    {
+      "intersectionId": "4089",
+      "mapCheckedOn": "2026-12-07",
+      "status": "approved",
+      "roadReview": "서울여대 화랑로와 학교 북서측 진입부를 대조했다. 화랑로 북동측 진입 차량의 직진 오른쪽인 북서측 학교 진입부 횡단 표시를 ne에 연결하고 본선 동측 중심 근처 시설을 구분했다.",
+      "facilityIds": [
+        "06-0000017684"
+      ]
+    }
+  ]
+}
