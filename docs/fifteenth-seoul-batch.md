@@ -43,4 +43,8 @@
 
 ## 다음 작업
 
-사용자 승인 후 병합·자동 배포·운영 확인이 필요하다. 나머지 서울 후보와 보류 시설의 근거를 검토하고 전체 확대 [이슈 #28](https://github.com/eengeop/pedestrian-signal-time-guide/issues/28)은 유지한다. 이용 가이드 콘텐츠는 보류한다.
+나머지 서울 후보와 보류 시설의 근거를 검토하고 전체 확대 [이슈 #28](https://github.com/eengeop/pedestrian-signal-time-guide/issues/28)은 유지한다. 이용 가이드 콘텐츠는 보류한다.
+
+## 운영 반영 완료
+
+2026-12-07 사용자 승인으로 [PR #66](https://github.com/eengeop/pedestrian-signal-time-guide/pull/66)을 병합했다. 병합 커밋은 `f22254c4b9ca2215abd155d24628641a2c186169`이고 이슈 #65가 자동 종료됐다. Cloudflare 배포 `37280613`의 `Ready`(44초)를 확인했다. 운영 숭실대정문의 서측 핀 1개·카드·현장 육안 검증 전 안내를 확인했고 신호 확인 버튼은 누르지 않았다. 운영 카탈로그는 765곳이다.
