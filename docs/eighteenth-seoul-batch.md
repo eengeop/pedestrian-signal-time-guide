@@ -40,4 +40,8 @@
 
 ## 다음 작업
 
-사용자 승인 후 병합·자동 배포·운영 확인이 필요하다. 나머지 서울 후보와 보류 시설 검토는 전체 확대 [이슈 #28](https://github.com/eengeop/pedestrian-signal-time-guide/issues/28)에서 계속한다. 이용 가이드 콘텐츠 개발은 보류한다.
+나머지 서울 후보와 보류 시설 검토는 전체 확대 [이슈 #28](https://github.com/eengeop/pedestrian-signal-time-guide/issues/28)에서 계속한다. 이용 가이드 콘텐츠 개발은 보류한다.
+
+## 운영 반영 완료
+
+2026-12-07 사용자 승인으로 [PR #72](https://github.com/eengeop/pedestrian-signal-time-guide/pull/72)을 병합했다. 병합 커밋은 `e0b223b26e52150f0375f4300e2afdd7e990ef8d`이고 이슈 #71이 자동 종료됐다. Cloudflare 배포 `cbe0d081`의 `Ready`(51초)를 확인했다. 운영 면목4치안센터 동측 핀 1개·카드·현장 육안 검증 전 안내를 확인했고 신호 확인 버튼은 누르지 않았다. 운영 카탈로그는 853곳이다.
