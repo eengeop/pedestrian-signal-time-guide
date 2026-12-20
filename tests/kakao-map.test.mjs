@@ -75,6 +75,20 @@ test("검토 지도는 시설·교차로를 구분하고 다음 후보에서 이
   map.review({...item("next"),facilityId:"NEXT"},[],[]);
   assert.ok(fake.overlays.slice(0,3).every(o=>o.map===null));assert.equal(fake.lines[0].map,null);
 });
+test("내 위치 표시는 핀과 구분하고 새 위치 확인 시 이전 표시만 교체",()=>{
+  const context=vm.createContext({window:{},document:document()});vm.runInContext(mapClient,context);
+  const fake=sdk(), map=context.window.PedestrianMap.create(fake.maps,new Element());
+  map.renderPins([item("crossing")],null,()=>{},()=>{});
+  const pin=fake.overlays[0];
+  map.showCurrentLocation({latitude:35.1796,longitude:129.0756});
+  const first=fake.overlays.at(-1);
+  assert.equal(first.content.className,"current-location-dot");
+  assert.equal(first.content.attributes["aria-label"],"확인한 내 위치");
+  assert.equal(fake.native[0].center.lat,35.1796);assert.equal(fake.native[0].center.lng,129.0756);
+  map.showCurrentLocation({latitude:37.5,longitude:127.1});
+  assert.equal(first.map,null);assert.ok(pin.map);assert.equal(fake.native[0].level,2);
+  map.showCurrentLocation(null);assert.equal(fake.overlays.at(-1).map,null);assert.ok(pin.map);
+});
 test("SDK는 공식 HTTPS 주소로 한 번만 로드하고 키 누락·네트워크 실패는 재시도하지 않음",async()=>{
   const doc=document(), timers=[];
   const context=vm.createContext({window:{},document:doc,setTimeout:fn=>{timers.push(fn);return 1;},clearTimeout:()=>{}});
@@ -99,14 +113,16 @@ test("SDK 초기화 완료를 기다리고 무응답 제한 후 도착한 콜백
   }
 });
 
-async function appHarness(mapAvailable,verificationMethod){
-  const elements=new Map(), doc=document(), requests=[], callbacks={}, moves=[];
+async function appHarness(mapAvailable,verificationMethod,locationOptions={}){
+  const elements=new Map(), doc=document(), requests=[], callbacks={}, moves=[], locations=[], locationRequests=[];
   doc.getElementById=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
+  doc.getElementById("map-locate").disabled=true;
   const area=new Element();area.dataset={mapLat:"35.18",mapLon:"129.07"};area.disabled=true;
   doc.querySelectorAll=()=>[area];
   const crossing={...item("mega"),direction:"보행",coordinatePrecision:"facility",verificationMethod};
-  const map={bounds:()=>[37,126,38,128],onIdle:fn=>{callbacks.idle=fn;},moveTo:(item,level)=>{moves.push({item,level});callbacks.idle();},renderPins:(items,selected,onSelect,onExpand)=>{callbacks.select=onSelect;callbacks.expand=onExpand;}};
-  const context=vm.createContext({document:doc,window:{PedestrianMap:{load:async()=>{if(!mapAvailable)throw Error("지도 로딩 실패");return {};},create:()=>map}},
+  const map={bounds:()=>[37,126,38,128],onIdle:fn=>{callbacks.idle=fn;},moveTo:(item,level)=>{moves.push({item,level});callbacks.idle();},showCurrentLocation:item=>{locations.push(item);if(item)map.moveTo(item,2);},renderPins:(items,selected,onSelect,onExpand)=>{callbacks.select=onSelect;callbacks.expand=onExpand;}};
+  const geolocation={getCurrentPosition:(success,failure,options)=>{if(locationOptions.throws)throw Error("location failure");locationRequests.push({success,failure,options});}};
+  const context=vm.createContext({document:doc,navigator:{geolocation:locationOptions.unsupported?undefined:geolocation},window:{isSecureContext:locationOptions.secure!==false,PedestrianMap:{load:async()=>{if(!mapAvailable)throw Error("지도 로딩 실패");return {};},create:()=>map}},
     localStorage:{removeItem(){}},setInterval(){},fetch:async(url,options)=>{
       requests.push({url,method:options?.method||"GET"});
       if(url==="/api/config")return Response.json({serverKeyConfigured:true,kakaoMapJsKey:"a".repeat(32)});
@@ -115,8 +131,48 @@ async function appHarness(mapAvailable,verificationMethod){
     }});
   vm.runInContext(appClient,context);
   const flush=async()=>{for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));};
-  await flush();return {elements,area,callbacks,requests,moves,flush};
+  await flush();return {elements,area,callbacks,requests,moves,locations,locationRequests,flush};
 }
+
+test("현재 위치는 버튼을 누를 때만 한 번 요청하고 위치 갱신·지도 이동은 신호를 조회하지 않음",async()=>{
+  const app=await appHarness(true), button=app.elements.get("map-locate");
+  assert.equal(app.locationRequests.length,0);assert.equal(button.disabled,false);
+  button.events.click();button.events.click();assert.equal(app.locationRequests.length,1);
+  assert.equal(button.disabled,true);assert.equal(button.attributes["aria-busy"],"true");
+  assert.deepEqual(JSON.parse(JSON.stringify(app.locationRequests[0].options)),{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+  app.locationRequests[0].success({coords:{latitude:35.1796,longitude:129.0756,accuracy:24.6}});await app.flush();
+  assert.equal(app.moves.at(-1).item.latitude,35.1796);assert.equal(app.moves.at(-1).item.longitude,129.0756);
+  assert.equal(button.disabled,false);assert.equal(button.attributes["aria-busy"],"false");
+  assert.match(app.elements.get("location-message").textContent,/파란 점.*25m.*다시 누르면/);
+  button.events.click();assert.equal(app.locationRequests.length,2);assert.equal(app.locations.at(-1),null);
+  app.locationRequests[1].success({coords:{latitude:37.5,longitude:127.1,accuracy:10}});await app.flush();
+  assert.equal(app.moves.at(-1).item.latitude,37.5);
+  assert.equal(app.requests.filter(r=>r.url.startsWith("/api/signal")).length,0);
+  assert.ok(app.requests.every(r=>r.method==="GET"));
+});
+
+test("위치 거부·실패·시간 초과·잘못된 좌표는 안내 후 재시도할 수 있고 자동 재요청하지 않음",async()=>{
+  for(const [code,message] of [[1,/권한/],[2,/위치 설정/],[3,/시간이 초과/],[0,/확인하지 못/]]){
+    const app=await appHarness(true), button=app.elements.get("map-locate");
+    button.events.click();app.locationRequests[0].failure({code});await app.flush();
+    assert.equal(button.disabled,false);assert.match(app.elements.get("location-message").textContent,message);
+    assert.equal(app.moves.length,0);assert.equal(app.locationRequests.length,1);
+    button.events.click();assert.equal(app.locationRequests.length,2);
+    app.locationRequests[1].success({coords:{latitude:NaN,longitude:181}});
+    assert.equal(app.moves.length,0);assert.equal(button.disabled,false);
+    assert.equal(app.requests.filter(r=>r.url.startsWith("/api/signal")).length,0);
+  }
+});
+
+test("위치 미지원·보안 연결 없음·동기 예외·지도 실패도 사용할 수 있는 안내를 제공",async()=>{
+  for(const [options,message] of [[{unsupported:true},/지원하지/],[{secure:false},/HTTPS/],[{throws:true},/확인하지 못/]]){
+    const app=await appHarness(true,undefined,options), button=app.elements.get("map-locate");
+    button.events.click();assert.match(app.elements.get("location-message").textContent,message);
+    assert.equal(button.disabled,false);assert.equal(app.locationRequests.length,0);
+  }
+  const app=await appHarness(false);assert.equal(app.elements.get("map-locate").disabled,true);
+  assert.match(app.elements.get("location-message").textContent,/지도가 준비되지/);
+});
 test("지도 이동·핀·클러스터·등록은 신호를 조회하지 않고 버튼 연속 클릭은 1회만 조회",async()=>{
   const app=await appHarness(true);
   const areaSelect=app.elements.get("map-area");
