@@ -8,8 +8,11 @@ const label = document.getElementById("label");
 const detail = document.getElementById("detail");
 const updated = document.getElementById("updated");
 const check = document.getElementById("check");
+const locate = document.getElementById("map-locate");
+const locationMessage = document.getElementById("location-message");
 const catalog = new Map(), shown = new Set(), saved = new Set();
 let selected = null, last = null, busy = false, serverKey = false, map = null, loadVersion = 0;
+let locating = false;
 localStorage.removeItem("pedestrian-signal-api-key");
 localStorage.removeItem("pedestrian-selected-signal");
 
@@ -81,6 +84,43 @@ function renderMarkers(){
   if (!map) return;
   map.renderPins(catalog.values(), selected, id => {addCard(id);choose(id);}, ids => ids.forEach(addCard));
 }
+function locateMe(){
+  if (!map || locating) return;
+  if (window.isSecureContext === false) {
+    locationMessage.textContent = "현재 위치는 HTTPS 보안 연결에서 사용할 수 있습니다.";
+    return;
+  }
+  if (!navigator.geolocation) {
+    locationMessage.textContent = "이 브라우저는 현재 위치를 지원하지 않습니다. 지도나 위치 목록을 이용해 주세요.";
+    return;
+  }
+  locating = true; locate.disabled = true; locate.textContent = "위치 확인 중…";
+  locate.setAttribute("aria-busy", "true");
+  map.showCurrentLocation(null);
+  locationMessage.textContent = "현재 위치를 확인하고 있습니다. 위치 접근 요청이 표시되면 허용해 주세요.";
+  function finish(message){
+    locating = false; locate.disabled = false; locate.textContent = "현재 위치";
+    locate.setAttribute("aria-busy", "false"); locationMessage.textContent = message;
+  }
+  function failed(error){
+    const messages = {
+      1:"위치 접근이 거부되었습니다. 브라우저의 사이트 설정에서 위치 권한을 허용한 뒤 다시 눌러 주세요.",
+      2:"현재 위치를 확인할 수 없습니다. 기기의 위치 설정과 연결 상태를 확인한 뒤 다시 눌러 주세요.",
+      3:"위치 확인 시간이 초과되었습니다. 다시 눌러 주세요."
+    };
+    finish(messages[error?.code] || "현재 위치를 확인하지 못했습니다. 잠시 후 다시 눌러 주세요.");
+  }
+  try {
+    navigator.geolocation.getCurrentPosition(position => {
+      const {latitude, longitude, accuracy} = position.coords || {};
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) { failed(); return; }
+      map.showCurrentLocation({latitude, longitude});
+      const precision = Number.isFinite(accuracy) && accuracy >= 0 ? "위치 오차 약 " + Math.max(1, Math.round(accuracy)).toLocaleString("ko-KR") + "m" : "위치 정확도 정보 없음";
+      finish("파란 점이 확인한 내 위치입니다. " + precision + " · 다시 누르면 갱신됩니다.");
+    }, failed, {enableHighAccuracy:true, timeout:10000, maximumAge:0});
+  } catch { failed(); }
+}
+locate.addEventListener("click", locateMe);
 async function loadViewport(){
   if (!map) return;
   const version = ++loadVersion, bbox = map.bounds().join(",");
@@ -142,6 +182,7 @@ fetch("/api/config", { cache: "no-store" }).then(response => { if(!response.ok)t
   serverKey = !!data.serverKeyConfigured; resetSignal();
   const maps = await window.PedestrianMap.load(data.kakaoMapJsKey);
   map = window.PedestrianMap.create(maps, document.getElementById("map"));
+  locate.disabled = false;
   document.querySelectorAll("button[data-map-lat]").forEach(button => {button.disabled=false;button.addEventListener("click", () => {
     map.moveTo({latitude:Number(button.dataset.mapLat),longitude:Number(button.dataset.mapLon)});
   });});
@@ -155,5 +196,6 @@ fetch("/api/config", { cache: "no-store" }).then(response => { if(!response.ok)t
   document.getElementById("map").textContent = error.message || "지도 설정을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
   document.getElementById("map").classList.add("map-error");
   document.getElementById("map-note").hidden = true;
+  locationMessage.textContent = "지도가 준비되지 않아 현재 위치로 이동할 수 없습니다.";
 });
 })();`;

@@ -28,6 +28,9 @@ const page = `<!doctype html>
 .crosswalk-card{margin-bottom:12px}.crosswalk-card.primary{border-color:#2b7549}.crosswalk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.crosswalk-actions button{border:0;border-radius:11px;padding:10px 12px;background:#e9f1e7;color:#245635;font-weight:750;cursor:pointer}.crosswalk-actions button:first-child{background:#214f33;color:white}.crosswalk-actions button:disabled{opacity:.6;cursor:wait}#crosswalk-message{min-height:1em;font-size:12px;color:#526e59}.cluster-marker{background:#214f33;color:white;min-width:38px;width:auto;padding:0 8px}
 </style>
 <style>.marker{width:40px;height:40px;padding:0;cursor:pointer;font-size:16px}.marker:focus-visible{outline:3px solid #e59d20;outline-offset:3px}.map-error{display:grid;place-items:center;padding:25px;text-align:center;font-size:15px;line-height:1.7}.mapnote{pointer-events:none;bottom:32px;border-radius:12px;font-size:12px}.clear:disabled{opacity:.5;cursor:wait}</style>
+<style>
+.map-locate{position:absolute;top:12px;left:12px;z-index:500;min-height:44px;padding:10px 14px;border:1px solid #cbd9ca;border-radius:12px;background:white;color:#214f33;font-weight:750;box-shadow:0 2px 9px #0002;cursor:pointer}.map-locate:before{content:"◎";margin-right:7px;color:#1768ce}.map-locate:disabled{opacity:.7;cursor:wait}.map-locate:focus-visible{outline:3px solid #e59d20;outline-offset:2px}.location-message{margin:9px 2px 0;color:#526e59;font-size:12px;line-height:1.6}.current-location-dot{display:block;width:18px;height:18px;border:3px solid white;border-radius:50%;background:#1768ce;box-shadow:0 0 0 8px #1768ce33,0 2px 5px #0004;pointer-events:none}
+</style>
 </head>
 <body><main class="shell">
 <div class="top"><div class="brand"><span>🚶</span>보행자 신호등 시간 안내</div><div class="pill">서울 지원 지점 제공</div><form action="/api/auth/logout" method="post"><button class="clear" type="submit">로그아웃</button></form></div>
@@ -36,7 +39,8 @@ const page = `<!doctype html>
 <div class="route"><b>현재 지원 범위</b><i>·</i>서울 내 지도에 표시된 횡단보도</div>
 <nav aria-label="지원 위치로 이동" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${areaButtons}</nav>
 <label for="map-area" style="display:block;margin-bottom:12px;font-size:14px">지원 위치 찾기 <select id="map-area" disabled style="font:inherit;max-width:100%;padding:9px;border:1px solid #cbd9ca;border-radius:9px;background:white"><option value="">지역·교차로를 선택하세요</option>${areaOptions}</select></label>
-<div class="mapwrap"><div id="map" aria-label="지원하는 횡단보도 위치 지도"></div><div class="mapnote" id="map-note">지원 위치 안내 · 실제 보행 경로는 현장에서 확인</div></div>
+<div class="mapwrap"><div id="map" aria-label="지원하는 횡단보도 위치 지도"></div><button class="map-locate" id="map-locate" type="button" disabled aria-label="현재 위치" aria-describedby="location-message">현재 위치</button><div class="mapnote" id="map-note">지원 위치 안내 · 실제 보행 경로는 현장에서 확인</div></div>
+<p class="location-message" id="location-message" role="status" aria-live="polite">현재 위치를 누르면 위치 접근 권한을 요청합니다.</p>
 <div class="heading"><h2>선택한 횡단보도</h2><small>핀을 눌러 추가</small></div>
 <p class="intro" id="crosswalk-empty">지도에서 핀을 누르면 횡단보도 카드가 여기에 표시됩니다.</p>
 <div id="crosswalk-cards"></div><p id="crosswalk-message" role="status" aria-live="polite"></p>

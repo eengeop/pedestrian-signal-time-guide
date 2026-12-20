@@ -36,9 +36,19 @@ function create(maps, container, options = {}){
   map.addControl(new maps.ZoomControl(), maps.ControlPosition.RIGHT);
   map.setKeyboardShortcuts(true);
   if (options.scrollwheel === false) map.setZoomable(false);
-  let overlays = [], pins = new Map();
+  let overlays = [], pins = new Map(), currentLocation = null;
   function clear(){ overlays.forEach(overlay => overlay.setMap(null)); overlays = []; }
   function moveTo(item, level = 2){ map.setLevel(level); map.setCenter(position(item)); }
+  function showCurrentLocation(item){
+    if (currentLocation) currentLocation.setMap(null);
+    currentLocation = null;
+    if (!item) return;
+    const dot = document.createElement("span");
+    dot.className = "current-location-dot";
+    dot.setAttribute("role", "img"); dot.setAttribute("aria-label", "확인한 내 위치");
+    currentLocation = new maps.CustomOverlay({map, content:dot, position:position(item), xAnchor:.5, yAnchor:.5, zIndex:2});
+    moveTo(item);
+  }
   function fitCrosswalks(group){
     const bounds = new maps.LatLngBounds();
     group.forEach(item => bounds.extend(position(item)));
@@ -102,7 +112,7 @@ function create(maps, container, options = {}){
     observer.observe(container);
   }
   return {
-    moveTo, renderPins, review, clear,
+    moveTo, showCurrentLocation, renderPins, review, clear,
     bounds(){ const bounds=map.getBounds(), sw=bounds.getSouthWest(), ne=bounds.getNorthEast(); return [sw.getLat(),sw.getLng(),ne.getLat(),ne.getLng()]; },
     onIdle(callback){ maps.event.addListener(map,"idle",callback); }
   };
