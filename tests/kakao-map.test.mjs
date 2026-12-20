@@ -139,10 +139,12 @@ test("현재 위치는 버튼을 누를 때만 한 번 요청하고 위치 갱�
   assert.equal(app.locationRequests.length,0);assert.equal(button.disabled,false);
   button.events.click();button.events.click();assert.equal(app.locationRequests.length,1);
   assert.equal(button.disabled,true);assert.equal(button.attributes["aria-busy"],"true");
+  assert.equal(button.attributes["aria-label"],"현재 위치 확인 중");
   assert.deepEqual(JSON.parse(JSON.stringify(app.locationRequests[0].options)),{enableHighAccuracy:true,timeout:10000,maximumAge:0});
   app.locationRequests[0].success({coords:{latitude:35.1796,longitude:129.0756,accuracy:24.6}});await app.flush();
   assert.equal(app.moves.at(-1).item.latitude,35.1796);assert.equal(app.moves.at(-1).item.longitude,129.0756);
   assert.equal(button.disabled,false);assert.equal(button.attributes["aria-busy"],"false");
+  assert.equal(button.attributes["aria-label"],"현재 위치");assert.equal(button.title,"현재 위치");
   assert.match(app.elements.get("location-message").textContent,/파란 점.*25m.*다시 누르면/);
   button.events.click();assert.equal(app.locationRequests.length,2);assert.equal(app.locations.at(-1),null);
   app.locationRequests[1].success({coords:{latitude:37.5,longitude:127.1,accuracy:10}});await app.flush();

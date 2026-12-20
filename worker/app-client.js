@@ -94,12 +94,14 @@ function locateMe(){
     locationMessage.textContent = "이 브라우저는 현재 위치를 지원하지 않습니다. 지도나 위치 목록을 이용해 주세요.";
     return;
   }
-  locating = true; locate.disabled = true; locate.textContent = "위치 확인 중…";
+  locating = true; locate.disabled = true;
+  locate.setAttribute("aria-label", "현재 위치 확인 중"); locate.title = "현재 위치 확인 중";
   locate.setAttribute("aria-busy", "true");
   map.showCurrentLocation(null);
   locationMessage.textContent = "현재 위치를 확인하고 있습니다. 위치 접근 요청이 표시되면 허용해 주세요.";
   function finish(message){
-    locating = false; locate.disabled = false; locate.textContent = "현재 위치";
+    locating = false; locate.disabled = false;
+    locate.setAttribute("aria-label", "현재 위치"); locate.title = "현재 위치";
     locate.setAttribute("aria-busy", "false"); locationMessage.textContent = message;
   }
   function failed(error){
