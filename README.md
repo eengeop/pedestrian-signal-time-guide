@@ -24,8 +24,8 @@
 
 | 항목 | 상태 |
 | --- | --- |
-| 확인된 운영 배포 | 횡단보도 **896곳**, [PR #76](https://github.com/eengeop/pedestrian-signal-time-guide/pull/76) 지원 추가 배포 완료. 현재 위치 버튼은 [PR #81](https://github.com/eengeop/pedestrian-signal-time-guide/pull/81)까지 배포 확인 |
-| 현재 브랜치 카탈로그 | 횡단보도 **934곳** — 기존 896곳에 단일 횡단 구간 38개 추가. [최신 작업 기록](docs/twenty-first-seoul-batch.md)의 추가분은 승인·병합·배포 후 운영 반영 |
+| 확인된 운영 배포 | 횡단보도 **934곳**, [PR #82](https://github.com/eengeop/pedestrian-signal-time-guide/pull/82) 지원 추가 배포 완료. 현재 위치 버튼은 [PR #81](https://github.com/eengeop/pedestrian-signal-time-guide/pull/81)까지 배포 확인 |
+| 현재 브랜치 카탈로그 | 횡단보도 **993곳** — 기존 934곳에 단일 횡단 구간 59개 추가. [최신 작업 기록](docs/twenty-second-seoul-batch.md)의 추가분은 승인·병합·배포 후 운영 반영 |
 | 지원 지역 | 서울 25개 구에 지원 지점 존재. 서울의 모든 횡단보도를 지원하는 것은 아님 |
 | 배경지도 | 서울 밖도 탐색 가능. 조회 핀은 서울 내 검수된 지원 목록만 표시 |
 | 초기 이용 대상 | 서울권 지인 대상 운영 |
