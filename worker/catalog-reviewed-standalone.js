@@ -3,6 +3,7 @@
 // Additional map review: catalog-reviews/2026-12-21-unobserved-standalone.json (#77).
 // Follow-up: catalog-reviews/2026-12-21-standalone-survey-followup.json (#83).
 // Third survey review: catalog-reviews/2026-12-21-standalone-survey-third.json (#85).
+// Fourth survey review: catalog-reviews/2026-12-21-standalone-survey-fourth.json (#87).
 export const reviewedStandaloneBatches = [
   {
     "intersectionId": "2969",
@@ -11761,6 +11762,2732 @@ export const reviewedStandaloneBatches = [
         "latitude": 37.52266543,
         "longitude": 127.0375973,
         "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "48",
+    "name": "영동호텔",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.2,
+      "providedDirections": [
+        "st"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%98%81%EB%8F%99%ED%98%B8%ED%85%94,37.5175988,127.0231055",
+    "roadReview": "도산대로 영동호텔 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 도산대로11길 및 북측 접속 도로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:03:59.191Z",
+      "payloadSha256": "5c2cf60da07e81c8ed1508913511093e0c2a88099d35df48ec2eb00ca27642b6",
+      "quotaUsed": 10,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 196,
+        "transmittedAt": 1797786236219
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000007569",
+        "latitude": 37.51755345,
+        "longitude": 127.0230913,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2635",
+    "name": "대동전자",
+    "district": "강서구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.5,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8C%80%EB%8F%99%EC%A0%84%EC%9E%90,37.5710011,126.8166886",
+    "roadReview": "방화대로 대동전자 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동측 방화대로 접속 골목과 남측 관제센터 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:05.323Z",
+      "payloadSha256": "3578bf04dc236100c653d2ef7c1bd52b0f548a4e29109cc44b32144c53df4b69",
+      "quotaUsed": 89,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 778,
+        "transmittedAt": 1797786242415
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000011605",
+        "latitude": 37.57095497,
+        "longitude": 126.8166662,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "21672",
+    "name": "어린이대공원역(연등)1",
+    "district": "광진구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.8,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%8C%80%EA%B3%B5%EC%9B%90%EC%97%AD(%EC%97%B0%EB%93%B1)1,37.5476757,127.0726541",
+    "roadReview": "광나루로 어린이대공원역 연등1 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 삼각 녹지·주차장 진입부와 남측 광나루로28길의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:08.103Z",
+      "payloadSha256": "2403d0d229677a60143d5e2618dae4c208166d920c30f763db34234da01244bd",
+      "quotaUsed": 122,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 640,
+        "transmittedAt": 1797786243637
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000025240",
+        "latitude": 37.5476241,
+        "longitude": 127.0726588,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "23379",
+    "name": "양지근린공원(연등)",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 3.1,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%96%91%EC%A7%80%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90(%EC%97%B0%EB%93%B1),37.6491657,127.0766752",
+    "roadReview": "한글비석로 양지근린공원 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 골목과 동측 단지 내부 통로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:09.701Z",
+      "payloadSha256": "63404d70ccc704e4d24871c9b636f782e60d7ec98ca2879237ba65c128def232",
+      "quotaUsed": 153,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 191,
+        "transmittedAt": 1797786245765
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000017613",
+        "latitude": 37.64913755,
+        "longitude": 127.0766785,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2377",
+    "name": "장안동근린공원",
+    "district": "동대문구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.1,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A5%EC%95%88%EB%8F%99%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90,37.5774557,127.0721267",
+    "roadReview": "장한로 장안동근린공원 앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 장한로36길·38가길 접속부 및 공원 경내 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:10.997Z",
+      "payloadSha256": "4f862bca1a43d4c60723bda6e052eaa8d38a9e2a329ab258357b5088c4e0210f",
+      "quotaUsed": 169,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 563,
+        "transmittedAt": 1797786247764
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000013828",
+        "latitude": 37.57741328,
+        "longitude": 127.0721485,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "20681",
+    "name": "동광교회(연등)",
+    "district": "동작구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 7.9,
+      "providedDirections": [
+        "nw"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8F%99%EA%B4%91%EA%B5%90%ED%9A%8C(%EC%97%B0%EB%93%B1),37.5013894,126.9333457",
+    "roadReview": "상도로 동광교회 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 상도로15길 및 남측 작은 접속 골목의 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:12.540Z",
+      "payloadSha256": "0fc88edecd1bba285651d22333e46d5ff80fcd548e40be43fad438605c703329",
+      "quotaUsed": 185,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 226,
+        "transmittedAt": 1797786247953
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000043760",
+        "latitude": 37.50131794,
+        "longitude": 126.9333472,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "23863",
+    "name": "망원2주민센터입구(연등)",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.4,
+      "providedDirections": [
+        "sw"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%A7%9D%EC%9B%902%EC%A3%BC%EB%AF%BC%EC%84%BC%ED%84%B0%EC%9E%85%EA%B5%AC(%EC%97%B0%EB%93%B1),37.5621122,126.9046398",
+    "roadReview": "월드컵로 망원2주민센터입구 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 월드컵로32길 등 양측 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:12.703Z",
+      "payloadSha256": "6562594a6507e18df4bc73c8df7e1daf6be1acd6a9849be2173bed8994994341",
+      "quotaUsed": 198,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 847,
+        "transmittedAt": 1797786250096
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000018724",
+        "latitude": 37.56207273,
+        "longitude": 126.9046425,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3981",
+    "name": "서초트라팰리스",
+    "district": "서초구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%9C%EC%B4%88%ED%8A%B8%EB%9D%BC%ED%8C%B0%EB%A6%AC%EC%8A%A4,37.4872893,127.028835",
+    "roadReview": "사임당로 서초트라팰리스 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 사임당로9길 접속부 및 동측 교육시설 경내를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:14.059Z",
+      "payloadSha256": "718a8b1e85b4a6207c181ae8563b8fa66ebfc2888ca90b5a57eb2127d596b313",
+      "quotaUsed": 219,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 89,
+        "transmittedAt": 1797786249389
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000030650",
+        "latitude": 37.48724621,
+        "longitude": 127.0288208,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "4810",
+    "name": "행당초교앞",
+    "district": "성동구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 2.3,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%ED%96%89%EB%8B%B9%EC%B4%88%EA%B5%90%EC%95%9E,37.5564554,127.0341822",
+    "roadReview": "고산자로 행당초교 앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 행당로8길 접속부 및 양측 학교 내부 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:15.470Z",
+      "payloadSha256": "2ce8c0c8c8b91025cbad54ca11858607a7b523ce4b4d92253ee2c37cbf4ae12f",
+      "quotaUsed": 240,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 180,
+        "transmittedAt": 1797786251414
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000047169",
+        "latitude": 37.55643579,
+        "longitude": 127.0341895,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "390",
+    "name": "숭례초교",
+    "district": "성북구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.2,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%88%AD%EB%A1%80%EC%B4%88%EA%B5%90,37.5946418,127.0358947",
+    "roadReview": "종암로 숭례초교 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 종암로5길 등 양측 접속 도로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:16.720Z",
+      "payloadSha256": "47ad0405615025673b8bf60b324eed46cdddb945d6f5bca2a8acbba8e5d0e5ee",
+      "quotaUsed": 252,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 987,
+        "transmittedAt": 1797786253872
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000018898",
+        "latitude": 37.59459702,
+        "longitude": 127.0359128,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2041",
+    "name": "플라워스토리",
+    "district": "송파구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.7,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%ED%94%8C%EB%9D%BC%EC%9B%8C%EC%8A%A4%ED%86%A0%EB%A6%AC,37.5144374,127.1427856",
+    "roadReview": "장지천 북측 플라워스토리 부근 도로의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남측 교량 구간과 수변 보행로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:17.994Z",
+      "payloadSha256": "ded3dea97f8a4f85faf1543ce02782298f0a7c5ad5b4c2b39e80e5aaf685d5e8",
+      "quotaUsed": 265,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1797786253604
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000044373",
+        "latitude": 37.51438713,
+        "longitude": 127.1428003,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2252",
+    "name": "남부주유소",
+    "district": "양천구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 3.4,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "nw",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%82%A8%EB%B6%80%EC%A3%BC%EC%9C%A0%EC%86%8C,37.5195416,126.838351",
+    "roadReview": "남부순환로 남부주유소 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남부순환로73길 접속부와 동측 주유소 진입부의 작은 통행 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:19.552Z",
+      "payloadSha256": "cfbb953290cf164941711922d84ec8682546a7886b647c80ef93ca715836242b",
+      "quotaUsed": 295,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 467,
+        "transmittedAt": 1797786256101
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000042089",
+        "latitude": 37.51952506,
+        "longitude": 126.8383188,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2945",
+    "name": "성남고교입구",
+    "district": "영등포구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 8.3,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "se",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%B1%EB%82%A8%EA%B3%A0%EA%B5%90%EC%9E%85%EA%B5%AC,37.5061202,126.9227381",
+    "roadReview": "여의대방로 성남고교입구 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 여의대방로43길·대방동길의 작은 측면 횡단 표시와 지하철 출입 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:20.871Z",
+      "payloadSha256": "3f4e44816714caa3c7ff5eac962ee20a110e174af1b0859b5d2c2608562d3a08",
+      "quotaUsed": 313,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 225,
+        "transmittedAt": 1797786257422
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000005943",
+        "latitude": 37.50618566,
+        "longitude": 126.9227826,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2102",
+    "name": "이태원",
+    "district": "용산구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6.5,
+      "providedDirections": [
+        "st"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9D%B4%ED%83%9C%EC%9B%90,37.5342669,126.9902856",
+    "roadReview": "이태원로 이태원 제어기 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 상가 진입로와 남측 이태원로 골목 및 연등 제어기22102의 다른 횡단 위치를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:22.492Z",
+      "payloadSha256": "6879a4de339f35c006617f143a30a1c8682a7e5e3cdcefe7ec492accdca83038",
+      "quotaUsed": 338,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 686,
+        "transmittedAt": 1797786259774
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000010733",
+        "latitude": 37.5342084,
+        "longitude": 126.9902786,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1649",
+    "name": "대성주유소",
+    "district": "은평구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.3,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8C%80%EC%84%B1%EC%A3%BC%EC%9C%A0%EC%86%8C,37.603858,126.9349109",
+    "roadReview": "통일로 대성주유소 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 통일로53길 등 서측 접속 골목의 작은 횡단 표시와 동측 주유소 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:23.708Z",
+      "payloadSha256": "8e73f12b45ebd71c22e88e83bb6de9f8254e644160816cfe6583015af280f8f6",
+      "quotaUsed": 350,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 83,
+        "transmittedAt": 1797786259408
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000000172",
+        "latitude": 37.60382108,
+        "longitude": 126.9348964,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3410",
+    "name": "건춘문",
+    "district": "종로구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B1%B4%EC%B6%98%EB%AC%B8,37.5779493,126.9795658",
+    "roadReview": "삼청로 건춘문 앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 궁궐 경내 통로와 동측 종로1길 접속부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:25.123Z",
+      "payloadSha256": "e11538d0e35ee3b5bf4ae7e3707748f56d5e42a79ff72510e72552c8c5e7b54f",
+      "quotaUsed": 374,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 237,
+        "transmittedAt": 1797786261914
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000040137",
+        "latitude": 37.57789521,
+        "longitude": 126.9795696,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2696",
+    "name": "동대문밀리오레앞",
+    "district": "중구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.4,
+      "providedDirections": [
+        "se"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8F%99%EB%8C%80%EB%AC%B8%EB%B0%80%EB%A6%AC%EC%98%A4%EB%A0%88%EC%95%9E,37.5681522,127.0092909",
+    "roadReview": "장충단로 동대문밀리오레앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동측 DDP 경내 보행 공간과 서측 상가 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 se를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:26.535Z",
+      "payloadSha256": "3d5b7e24d1d4140e9a7c3d346d298cfbb7729cf75deed1f16c23ac07d4c93e33",
+      "quotaUsed": 394,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 423,
+        "transmittedAt": 1797786263435
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000040039",
+        "latitude": 37.56811317,
+        "longitude": 127.0092961,
+        "signalDirection": "se"
+      }
+    ]
+  },
+  {
+    "intersectionId": "905",
+    "name": "능산지하차도",
+    "district": "중랑구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.3,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "sw",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8A%A5%EC%82%B0%EC%A7%80%ED%95%98%EC%B0%A8%EB%8F%84,37.6057778,127.1008713",
+    "roadReview": "용마산로 능산지하차도 부근에서 남측 분리 진입 구간보다 북쪽의 연속한 단일 주 횡단 표시와 시설·제어기를 대조했다. 남측 분리 구간 전체로 횡단 범위를 확장하지 않았다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:27.767Z",
+      "payloadSha256": "f8563d6fd4142b62ae210cf06972afde3d00d936f9a2548f3f6486e72773bb33",
+      "quotaUsed": 407,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 934,
+        "transmittedAt": 1797786263781
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000016654",
+        "latitude": 37.60575381,
+        "longitude": 127.1009238,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "24042",
+    "name": "대치4치안센터(연등)",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6.1,
+      "providedDirections": [
+        "st"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8C%80%EC%B9%984%EC%B9%98%EC%95%88%EC%84%BC%ED%84%B0(%EC%97%B0%EB%93%B1),37.5020356,127.0553962",
+    "roadReview": "역삼로 대치4치안센터 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 역삼로73길 등 북측 접속부와 남측 건물 출입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:03:59.201Z",
+      "payloadSha256": "88c623e4c88a2040ae9fdf1ebc0139df0d0f84918b2582e7742a4df26a6c3322",
+      "quotaUsed": 11,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 116,
+        "transmittedAt": 1797786235889
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000008216",
+        "latitude": 37.50198074,
+        "longitude": 127.0554029,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "24919",
+    "name": "개화산역(연등)1",
+    "district": "강서구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 2,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "nt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B0%9C%ED%99%94%EC%82%B0%EC%97%AD(%EC%97%B0%EB%93%B1)1,37.572544,126.8059148",
+    "roadReview": "양천로 개화산역 연등1 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 양천로33길 및 남측 역 출입 통로·건물 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:05.374Z",
+      "payloadSha256": "932a1014a3c9549a666736ffc787952567004ebf1127d78cf46f2be4e5de0ba4",
+      "quotaUsed": 90,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 129,
+        "transmittedAt": 1797786241759
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000037730",
+        "latitude": 37.57254553,
+        "longitude": 126.8058918,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2777",
+    "name": "능동119안전센터",
+    "district": "광진구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.1,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8A%A5%EB%8F%99119%EC%95%88%EC%A0%84%EC%84%BC%ED%84%B0,37.5520519,127.0768076",
+    "roadReview": "능동로 능동119안전센터 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 능동로23길·24길의 작은 측면 횡단 표시와 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:08.113Z",
+      "payloadSha256": "97b7323e5019a12b125feaaed57a6c032be4576bb55195d1f84fab7ca6d3f3af",
+      "quotaUsed": 123,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 67,
+        "transmittedAt": 1797786244039
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000015590",
+        "latitude": 37.55200605,
+        "longitude": 127.0768141,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "24065",
+    "name": "중계1공단(연등)",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 3.5,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A4%91%EA%B3%841%EA%B3%B5%EB%8B%A8(%EC%97%B0%EB%93%B1),37.6466095,127.0701885",
+    "roadReview": "중계1공단 연등 구간의 남북 주 도로를 가로지르는 단일 횡단 표시와 시설·제어기를 대조했다. 서측 단지 진입로의 작은 횡단 표시 및 동측 상가 출입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:09.711Z",
+      "payloadSha256": "81363d876a4c786943d6c097325a1a649d378efbeb79949d9ff48cb74af545f3",
+      "quotaUsed": 154,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 449,
+        "transmittedAt": 1797786245922
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000017241",
+        "latitude": 37.64657789,
+        "longitude": 127.070192,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1712",
+    "name": "장안2동주민센터",
+    "district": "동대문구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 3.9,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A5%EC%95%882%EB%8F%99%EC%A3%BC%EB%AF%BC%EC%84%BC%ED%84%B0,37.5787512,127.0701486",
+    "roadReview": "사가정로 장안2동주민센터 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 사가정로 북측 29길 및 남측 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:11.006Z",
+      "payloadSha256": "1e6ed37a7256f70e22b030afb01aa82d248e94ce0d905d0205023623ac673142",
+      "quotaUsed": 170,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 18,
+        "transmittedAt": 1797786248193
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000040424",
+        "latitude": 37.57871758,
+        "longitude": 127.0701625,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "23081",
+    "name": "명수대현대아파트(연등)",
+    "district": "동작구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.9,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%AA%85%EC%88%98%EB%8C%80%ED%98%84%EB%8C%80%EC%95%84%ED%8C%8C%ED%8A%B8(%EC%97%B0%EB%93%B1),37.50623,126.9688168",
+    "roadReview": "현충로 명수대현대아파트 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남북 아파트 내부 진입로와 양측 경내 보행 공간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:12.568Z",
+      "payloadSha256": "3a836cb7d0cb982168b8976512d1d7ca2c15a6a217620c4d6af18fddd208a877",
+      "quotaUsed": 188,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 126,
+        "transmittedAt": 1797786248007
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000041458",
+        "latitude": 37.50617864,
+        "longitude": 126.9688329,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "23697",
+    "name": "신공덕삼성아파트(연등)",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 7,
+      "providedDirections": [
+        "sw"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%8B%A0%EA%B3%B5%EB%8D%95%EC%82%BC%EC%84%B1%EC%95%84%ED%8C%8C%ED%8A%B8(%EC%97%B0%EB%93%B1),37.5425174,126.9542014",
+    "roadReview": "백범로 신공덕삼성아파트 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북동측 단지 진입로와 남측 아파트 경내를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:12.712Z",
+      "payloadSha256": "cad086dafe1d2a3a4e4b5ee976ded2cd18e6d19c71fe3306da560cc7db0467df",
+      "quotaUsed": 199,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 373,
+        "transmittedAt": 1797786249514
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000043405",
+        "latitude": 37.54245442,
+        "longitude": 126.9541987,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3975",
+    "name": "서초중앙국민은행",
+    "district": "서초구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 7,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EA%B5%AD%EB%AF%BC%EC%9D%80%ED%96%89,37.4867222,127.015233",
+    "roadReview": "서초중앙로 서초중앙국민은행 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 반포대로14길 및 동측 서초중앙로8길 등 접속부와 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:14.071Z",
+      "payloadSha256": "cb542e6b9c55e5817bfde651345d70571fb8ccdb8a452854950e12b5186d94b2",
+      "quotaUsed": 220,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 128,
+        "transmittedAt": 1797786249976
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000006930",
+        "latitude": 37.48665997,
+        "longitude": 127.0152405,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3396",
+    "name": "외환은행성동",
+    "district": "성동구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.3,
+      "providedDirections": [
+        "ne"
+      ],
+      "originalSuggestedDirection": "nt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%99%B8%ED%99%98%EC%9D%80%ED%96%89%EC%84%B1%EB%8F%99,37.5622516,127.0339457",
+    "roadReview": "왕십리로 외환은행성동 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 왕십리로21길·22길의 작은 측면 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:16.575Z",
+      "payloadSha256": "726890f956ddd096625c8a8445971ad1400b3ba4802a81ff6d81eb5bf0e0e718",
+      "quotaUsed": 241,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 413,
+        "transmittedAt": 1797786251692
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000011475",
+        "latitude": 37.56224769,
+        "longitude": 127.0338966,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "391",
+    "name": "성북중앙병원",
+    "district": "성북구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.8,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%B1%EB%B6%81%EC%A4%91%EC%95%99%EB%B3%91%EC%9B%90,37.59663,127.0353922",
+    "roadReview": "종암로 성북중앙병원 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 종암로13길·14길 등 양측 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:16.770Z",
+      "payloadSha256": "c59bd665b8754df11c2bd5b3daffd8a367df5339a9a7ab03c869ae913b54647b",
+      "quotaUsed": 253,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 398,
+        "transmittedAt": 1797786253643
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000003097",
+        "latitude": 37.59658779,
+        "longitude": 127.0354017,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "20068",
+    "name": "백제고분(연등)",
+    "district": "송파구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 7.9,
+      "providedDirections": [
+        "sw"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%B0%B1%EC%A0%9C%EA%B3%A0%EB%B6%84(%EC%97%B0%EB%93%B1),37.5084921,127.1154762",
+    "roadReview": "오금로 백제고분 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 오금로22길 등 남북 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:18.005Z",
+      "payloadSha256": "0b65e79412f1c3cfe10f0a25e2716484a8225ce291a589635f4f2172d9875216",
+      "quotaUsed": 266,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 187,
+        "transmittedAt": 1797786253994
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000047245",
+        "latitude": 37.508424,
+        "longitude": 127.1155013,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "632",
+    "name": "서부여성발전센터",
+    "district": "양천구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 7.3,
+      "providedDirections": [
+        "sw"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%9C%EB%B6%80%EC%97%AC%EC%84%B1%EB%B0%9C%EC%A0%84%EC%84%BC%ED%84%B0,37.5338704,126.8297003",
+    "roadReview": "남부순환로 서부여성발전센터 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 남부순환로54길과 북동측 작은 접속부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:19.563Z",
+      "payloadSha256": "085491c44c80b25332d8b9f28cfc692f5076195fa5b4385025136f87cada6546",
+      "quotaUsed": 296,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 813,
+        "transmittedAt": 1797786256132
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000040288",
+        "latitude": 37.53380568,
+        "longitude": 126.8296837,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "23307",
+    "name": "성락주유소앞(연등)",
+    "district": "영등포구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.5,
+      "providedDirections": [
+        "ne"
+      ],
+      "originalSuggestedDirection": "sw",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%B1%EB%9D%BD%EC%A3%BC%EC%9C%A0%EC%86%8C%EC%95%9E(%EC%97%B0%EB%93%B1),37.5052551,126.9023291",
+    "roadReview": "도림로 성락주유소앞 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 도림로98길·100길과 서측 건물 진입로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:20.926Z",
+      "payloadSha256": "bb950e2ad0ed459b90fba54b5d164e2c59bd04553079326ff309c3412d7b9dd9",
+      "quotaUsed": 314,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1797786257409
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000040882",
+        "latitude": 37.505217,
+        "longitude": 126.9023697,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2944",
+    "name": "삼일교회",
+    "district": "용산구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6.6,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%82%BC%EC%9D%BC%EA%B5%90%ED%9A%8C,37.5462573,126.9703857",
+    "roadReview": "청파로 삼일교회 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 청파로53길·55길 접속부와 동측 경내 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:22.501Z",
+      "payloadSha256": "0fcd3aadf37dfef89be38fbdeec029abf0479c07d9c41e6a3740317e06f04128",
+      "quotaUsed": 339,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 729,
+        "transmittedAt": 1797786259979
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000012983",
+        "latitude": 37.54619767,
+        "longitude": 126.9703874,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "746",
+    "name": "북한산래미안",
+    "district": "은평구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 8.4,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "sw",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%B6%81%ED%95%9C%EC%82%B0%EB%9E%98%EB%AF%B8%EC%95%88,37.6105698,126.9391727",
+    "roadReview": "진흥로 북한산래미안 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 진흥로17길과 북측 단지 진입로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:23.717Z",
+      "payloadSha256": "f5bf04b704901414ca8f176eb6f1ec6e5c42ace7e4d5dba62ceb32c4d267e967",
+      "quotaUsed": 351,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 50,
+        "transmittedAt": 1797786259262
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000000712",
+        "latitude": 37.61053355,
+        "longitude": 126.9392559,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "21855",
+    "name": "팔판동(연등)",
+    "district": "종로구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 3.9,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%ED%8C%94%ED%8C%90%EB%8F%99(%EC%97%B0%EB%93%B1),37.5799968,126.9799195",
+    "roadReview": "삼청로 팔판동 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북촌로5길의 동측 횡단 표시와 서측 궁궐 경내를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:25.132Z",
+      "payloadSha256": "60f566f76e2e4e3a7493c3cca6f28df45a854254df40c045aafcbec5a71c0664",
+      "quotaUsed": 375,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 177,
+        "transmittedAt": 1797786261715
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000001903",
+        "latitude": 37.57996213,
+        "longitude": 126.9799142,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2858",
+    "name": "장충고개",
+    "district": "중구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 9.7,
+      "providedDirections": [
+        "ne"
+      ],
+      "originalSuggestedDirection": "nt",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A5%EC%B6%A9%EA%B3%A0%EA%B0%9C,37.5580351,127.0082059",
+    "roadReview": "동호로 장충고개 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동호로17길 및 북동측 골목의 작은 횡단 표시와 서측 주차장 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:26.544Z",
+      "payloadSha256": "cbc4edf3094e5694eb2691763a86d8ef07e8b02412b723c8a9484c4dbd652240",
+      "quotaUsed": 395,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 349,
+        "transmittedAt": 1797786263635
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000015192",
+        "latitude": 37.55807272,
+        "longitude": 127.0081063,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "21400",
+    "name": "중화역1번출구",
+    "district": "중랑구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.8,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A4%91%ED%99%94%EC%97%AD1%EB%B2%88%EC%B6%9C%EA%B5%AC,37.6036056,127.0790987",
+    "roadReview": "동일로 중화역1번출구 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동일로139길 접속부의 작은 횡단 표시와 남측 지하철 출입 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:27.776Z",
+      "payloadSha256": "9cbb5fd76386a56eff6d6afe020efe2e4055b36c71ad3c755a0c4e18bccfcfbd",
+      "quotaUsed": 408,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 77,
+        "transmittedAt": 1797786263852
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000016027",
+        "latitude": 37.60356328,
+        "longitude": 127.0791107,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3046",
+    "name": "대치신해청아파트",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 3.4,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "ne",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8C%80%EC%B9%98%EC%8B%A0%ED%95%B4%EC%B2%AD%EC%95%84%ED%8C%8C%ED%8A%B8,37.501387,127.0595723",
+    "roadReview": "삼성로 대치신해청아파트 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 삼성로67길·68길 등 양측 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:03:59.252Z",
+      "payloadSha256": "49c25ff0b92ee4c5695adeaa530e79fa67eefb874be829a97ab42bf08406400d",
+      "quotaUsed": 12,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1797786236426
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000008766",
+        "latitude": 37.50140663,
+        "longitude": 127.0595432,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2450",
+    "name": "양동중",
+    "district": "강서구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 8.9,
+      "providedDirections": [
+        "ne"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%96%91%EB%8F%99%EC%A4%91,37.5478041,126.8705771",
+    "roadReview": "공항대로 양동중 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 공항대로69길과 남측 접속 골목의 작은 횡단 표시 및 지하철 출입 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:05.434Z",
+      "payloadSha256": "12a2b4f7d274cd295549de5bfb080ddd63e99c9d4ca3dee9249009ec616097b9",
+      "quotaUsed": 92,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 141,
+        "transmittedAt": 1797786241998
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000003224",
+        "latitude": 37.54772444,
+        "longitude": 126.8705828,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "791",
+    "name": "일마트앞",
+    "district": "광진구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.7,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9D%BC%EB%A7%88%ED%8A%B8%EC%95%9E,37.5539753,127.0777509",
+    "roadReview": "능동로 일마트앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 능동로27길·29길·30길의 접속부 및 작은 통행 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:08.123Z",
+      "payloadSha256": "905d81cb3b6ec36186d0e3a4ec41166bf1ce3f138765a72c96f92b0f1c59b0ba",
+      "quotaUsed": 124,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 120,
+        "transmittedAt": 1797786244303
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000019641",
+        "latitude": 37.55393392,
+        "longitude": 127.0777622,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "4066",
+    "name": "중계목련3단지",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.5,
+      "providedDirections": [
+        "nw"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A4%91%EA%B3%84%EB%AA%A9%EB%A0%A83%EB%8B%A8%EC%A7%80,37.6476867,127.0678843",
+    "roadReview": "덕릉로 중계목련3단지 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남동측 단지 진입로와 북서측 교육시설 경내를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:09.721Z",
+      "payloadSha256": "9c6a34e5315fa8800359778d7352b17518ca28816aa768c2f0967ee96a02c769",
+      "quotaUsed": 155,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 285,
+        "transmittedAt": 1797786246089
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000017619",
+        "latitude": 37.64764999,
+        "longitude": 127.0679067,
+        "signalDirection": "nw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2342",
+    "name": "서울성심병원",
+    "district": "동대문구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.7,
+      "providedDirections": [
+        "se"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%9C%EC%9A%B8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90,37.5838737,127.0498975",
+    "roadReview": "왕산로 서울성심병원 앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 왕산로53길 접속부와 동측 평행 철도 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 se를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:11.057Z",
+      "payloadSha256": "653c12c200e54cd20e232699d4e96caf4d2dc7a691b1b69b4f434682d8e2d79e",
+      "quotaUsed": 171,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 36001,
+        "transmittedAt": 1797786248099
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000014520",
+        "latitude": 37.58382356,
+        "longitude": 127.0499088,
+        "signalDirection": "se"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3697",
+    "name": "신공덕삼성아파트",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6.5,
+      "providedDirections": [
+        "sw"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%8B%A0%EA%B3%B5%EB%8D%95%EC%82%BC%EC%84%B1%EC%95%84%ED%8C%8C%ED%8A%B8,37.5418254,126.9557242",
+    "roadReview": "백범로 신공덕삼성아파트 제어기 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 백범로23길의 작은 횡단 표시 및 연등 제어기23697의 다른 횡단 위치를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:12.721Z",
+      "payloadSha256": "2a28724903ec22f0e75371d13ba3f51b9413764ab0e4611d415ba9ffa6dca3ca",
+      "quotaUsed": 200,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 369,
+        "transmittedAt": 1797786249915
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000001451",
+        "latitude": 37.54177108,
+        "longitude": 126.9556969,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "4142",
+    "name": "CU교대점앞",
+    "district": "서초구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 9.4,
+      "providedDirections": [
+        "st"
+      ],
+      "originalSuggestedDirection": "st",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/CU%EA%B5%90%EB%8C%80%EC%A0%90%EC%95%9E,37.494935,127.0177226",
+    "roadReview": "서초대로 CU교대점앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서초대로 및 법원로24길 쪽 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:15.198Z",
+      "payloadSha256": "5139278570c709f51623e2aad3f14bfbc1d75ae91fed3cc956c440bd45042437",
+      "quotaUsed": 221,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 653,
+        "transmittedAt": 1797786252288
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000007388",
+        "latitude": 37.4949056,
+        "longitude": 127.0178228,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "22571",
+    "name": "상왕십리역(연등)1",
+    "district": "성동구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 7.7,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "et",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%83%81%EC%99%95%EC%8B%AD%EB%A6%AC%EC%97%AD(%EC%97%B0%EB%93%B1)1,37.5654427,127.0300867",
+    "roadReview": "무학로 상왕십리역 연등1 부근에서 중심·시설 라벨을 숨겼다가 다시 표시해 주 도로의 북측 횡단 표시를 대조했다. 무학로6길과 서측 단지 진입부의 별도 횡단 표시를 구분하고 주변 교차로 전체로 확장하지 않았다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:16.584Z",
+      "payloadSha256": "c82577d2d421ca1b0cdcea46057460b4cd27b452cb494cabaa57679c00009dd3",
+      "quotaUsed": 242,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 217,
+        "transmittedAt": 1797786254094
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000046658",
+        "latitude": 37.56550833,
+        "longitude": 127.030113,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "20392",
+    "name": "종암2치안센터(연등)",
+    "district": "성북구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.3,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A2%85%EC%95%942%EC%B9%98%EC%95%88%EC%84%BC%ED%84%B0(%EC%97%B0%EB%93%B1),37.599055,127.0344679",
+    "roadReview": "종암로 종암2치안센터 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 종암로21가길 및 양측 접속 도로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:16.780Z",
+      "payloadSha256": "1026cec373a978f291bfacca8395645e7c52d7b9f86470e6ba9042050d21041d",
+      "quotaUsed": 254,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 1034,
+        "transmittedAt": 1797786253647
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000015230",
+        "latitude": 37.59900789,
+        "longitude": 127.0344638,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2703",
+    "name": "백제고분공영주차장입구",
+    "district": "송파구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6.2,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%B0%B1%EC%A0%9C%EA%B3%A0%EB%B6%84%EA%B3%B5%EC%98%81%EC%A3%BC%EC%B0%A8%EC%9E%A5%EC%9E%85%EA%B5%AC,37.5070998,127.1183476",
+    "roadReview": "오금로 백제고분공영주차장입구 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 오금로27길 및 북측 주차장 진입부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:18.015Z",
+      "payloadSha256": "420dbbf646d705ce8e2b3f340a231a86e81d48b787acff6e256d6fcef71c8139",
+      "quotaUsed": 267,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 151,
+        "transmittedAt": 1797786253926
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000041753",
+        "latitude": 37.507047,
+        "longitude": 127.1183711,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1258",
+    "name": "신월1지구대입구",
+    "district": "양천구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 7.1,
+      "providedDirections": [
+        "ne"
+      ],
+      "originalSuggestedDirection": "nt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%8B%A0%EC%9B%941%EC%A7%80%EA%B5%AC%EB%8C%80%EC%9E%85%EA%B5%AC,37.5318001,126.8311065",
+    "roadReview": "남부순환로 신월1지구대입구 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남부순환로58길·59길의 작은 측면 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:19.572Z",
+      "payloadSha256": "994a28aec90d0da8a51175c76cedce6eb0211675fd005a742a14c300daf8b915",
+      "quotaUsed": 297,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 154,
+        "transmittedAt": 1797786255358
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000036580",
+        "latitude": 37.53180024,
+        "longitude": 126.8310258,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3893",
+    "name": "디지털프라자영등포점",
+    "district": "영등포구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 3.8,
+      "providedDirections": [
+        "st"
+      ],
+      "originalSuggestedDirection": "ne",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%94%94%EC%A7%80%ED%84%B8%ED%94%84%EB%9D%BC%EC%9E%90%EC%98%81%EB%93%B1%ED%8F%AC%EC%A0%90,37.5069839,126.9110237",
+    "roadReview": "신길로 디지털프라자영등포점 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 신길로39길·40길 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:21.028Z",
+      "payloadSha256": "1e29e45044af0bb770cfb4047344146c0c64048dd2fdb1b25f1743db0c80fdc3",
+      "quotaUsed": 316,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 270,
+        "transmittedAt": 1797786257880
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000006001",
+        "latitude": 37.50701389,
+        "longitude": 126.9110036,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3343",
+    "name": "철우아파트",
+    "district": "용산구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 9,
+      "providedDirections": [
+        "sw"
+      ],
+      "originalSuggestedDirection": "sw",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%B2%A0%EC%9A%B0%EC%95%84%ED%8C%8C%ED%8A%B8,37.523658,126.9696544",
+    "roadReview": "서빙고로 철우아파트 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남측 좁은 접속 골목과 북측 단지 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:22.510Z",
+      "payloadSha256": "cfaf8d7344a69b7288a13799d7ae0d2bdde9df480486cb662636a21523479928",
+      "quotaUsed": 340,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 352,
+        "transmittedAt": 1797786260013
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000003526",
+        "latitude": 37.52358636,
+        "longitude": 126.9697015,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "21198",
+    "name": "한국환경산업기술원(연등)",
+    "district": "은평구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 4.2,
+      "providedDirections": [
+        "st"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%ED%95%9C%EA%B5%AD%ED%99%98%EA%B2%BD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EC%9B%90(%EC%97%B0%EB%93%B1),37.6096744,126.9354203",
+    "roadReview": "한국환경산업기술원 연등 구간에서 남북 경내를 잇는 단일 주 도로 횡단 표시와 시설·제어기를 대조했다. 건물 내부 통로와 주변 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:23.727Z",
+      "payloadSha256": "b177e0090f1db4e8737b62dbbaea8ca44c547638bc8811d779c921f20ed9a9b2",
+      "quotaUsed": 352,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "st": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 298,
+        "transmittedAt": 1797786259642
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000000720",
+        "latitude": 37.60963872,
+        "longitude": 126.935406,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "21865",
+    "name": "동묘앞역(연등)1",
+    "district": "종로구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.2,
+      "providedDirections": [
+        "se"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%8F%99%EB%AC%98%EC%95%9E%EC%97%AD(%EC%97%B0%EB%93%B1)1,37.5734609,127.0173311",
+    "roadReview": "종로 동묘앞역 연등1 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 종로57길 접속부, 남측 상가 진입부의 작은 횡단 표시와 지하철 출입 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 se를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:25.142Z",
+      "payloadSha256": "32da51b51070558fbcb0e4246a06cd4b3226bb9dbbbb10d6db10e8b33681c95d",
+      "quotaUsed": 376,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "se": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 743,
+        "transmittedAt": 1797786261624
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000043232",
+        "latitude": 37.57341393,
+        "longitude": 127.0173277,
+        "signalDirection": "se"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2912",
+    "name": "명동역앞",
+    "district": "중구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6.6,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EB%AA%85%EB%8F%99%EC%97%AD%EC%95%9E,37.5609377,126.9861581",
+    "roadReview": "퇴계로 명동역앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 명동10길·퇴계로22길 등 양측 접속부의 작은 횡단 표시와 지하철 출입 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:26.554Z",
+      "payloadSha256": "0d8cd5ceb5565d6425010bea990bbd4357a767ad2e44079d80993cb9182e26d5",
+      "quotaUsed": 396,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 379,
+        "transmittedAt": 1797786263657
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000041631",
+        "latitude": 37.5608788,
+        "longitude": 126.9861678,
+        "signalDirection": "nt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1268",
+    "name": "국민은행중화동지점",
+    "district": "중랑구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 5.7,
+      "providedDirections": [
+        "et"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B5%AD%EB%AF%BC%EC%9D%80%ED%96%89%EC%A4%91%ED%99%94%EB%8F%99%EC%A7%80%EC%A0%90,37.598177,127.0801726",
+    "roadReview": "동일로 국민은행중화동지점 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동일로124길 및 양측 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:27.786Z",
+      "payloadSha256": "d8e75a11dfb69b92f6232e910be5f49c33f7d89f09038af316a34f421eaf7e37",
+      "quotaUsed": 409,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "et": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 265,
+        "transmittedAt": 1797786264064
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000036662",
+        "latitude": 37.59813071,
+        "longitude": 127.080146,
+        "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "22966",
+    "name": "휘문고교(연등)",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 9,
+      "providedDirections": [
+        "wt"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%ED%9C%98%EB%AC%B8%EA%B3%A0%EA%B5%90(%EC%97%B0%EB%93%B1),37.5048324,127.0638745",
+    "roadReview": "역삼로 휘문고교 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 역삼로 북측·남측 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:03:59.262Z",
+      "payloadSha256": "885be86faa64dcae213fb343d97fb8b0721603be2bc0be884aa88f9d97e88f7a",
+      "quotaUsed": 13,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 744,
+        "transmittedAt": 1797786235915
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000046889",
+        "latitude": 37.50475223,
+        "longitude": 127.0638873,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "4808",
+    "name": "강서예가아파트",
+    "district": "강서구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 9.3,
+      "providedDirections": [
+        "ne"
+      ],
+      "originalSuggestedDirection": "nt",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EA%B0%95%EC%84%9C%EC%98%88%EA%B0%80%EC%95%84%ED%8C%8C%ED%8A%B8,37.5550916,126.8657313",
+    "roadReview": "양천로 강서예가아파트 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 양천로63길·66길 및 동측 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:05.452Z",
+      "payloadSha256": "2929360ea3eacb188f89493f74217be63de09aef2a98b7c0fc0ff96ccf0b8020",
+      "quotaUsed": 94,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 635,
+        "transmittedAt": 1797786242304
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000013275",
+        "latitude": 37.55512865,
+        "longitude": 126.8656363,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "21691",
+    "name": "잠실대교북단사거리(연등)",
+    "district": "광진구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6.2,
+      "providedDirections": [
+        "ne"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%9E%A0%EC%8B%A4%EB%8C%80%EA%B5%90%EB%B6%81%EB%8B%A8%EC%82%AC%EA%B1%B0%EB%A6%AC(%EC%97%B0%EB%93%B1),37.5312189,127.0863703",
+    "roadReview": "자양로 잠실대교북단사거리 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 자양로3길·4길 등 양측 접속부의 작은 횡단 표시와 교량 방향 별도 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:08.132Z",
+      "payloadSha256": "9e23bde4aedfc5550f1a00628918bcdd1c5d7bbfff19e03659812531df16764e",
+      "quotaUsed": 125,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 284,
+        "transmittedAt": 1797786243771
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000040209",
+        "latitude": 37.53116503,
+        "longitude": 127.0863527,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "2376",
+    "name": "제기한신아파트",
+    "district": "동대문구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 6.6,
+      "providedDirections": [
+        "ne"
+      ],
+      "originalSuggestedDirection": "wt",
+      "originalReasons": [
+        "near-center",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%A0%9C%EA%B8%B0%ED%95%9C%EC%8B%A0%EC%95%84%ED%8C%8C%ED%8A%B8,37.5876759,127.0376797",
+    "roadReview": "고산자로 제기한신아파트 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 고산자로56길 및 서측 접속부의 작은 횡단 표시와 내부순환로의 별도 높이 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:11.069Z",
+      "payloadSha256": "6226b4b79849df52d826b3c21c5f1b3d07454bddf70fc6abbeb79dd0ee0e0e80",
+      "quotaUsed": 172,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "ne": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 243,
+        "transmittedAt": 1797786247390
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000014683",
+        "latitude": 37.58761709,
+        "longitude": 127.0376736,
+        "signalDirection": "ne"
+      }
+    ]
+  },
+  {
+    "intersectionId": "3675",
+    "name": "신수동성원아파트",
+    "district": "마포구",
+    "status": "approved",
+    "checkedOn": "2026-12-21",
+    "kind": "standalone",
+    "standaloneEvidence": {
+      "candidateFacilityCount": 1,
+      "candidateIntersectionCount": 1,
+      "centerDistanceMeters": 9.6,
+      "providedDirections": [
+        "nt"
+      ],
+      "originalSuggestedDirection": "nt",
+      "originalReasons": [
+        "near-center",
+        "sector-boundary",
+        "no-straight-group"
+      ]
+    },
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "mapSource": "https://map.kakao.com/link/map/%EC%8B%A0%EC%88%98%EB%8F%99%EC%84%B1%EC%9B%90%EC%95%84%ED%8C%8C%ED%8A%B8,37.5473198,126.9370485",
+    "roadReview": "독막로 신수동성원아파트 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 독막로28길·29길의 작은 측면 횡단 표시 및 단지 내부 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-20T17:04:13.831Z",
+      "payloadSha256": "c89d940a8d658414da1aa0319e776ad8eab6a06f1760bf85465d88170992a693",
+      "quotaUsed": 201,
+      "quotaDay": "2026-12-21",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 690,
+        "transmittedAt": 1797786249665
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000001325",
+        "latitude": 37.54728652,
+        "longitude": 126.9369478,
+        "signalDirection": "nt"
       }
     ]
   }
