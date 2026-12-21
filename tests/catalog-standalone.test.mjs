@@ -94,7 +94,7 @@ test('커밋된 단일 소스에서도 보행·지도·독립 검토 근거가 �
 });
 
 test('단일 지원 시설은 묶음별 명시적 승인 목록과 같고 지도·제공 보류 시설은 제외',async()=>{
-  for(const [file,count,held] of [['2026-12-06-standalone.json',45,3],['2026-12-06-standalone-followup.json',26,5],['2026-12-07-standalone-noncentral.json',27,5],['2026-12-21-unobserved-standalone.json',38,2],['2026-12-21-standalone-survey-followup.json',59,1]]){
+  for(const [file,count,held] of [['2026-12-06-standalone.json',45,3],['2026-12-06-standalone-followup.json',26,5],['2026-12-07-standalone-noncentral.json',27,5],['2026-12-21-unobserved-standalone.json',38,2],['2026-12-21-standalone-survey-followup.json',59,1],['2026-12-21-standalone-survey-third.json',59,1]]){
     const review=JSON.parse(await readFile(new URL('../catalog-reviews/'+file,import.meta.url),'utf8'));
     const batches=reviewedStandaloneBatches.filter(b=>b.reference===review.reference);
     const records=expandReviewedBatches(batches);
@@ -112,7 +112,7 @@ test('단일 지원 시설은 묶음별 명시적 승인 목록과 같고 지도
       assert.equal(review.intersections.find(e=>e.intersectionId==='3029').signalCheck.reason,'보행신호 데이터가 누락됐습니다.');
     }
   }
-  assert.equal(reviewedStandaloneBatches.length,195);
+  assert.equal(reviewedStandaloneBatches.length,254);
 });
 
 test('미관측 제공 조사 409회와 지도 승인 38곳을 구분하고 미검토·복수·누락 후보는 공개하지 않음',async()=>{
@@ -155,4 +155,24 @@ test('후속 단일 59곳은 기존 조사 후보와 관측 예약만 재사용�
     &&b.standaloneEvidence.centerDistanceMeters<10&&b.standaloneEvidence.originalReasons.includes('near-center')
     &&b.standaloneEvidence.providedDirections.length===1&&b.standaloneEvidence.providedDirections[0]===b.crossings[0].signalDirection
     &&b.signalCheck.quotaDay===initial.survey.quotaDay&&b.signalCheck.upstreamCalls===1&&b.signalCheck.quotaUsed>=1&&b.signalCheck.quotaUsed<=409));
+});
+
+test('세 번째 단일 검토는 부모 잔여 255곳을 추적하고 기존 관측으로 59곳만 공개',async()=>{
+  const review=JSON.parse(await readFile(new URL('../catalog-reviews/2026-12-21-standalone-survey-third.json',import.meta.url),'utf8'));
+  const parent=JSON.parse(await readFile(new URL('../catalog-reviews/2026-12-21-standalone-survey-followup.json',import.meta.url),'utf8'));
+  const reuse=review.observationReuse,batches=reviewedStandaloneBatches.filter(b=>b.reference===review.reference);
+  assert.equal(reuse.previousReviewReference,parent.reference);assert.equal(reuse.sourceSurveyReference,parent.observationReuse.sourceSurveyReference);
+  assert.equal(reuse.sourceSurveyUpstreamCalls,409);assert.equal(reuse.sourceSurveyUnique,355);assert.equal(reuse.previousMapReviewed,100);
+  assert.equal(reuse.mapReviewed,60);assert.equal(reuse.mapApproved,59);assert.equal(reuse.mapHeld,1);assert.equal(reuse.additionalUpstreamCalls,0);
+  assert.equal(reuse.unreviewedUniqueAfter,195);assert.equal(reuse.unreviewedIntersectionIds.length,195);
+  const selected=review.intersections.map(e=>e.intersectionId),unreviewed=reuse.unreviewedIntersectionIds;
+  assert.deepEqual([...selected,...unreviewed].sort(),[...parent.observationReuse.unreviewedIntersectionIds].sort());
+  assert.equal(new Set([...selected,...unreviewed]).size,255);
+  assert.deepEqual(review.intersections.filter(e=>e.status==='held').map(e=>e.intersectionId),['1637']);
+  assert.ok(!batches.some(b=>unreviewed.includes(b.intersectionId)||b.intersectionId==='1637'));
+  assert.equal(new Set(batches.map(b=>b.signalCheck.quotaUsed)).size,59);
+  assert.ok(batches.every(b=>b.standaloneEvidence.candidateFacilityCount===1&&b.standaloneEvidence.candidateIntersectionCount===1
+    &&b.standaloneEvidence.centerDistanceMeters<10&&b.standaloneEvidence.originalReasons.includes('near-center')
+    &&b.standaloneEvidence.providedDirections.length===1&&b.standaloneEvidence.providedDirections[0]===b.crossings[0].signalDirection
+    &&b.signalCheck.quotaDay==='2026-12-21'&&b.signalCheck.upstreamCalls===1&&b.signalCheck.quotaUsed>=1&&b.signalCheck.quotaUsed<=409));
 });
