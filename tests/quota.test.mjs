@@ -66,3 +66,14 @@ test("한 번의 수동 조회는 상위 API를 한 번만 호출하고 예약 1
     assert.equal(db.calls.get("seoul:" + day), 1);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test("불명확한 잔여시간 응답은 오류만 반환하고 시간·상태를 노출하거나 재시도하지 않음", async () => {
+  const db=database(),originalFetch=globalThis.fetch;let calls=0;
+  globalThis.fetch=async()=>{calls++;return Response.json({itstId:'20883',etPdsgStatNm:'stop-And-Remain',etPdsgRmdrCs:36001,trsmUtcTime:Date.now()});};
+  try{
+    const request=new Request('https://signals.example/api/signal?signal=mega',{headers:{cookie:'__Host-pedestrian_session='+'a'.repeat(64)}});
+    const response=await worker.fetch(request,{DB:db,SEOUL_API_KEY:'test-key'}),body=await response.json();
+    assert.equal(response.status,502);assert.deepEqual(Object.keys(body),['error']);assert.match(body.error,/시간을 숨겼습니다/);
+    assert.equal(calls,1);assert.equal([...db.calls.values()].reduce((a,b)=>a+b,0),1);
+  }finally{globalThis.fetch=originalFetch;}
+});
