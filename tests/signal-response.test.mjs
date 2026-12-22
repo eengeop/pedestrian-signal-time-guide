@@ -21,3 +21,13 @@ test("누락되거나 오래된 잔여시간은 표시하지 않음", () => {
   assert.throws(() => parseSeoulSignal({ ...record, trsmUtcTime: now - 8000 }, crosswalk, now));
   assert.throws(() => parseSeoulSignal({ ...record, etPdsgStatNm: "unknown" }, crosswalk, now));
 });
+
+test("정확한 정수 잔여시간만 표시하고 특수 범위·소수·빈 값은 숨김", () => {
+  for (const value of [0, 1, 35999, "400", " 400 "]) {
+    assert.equal(parseSeoulSignal({...record, etPdsgRmdrCs:value},crosswalk,now).remainingTenths,Number(value));
+  }
+  for (const value of [36000, 36001, 36002, "36001", 99999, -1, 1.5, "1.5", "", "  ", false, true, [], [400], {}, Infinity, NaN]) {
+    assert.throws(()=>parseSeoulSignal({...record, etPdsgRmdrCs:value},crosswalk,now),/확정할 수 없습니다/);
+  }
+  assert.throws(()=>parseSeoulSignal({ITST_ID:'20883',ET_PDSG_STAT_NM:'stop-And-Remain',ET_PDSG_RMDR_CS:36001,TRSM_UTC_TIME:now},crosswalk,now));
+});
