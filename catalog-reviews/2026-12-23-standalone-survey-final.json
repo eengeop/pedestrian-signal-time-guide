@@ -37,8 +37,12 @@
       "mapReviewed": 355,
       "mapApproved": 345,
       "mapHeld": 10,
-      "unreviewedUnique": 0
-    }
+      "unreviewedUnique": 0,
+      "publishedApproved": 342,
+      "signalHeld": 3
+    },
+    "publishedApproved": 69,
+    "signalHeld": 3
   },
   "intersections": [
     {
@@ -221,34 +225,49 @@
       "intersectionId": "20101",
       "kind": "standalone",
       "mapCheckedOn": "2026-12-23",
-      "status": "approved",
+      "status": "held",
       "roadReview": "밤고개로 수서역 연등1 구간에서 양측 보도를 잇는 단일 주 횡단 표시와 시설·제어기를 대조했다. 밤고개로1길 접속부와 서측 KT 부지 진입로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 se를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
       "facilityIds": [
         "06-0000008716"
       ],
-      "standaloneSignalDirection": "se"
+      "standaloneSignalDirection": "se",
+      "mapStatus": "approved",
+      "signalCheck": {
+        "reason": "재확인 잔여시간 36001의 정확한 초 단위 의미를 확인하지 못해 공개 보류",
+        "remainingTenths": 36001
+      }
     },
     {
       "intersectionId": "20097",
       "kind": "standalone",
       "mapCheckedOn": "2026-12-23",
-      "status": "approved",
+      "status": "held",
       "roadReview": "광평로 대왕중교 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 단지 내부 도로와 남측 청소년수련관 경내 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
       "facilityIds": [
         "06-0000026520"
       ],
-      "standaloneSignalDirection": "nt"
+      "standaloneSignalDirection": "nt",
+      "mapStatus": "approved",
+      "signalCheck": {
+        "reason": "재확인 잔여시간 36001의 정확한 초 단위 의미를 확인하지 못해 공개 보류",
+        "remainingTenths": 36001
+      }
     },
     {
       "intersectionId": "20047",
       "kind": "standalone",
       "mapCheckedOn": "2026-12-23",
-      "status": "approved",
+      "status": "held",
       "roadReview": "도산대로 삼화콘덴서 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 도산대로37길·39길 부근 접속부와 남측 건물 진입로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
       "facilityIds": [
         "06-0000008969"
       ],
-      "standaloneSignalDirection": "st"
+      "standaloneSignalDirection": "st",
+      "mapStatus": "approved",
+      "signalCheck": {
+        "reason": "재확인 잔여시간 36001의 정확한 초 단위 의미를 확인하지 못해 공개 보류",
+        "remainingTenths": 36001
+      }
     },
     {
       "intersectionId": "20046",
