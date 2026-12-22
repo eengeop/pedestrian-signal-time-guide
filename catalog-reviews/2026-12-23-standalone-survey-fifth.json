@@ -1,0 +1,773 @@
+{
+  "checkedOn": "2026-12-23",
+  "checkedBy": "개발 검토(에이전트)",
+  "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/89",
+  "mappingSources": {
+    "ruleSource": "https://t-data.seoul.go.kr/dataprovide/download.do?id=10000",
+    "candidatesSha256": "d9d5fd9e1cbea8f2f1ea1b4dd6b6266896e279ff3fc25051a05692802485ce93",
+    "connectionSource": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146",
+    "connectionsSha256": "647aaabcc2c612b67b22601564058fe8aba3792b69ff4e95e77847d42242efc4"
+  },
+  "observationReuse": {
+    "sourceSurveyReference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/77",
+    "previousReviewReference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/87",
+    "sourceSurveyUpstreamCalls": 409,
+    "sourceSurveyUnique": 355,
+    "previousMapReviewed": 220,
+    "mapReviewed": 60,
+    "mapApproved": 59,
+    "mapHeld": 1,
+    "additionalUpstreamCalls": 59,
+    "unreviewedUniqueAfter": 75,
+    "unreviewedIntersectionIds": [
+      "23021",
+      "2417",
+      "22953",
+      "3361",
+      "4911",
+      "24",
+      "22212",
+      "160",
+      "20160",
+      "3025",
+      "2573",
+      "20026",
+      "3004",
+      "22661",
+      "2972",
+      "4683",
+      "20101",
+      "20097",
+      "20047",
+      "20046",
+      "108",
+      "51",
+      "4242",
+      "53",
+      "52",
+      "7669",
+      "2287",
+      "23056",
+      "3056",
+      "22287",
+      "2981",
+      "3050",
+      "3053",
+      "2975",
+      "3876",
+      "23013",
+      "23049",
+      "7559",
+      "43",
+      "20045",
+      "39",
+      "22932",
+      "22300",
+      "2017",
+      "20146",
+      "24032",
+      "23466",
+      "2267",
+      "2232",
+      "2818",
+      "690",
+      "20690",
+      "1499",
+      "2034",
+      "7570",
+      "704",
+      "20704",
+      "149",
+      "3750",
+      "23750",
+      "23752",
+      "3947",
+      "3738",
+      "213",
+      "210",
+      "20483",
+      "483",
+      "3957",
+      "481",
+      "1426",
+      "1567",
+      "23068",
+      "1861",
+      "20985",
+      "21828"
+    ],
+    "refresh": {
+      "reason": "작업 재개 시 최초 관측 24시간 경과",
+      "quotaDay": "2026-12-23",
+      "upstreamCalls": 59,
+      "quotaFrom": 1,
+      "quotaTo": 59,
+      "automaticRetries": 0,
+      "excludedHeld": [
+        "1971"
+      ]
+    }
+  },
+  "intersections": [
+    {
+      "intersectionId": "20077",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "도곡로 롯데백화점도곡 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 선릉로62길·도곡로21길 및 남측 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000007775"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "3372",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "양천로 염창새마을금고 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 양천로73가길 등 양측 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000012603"
+      ],
+      "standaloneSignalDirection": "ne"
+    },
+    {
+      "intersectionId": "20922",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "동일로 동곡삼거리 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동일로66길 등 동측 접속 골목과 서측 동부간선도로의 별도 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000014278"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "21074",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "한글비석로 노원자동차검사소 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 별도 교차로 횡단 표시와 남측 학교 진입로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000042067"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "2001",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "홍릉로 청량리전화국 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 홍릉로 주변 접속 골목의 작은 횡단 표시 및 북측 별도 횡단 위치를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000014194"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "280",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "월드컵로 임오빌딩 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 월드컵북로9길·8길 접속부와 남서측 접속 골목을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000001022"
+      ],
+      "standaloneSignalDirection": "ne"
+    },
+    {
+      "intersectionId": "1207",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "사임당로 서이지구대 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남측 접속 골목과 북측 단지 진입부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000007769"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "400",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "종암로 동일하이빌 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 종암로34길 등 동측 골목과 서측 단지 내부 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000014893"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "23300",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "오금로 방이삼거리 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남서측 오금로16길 등 접속 골목과 북측 별도 교차로 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000038474"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "3114",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "남부순환로 오솔공원 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남부순환로67길·69길 및 남측 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000033593"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "3911",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "가마산로 홈플러스신풍 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 가마산로 접속 골목과 남측 신길로33길 쪽 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000030488"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "374",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "서빙고로 철도병원입구 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북동측 단지 진입로와 남서측 박물관·학교 경내 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000049924"
+      ],
+      "standaloneSignalDirection": "ne"
+    },
+    {
+      "intersectionId": "1396",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "진흥로 양광교회 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남측 진흥로12가길과 북측 건물·골목 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000000742"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "21847",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "진흥로 신영소방서 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북악터널로 접속부와 동측 진흥로 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000048544"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "20458",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "충무로 명보사거리 연등 구간은 지도 타일 표시를 확대 수준 변경으로 복구한 뒤 단일 주 횡단 표시와 시설·제어기를 대조했다. 수표로6길 등 서측 접속부와 동측 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000002497"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "1211",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "남부순환로 대한도시가스 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남측 LPG 충전소 출입부와 북측 건물 경내 진입로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000008275"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "992",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "남부순환로 영인운수 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동서측 부지 진입부와 북측 분리 접근 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000011690"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "2771",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "동일로 월성운수 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동측 동일로76길 등 골목의 작은 횡단 표시와 서측 동부간선도로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000014452"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "2663",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "홍릉로 청량리현대코아앞의 단일 주 횡단 표시와 시설·제어기를 실제 Chrome 창 화면에서 대조했다. 홍릉로3길 접속부와 동측 단지 진입로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000014444"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "2452",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "신촌로 아현동고개 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남북 건물 출입부 및 동측 신촌로 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000001064"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "4822",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "바우뫼로 수협은행양재 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 바우뫼로33길·양재천로23길 등 양측 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 se를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000052448"
+      ],
+      "standaloneSignalDirection": "se"
+    },
+    {
+      "intersectionId": "20070",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "오금로 방이사거리 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 오금로20길·33길 등 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000009639"
+      ],
+      "standaloneSignalDirection": "sw"
+    },
+    {
+      "intersectionId": "41156",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "오목로 양강중 연등3 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 교육시설·단지 진입로의 작은 횡단 표시와 남측 접속 골목을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000021475"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "23923",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "신길로 평강교회 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 신길로5길 및 서측 공원·병원 진입부의 작은 통행 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000006190"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "2061",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "이태원로 다래원 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남측 우사단로14길 및 북측 이태원로 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000010921"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "1395",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "진흥로 은혜산부인과 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남북 주거 골목 접속부 및 북동측 진흥로 별도 교차로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 se를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000000744"
+      ],
+      "standaloneSignalDirection": "se"
+    },
+    {
+      "intersectionId": "1847",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "진흥로 신영소방서 제어기 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 진흥로 접속 골목·소방서 진입로와 연등 제어기21847의 다른 횡단 위치를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000001510"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "3266",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "세종대로 삼성본관 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 세종대로 접속부와 동측 상가 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000045236"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "3216",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "남부순환로 대치교서단 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동측 교량·수변 진입로와 남측 공영주차장 접근부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000008082"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "21179",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "강서로 우장산역 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 접속 도로·동측 단지 진입로와 지하철 출입 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000038499"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "1409",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "능동로 분수광장 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 주거 골목과 동측 대학 경내 진입로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000040172"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "2340",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "망우로 휘경119안전센터앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 망우로20길 등 남측 골목과 북측 단지 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000014073"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "3844",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "독막로 혜당한방병원 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 독막로3길 등 접속 골목과 남측 건물 출입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000001290"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "23014",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "논현로 포이사거리 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남서측 논현로 접속 골목의 작은 횡단 표시 및 동측 골목을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000041637"
+      ],
+      "standaloneSignalDirection": "sw"
+    },
+    {
+      "intersectionId": "21704",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "백제고분로 배명사거리 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 백제고분로33길·34길과 서측 역 출입 통로·별도 교차로 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000042088"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "1429",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "신월로 정은스카이빌 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북측 녹지·진입로와 남측 단지 경내 통로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000025922"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "33914",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "도신로 도림사거리 연등2 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 가마산로 및 도신로12길 등 접속 골목의 작은 횡단 표시와 다른 도림사거리 연등 위치를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000006073"
+      ],
+      "standaloneSignalDirection": "sw"
+    },
+    {
+      "intersectionId": "2085",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "백범로 용마슈퍼 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 백범로43길·45길과 남측 단지 진입부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000012025"
+      ],
+      "standaloneSignalDirection": "sw"
+    },
+    {
+      "intersectionId": "476",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "서오릉로 대조마을마당 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 북동측 마을마당 진입부와 남서측 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 ne를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000000715"
+      ],
+      "standaloneSignalDirection": "ne"
+    },
+    {
+      "intersectionId": "1867",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "창경궁로 국립과학관 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 궁궐·과학관 내부 통로와 동측 병원 경내 진입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 se를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000013934"
+      ],
+      "standaloneSignalDirection": "se"
+    },
+    {
+      "intersectionId": "4781",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "퇴계로 데이즈호텔앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 남북 퇴계로 접속 골목의 작은 횡단 표시와 동측 명동역 출입 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000047758"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "32953",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "선릉로 도곡역 연등2 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 단지의 삼각 진출입 구간·작은 횡단 표시와 동측 늘벗근린공원 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000024092"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "21149",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "화곡로 신월초교입구 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 화곡로25길·26가길 등 남북 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000041569"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "7667",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "아차산로 좋은이웃교회 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 성수이로26길 등 서측 접속부의 작은 횡단 표시와 동측 단지 진입로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000045008"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "1971",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "held",
+      "roadReview": "망우로 휘경동청년주택 부근에서 북측 횡단 표시와 남측 접속부의 별도 횡단 표시를 구분했으나 주 도로를 연속해 건너는 범위를 확정하지 못했다. 유일 st 필드만으로 전체 도로를 연결하지 않고 보류한다.",
+      "facilityIds": [
+        "06-0000041128"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "24822",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "바우뫼로 수협은행양재 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 바우뫼로39길·양재천로29길 등 측면 횡단 표시와 제어기4822의 다른 횡단 위치를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000003929"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "546",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "백제고분로 석촌지하차도입구 부근의 연속한 단일 주 횡단 표시와 시설·제어기를 대조했다. 백제고분로33길·40길의 측면 횡단 표시와 석촌역 출입 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000044900"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "4873",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "양강로 우신종합동물병원 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 목동중앙로48길 및 남측 신월로 쪽 별도 교차로와 접속 골목을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000049235"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "4788",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "여의대방로 강남중학교앞의 단일 주 횡단 표시와 시설·제어기를 대조했다. 대방동15길과 서측 가마산로90길 쪽 접속부의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 wt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000049352"
+      ],
+      "standaloneSignalDirection": "wt"
+    },
+    {
+      "intersectionId": "1199",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "연서로 영보빌딩은평 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 연서로25길·26길 등 양측 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000000661"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "157",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "종로 세운상가 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 중앙 정류장 섬과 남측 세운광장·북측 녹지 내부 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000003635"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "3040",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "삼성로 대치선경아파트 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 단지 진입로의 작은 횡단 표시와 동측 아파트 내부 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000019609"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "41147",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "화곡로 강서구청 연등3 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 화곡로37길·43가길 등 양측 접속 골목의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 sw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000013005"
+      ],
+      "standaloneSignalDirection": "sw"
+    },
+    {
+      "intersectionId": "865",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "아차산로 조양시장 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 아차산로29길 등 북측 골목과 남측 시장 통로 및 동측 건대입구역 출입부를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nt를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000003749"
+      ],
+      "standaloneSignalDirection": "nt"
+    },
+    {
+      "intersectionId": "23000",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "바우뫼로 영동2교북단 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 바우뫼로41길 등 양측 접속부와 교량 방향 별도 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 nw를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000052447"
+      ],
+      "standaloneSignalDirection": "nw"
+    },
+    {
+      "intersectionId": "3276",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "위례성대로 선수촌아파트 부근의 연속한 단일 주 횡단 표시와 시설·제어기를 대조했다. 위례성대로22나길 등 남측 접속부의 작은 횡단 표시와 북측 단지 진입로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000009382"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "23113",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "목동동로 갈산초교삼거리 연등 구간의 단일 주 횡단 표시와 시설·제어기를 대조했다. 동측 접속 골목의 작은 횡단 표시와 남측 삼거리 본 구간을 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 et를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000038823"
+      ],
+      "standaloneSignalDirection": "et"
+    },
+    {
+      "intersectionId": "24667",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "여의서로 북측 둔치주차장 연결 도로의 단일 횡단 표시와 시설·제어기를 대조했다. 남측 여의서로 본선과 북동측 공원 통로의 작은 횡단 표시를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000042098"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "1198",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "진흥로 한국환경산업기술원 부근의 단일 주 횡단 표시와 시설·제어기를 대조했다. 진흥로13가길 접속부와 북측 기관 진입로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000000721"
+      ],
+      "standaloneSignalDirection": "st"
+    },
+    {
+      "intersectionId": "4763",
+      "kind": "standalone",
+      "mapCheckedOn": "2026-12-21",
+      "status": "approved",
+      "roadReview": "종로 광장시장 부근에서 중앙 버스정류장 섬을 거쳐 양측 보도를 잇는 단일 주 횡단 표시와 시설·제어기를 대조했다. 서측 별도 횡단 표시와 시장 내부 통로를 구분했다. 단일 시설·단일 근접 제어기와 유일한 보행 제공 필드 st를 명시적으로 대조하며 중심점 방위 계산은 매핑 근거로 사용하지 않는다.",
+      "facilityIds": [
+        "06-0000046746"
+      ],
+      "standaloneSignalDirection": "st"
+    }
+  ]
+}
