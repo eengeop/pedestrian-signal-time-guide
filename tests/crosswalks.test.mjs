@@ -33,10 +33,10 @@ test("지도 범위에 있는 검증된 지점만 반환", async () => {
   const nationwide = await handleCrosswalks(request("33,124,39,132"));
   assert.equal(nationwide.status, 200);
   const all=(await nationwide.json()).crosswalks;
-  assert.equal(all.length,1110);
-  assert.equal(all.filter(c=>c.id.startsWith("seoul-")).length,1099);
+  assert.equal(all.length,1169);
+  assert.equal(all.filter(c=>c.id.startsWith("seoul-")).length,1158);
   assert.equal(new Set(all.map(c=>c.district).filter(Boolean)).size,25);
-  assert.equal(all.filter(c=>c.verificationMethod==='single-map-review').length,312);
+  assert.equal(all.filter(c=>c.verificationMethod==='single-map-review').length,371);
   assert.ok(all.some(c=>c.id==="hongdae-northeast"));
   const junghwa=(await (await handleCrosswalks(request("37.601,127.079,37.602,127.080"))).json()).crosswalks;
   assert.deepEqual(new Set(junghwa.map(c=>c.signalDirection)),new Set(["nt","et","st","wt"]));
