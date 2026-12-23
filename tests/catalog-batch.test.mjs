@@ -18,10 +18,10 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
-test("검토 묶음은 431개 교차로·792개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
+test("검토 묶음은 437개 교차로·805개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
-  assert.equal(reviewedSeoulBatches.length,431);assert.equal(compiled.length,792);
-  assert.equal(new Set(records.map(c=>c.facilityId)).size,792);
+  assert.equal(reviewedSeoulBatches.length,437);assert.equal(compiled.length,805);
+  assert.equal(new Set(records.map(c=>c.facilityId)).size,805);
   assert.ok(!records.some(c=>["216","2484","1071","3352","131"].includes(c.intersectionId)));
   assert.ok(!records.some(c=>c.facilityId==="06-0000012770"));
   assert.ok(compiled.every(c=>c.verificationMethod==="rule-map-review"));
@@ -171,4 +171,21 @@ test('과거 지연 후보는 지도 통과와 시간 재확인을 구분해 4�
   assert.ok(!records.some(c=>excluded.has(c.facilityId)));
   assert.equal(review.intersections.flatMap(e=>e.signalHeldFacilities||[]).filter(x=>x.remainingTenths===36001).length,5);
   assert.deepEqual(compileCatalog(records).map(c=>c.verificationMethod),Array(5).fill('rule-map-review'));
+});
+
+test('과거 보행 누락은 영구 미지원으로 보지 않고 지도·최신 제공 통과 시설만 공개',async()=>{
+  const review=JSON.parse(await readFile(new URL('../catalog-reviews/2026-12-23-missing-fields.json',import.meta.url),'utf8'));
+  const batches=reviewedSeoulBatches.filter(b=>b.reference===review.reference),records=expandReviewedBatches(batches),s=review.survey;
+  assert.equal(s.candidateIntersections,20);assert.equal(s.candidateFacilities,38);
+  assert.equal(s.mapApprovedIntersections,13);assert.equal(s.mapApprovedFacilities,26);assert.equal(s.mapHeldFacilities,12);
+  assert.equal(s.upstreamCalls,13);assert.equal(s.publishedIntersections,6);assert.equal(s.publishedFacilities,13);assert.equal(s.signalHeldFacilities,13);assert.equal(s.automaticRetries,0);
+  assert.deepEqual(batches.map(b=>b.intersectionId),['729','4039','2901','1370','1778','1598']);
+  assert.deepEqual(batches.map(b=>b.signalCheck.quotaUsed),[145,147,148,151,152,155]);
+  assert.ok(batches.every(b=>b.signalCheck.quotaDay==='2026-12-23'&&b.signalCheck.upstreamCalls===1&&b.kind===undefined));
+  assert.equal(records.length,13);assert.ok(batches.every(b=>Object.values(b.observedFields).every(o=>Number.isInteger(o.remainingTenths)&&o.remainingTenths>=0&&o.remainingTenths<36000)));
+  const approved=review.intersections.filter(e=>e.status==='approved').flatMap(e=>e.facilityIds).sort();
+  const held=new Set(review.intersections.flatMap(e=>[...e.heldFacilityIds,...e.excludedWarningFacilityIds,...(e.signalHeldFacilities||[]).map(x=>x.facilityId)]));
+  assert.deepEqual(records.map(c=>c.facilityId).sort(),approved);assert.ok(!records.some(c=>held.has(c.facilityId)));
+  const bridge=records.filter(c=>c.intersectionId==='1778');assert.equal(bridge.length,1);assert.equal(bridge[0].facilityId,'06-0000017146');assert.equal(bridge[0].signalDirection,'wt');
+  assert.ok(compileCatalog(records).every(c=>c.verificationMethod==='rule-map-review'));
 });
