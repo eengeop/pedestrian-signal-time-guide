@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 횡단보도 일괄 검수</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;color:#1b3042;background:#f3f6fa}header{padding:18px 24px;background:#fff;border-bottom:1px solid #d6dfe8}h1{font-size:23px;margin:0 0 8px}h2{font-size:18px;margin:8px 0}p{line-height:1.6;margin:7px 0}.muted{color:#52677a}.warning{color:#9d3e12}button,select,input,textarea{font:inherit;border:1px solid #b8c8d6;border-radius:7px;padding:9px;background:#fff;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.primary{color:white;background:#1467b2;border-color:#1467b2}label{display:block;margin:8px 0}label input:not([type=checkbox]),label select,label textarea{display:block;width:100%;margin-top:4px}textarea{resize:vertical;min-height:80px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e4a92b}#summary{display:flex;flex-wrap:wrap;gap:6px}.badge{padding:5px 9px;background:#edf3fa;border-radius:6px;font-size:12px}main{display:grid;grid-template-columns:330px minmax(300px,1fr) 360px;min-height:calc(100dvh - 170px)}aside,article{padding:16px;min-width:0}aside{border-right:1px solid #d6dfe8}article{background:#fff;border-left:1px solid #d6dfe8}#map{height:470px;min-height:350px;background:#e8edf3}#map-panel{min-width:0}#map-status{padding:0 14px}#choice{width:100%;height:280px}#choice option{padding:7px 4px}dl{display:grid;grid-template-columns:90px 1fr;gap:6px}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}.actions{display:flex;gap:6px;flex-wrap:wrap}.review-dot{display:block;width:12px;height:12px;border:1px solid #667888;border-radius:50%;background:#a2b2c588}.review-dot.intersection{width:20px;height:20px;border:2px solid #bc6100;background:#ffb54d88}.review-dot.facility{width:22px;height:22px;border:2px solid #1269c7;background:#1269c7cc}#batch-list{padding-left:22px;font-size:12px;max-height:140px;overflow:auto}details{margin:14px 0}#history{padding-left:18px;max-height:240px;overflow:auto}#history li{padding-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}#message{position:sticky;bottom:0;padding:12px 24px;background:#e7f0fa;margin:0;min-height:46px}#report-count{font-weight:600}#overview{padding:12px 16px}#overview dl{font-size:12px;grid-template-columns:1fr auto}a{color:#0d5ea6}@media(max-width:1100px){main{grid-template-columns:290px minmax(300px,1fr)}article{grid-column:1/-1;border-top:1px solid #d6dfe8}#map{height:420px}}@media(max-width:650px){header{padding:15px}main{display:flex;flex-direction:column}#map-panel{order:-1}#map{height:330px;min-height:330px}aside,article{padding:14px;border:0}#choice{height:190px}#message{padding:10px 14px}h1{font-size:20px}}
+</style>
+<header><h1>서울 횡단보도 일괄 검수</h1><p class="muted">저장 관측으로 우선순위를 정하고 지도에서 연속 검토합니다. 신호 API 호출·운영 등록은 하지 않습니다.</p><div id="summary"></div></header>
+<main><aside>
+<label>작업 상태<select id="status"><option value="recommended">추천 검토 · 지도 완료</option><option value="all">전체 후보</option></select></label>
+<label>저장 관측<select id="observation"><option value="all">전체 관측</option><option value="available">24시간 이내 제공 관측</option><option value="stale-available">과거 제공 관측 · 만료</option><option value="missing">선택 필드 미제공</option><option value="unobserved">관측 없음</option><option value="invalid">관측 오류</option></select></label>
+<label>계산 경고<select id="reason"><option value="all">전체 경고</option><option value="none">계산 경고 없음</option></select></label>
+<label>보류 분류<select id="hold-filter"><option value="all">전체 보류 분류</option><option value="legacy">기존 보류 · 원문 사유 확인</option></select></label>
+<label>구·주소·교차로·시설 검색<input id="search" type="search" placeholder="예: 중랑구, 학동역"></label>
+<p id="report-count"></p><label>검토 후보<select id="choice" size="9" aria-label="검토 후보"></select></label>
+<div class="actions"><button id="prev">이전</button><button id="next">다음</button><button id="refresh">목록 새로고침</button></div>
+<label><input id="auto-next" type="checkbox" checked> 저장 후 다음 미검토 후보로 이동</label>
+<details><summary>전체 분류 집계 · 경고는 중복 집계</summary><div id="overview"></div></details>
+</aside><section id="map-panel"><div id="map" aria-label="선택 시설과 인근 제어기 지도"></div><p id="map-status" role="status">지도 연결 중…</p><div style="padding:0 16px"><p>파랑: 선택 시설 · 주황: 교차로 중심 · 회색: 주변 시설. 점선은 좌표 참고선이며 실제 횡단 구간이 아닙니다.</p><p class="warning">저장 관측은 현재 신호가 아닙니다. 지도상 일치 기록도 현장 육안 검증과 다릅니다.</p></div></section>
+<article><section id="detail" aria-live="polite"></section>
+<label>검토 주체<input id="reviewer" placeholder="실제 검토한 사람 또는 에이전트"></label>
+<label>작업 이슈 URL<input id="reference" type="url" placeholder="https://github.com/소유자/저장소/issues/번호"></label>
+<label>도로·시설 대조 근거 또는 보류·재개 사유<textarea id="note" placeholder="도로명, 실제 진입 방향, 횡단 표시와의 대응 등을 구체적으로 기록하세요."></textarea></label>
+<label><input id="map-confirmed" type="checkbox" disabled> 현재 지도에서 실제 도로·시설·선택 필드를 대조했습니다</label>
+<div class="actions"><button id="approve" class="primary" disabled>지도 일치 저장</button><button id="reopen">보류 해제 · 재검토</button></div>
+<label>보류 사유<select id="hold-reason"></select></label><button id="hold">보류 저장</button>
+<details><summary>기존 근거 · 변경 이력</summary><ol id="history"></ol></details>
+<hr><h2>검토 묶음</h2><p>지도 검토 완료 후보만 담을 수 있습니다. 최대 200곳이며 묶음 전체를 기존 가져오기 검증으로 검사합니다.</p>
+<div class="actions"><button id="add">현재 후보 담기</button><button id="remove">현재 후보 빼기</button><button id="add-reviewed">현재 목록의 지도 완료 후보 담기</button></div>
+<p id="batch-count"></p><ol id="batch-list"></ol>
+<button id="export">검토 JSON 내려받기</button><p id="export-status" role="status"></p>
+</article></main><p id="message" role="status">검토 결과는 로컬 파일에 저장됩니다. 운영 목록은 변경되지 않습니다.</p>
+<script src="/map.js"></script><script type="module" src="/client.js"></script></html>
