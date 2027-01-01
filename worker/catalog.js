@@ -1,5 +1,5 @@
 import { catalogRecords } from "./catalog-data.js";
-import { parseSeoulSignal } from "./signal-response.js";
+import { validateRecordedSignalObservation } from "./signal-response.js";
 import { validStandaloneEvidence } from "./catalog-batch.js";
 
 const DIRECTIONS = new Set(["nt", "et", "st", "wt", "ne", "se", "sw", "nw"]);
@@ -44,7 +44,7 @@ export function compileCatalog(records) {
         || evidence.upstreamCalls !== 1 || !Number.isInteger(evidence.quotaUsed) || evidence.quotaUsed < 1 || evidence.quotaUsed > 950) {
         throw Error(`공식 규칙·지도·수동 조회 근거가 불완전합니다: ${item.id}`);
       }
-      parseSeoulSignal({ itstId: item.intersectionId, trsmUtcTime: evidence.transmittedAt,
+      validateRecordedSignalObservation({ itstId: item.intersectionId, trsmUtcTime: evidence.transmittedAt,
         [item.signalDirection + "PdsgStatNm"]: evidence.state,
         [item.signalDirection + "PdsgRmdrCs"]: evidence.remainingTenths }, item, Date.parse(evidence.checkedAt));
     }
