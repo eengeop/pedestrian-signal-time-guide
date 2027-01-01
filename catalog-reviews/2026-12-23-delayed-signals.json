@@ -1,0 +1,510 @@
+{
+  "checkedOn": "2026-12-23",
+  "checkedBy": "개발 검토(에이전트)",
+  "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/93",
+  "mappingSources": {
+    "ruleSource": "https://t-data.seoul.go.kr/dataprovide/download.do?id=10000",
+    "candidatesSha256": "d9d5fd9e1cbea8f2f1ea1b4dd6b6266896e279ff3fc25051a05692802485ce93",
+    "connectionSource": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146",
+    "connectionsSha256": "647aaabcc2c612b67b22601564058fe8aba3792b69ff4e95e77847d42242efc4"
+  },
+  "survey": {
+    "selection": "과거 선택 필드 응답 지연·원래 계산 경고 없는 시설",
+    "candidateIntersections": 14,
+    "candidateFacilities": 28,
+    "mapApprovedIntersections": 12,
+    "mapApprovedFacilities": 23,
+    "mapHeldIntersections": 2,
+    "mapHeldFacilities": 5,
+    "upstreamCalls": 12,
+    "quotaDay": "2026-12-23",
+    "quotaFrom": 132,
+    "quotaTo": 143,
+    "publishedIntersections": 4,
+    "publishedFacilities": 5,
+    "signalHeldIntersections": 8,
+    "signalHeldFacilities": 18,
+    "automaticRetries": 0
+  },
+  "intersections": [
+    {
+      "intersectionId": "3048",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "삼성로·역삼로의 실제 진입각과 횡단 표시를 대조해 남측8752 wt·동측52138 st를 확인했다. 서측8751 nw 제안은 북측 삼성로의 실제 진입각과 맞는지 확정하지 못해 보류하고 경계·직진 누락 경고가 있는 북측7714도 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000008752",
+        "06-0000052138"
+      ],
+      "heldFacilityIds": [
+        "06-0000008751"
+      ],
+      "excludedWarningFacilityIds": [
+        "06-0000007714"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000008752",
+        "06-0000052138"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000008752",
+          "signalDirection": "wt",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        },
+        {
+          "facilityId": "06-0000052138",
+          "signalDirection": "st",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:18.667Z",
+        "payloadSha256": "113eedee55808d6a9fb231852081e1adf5398d2467db3d0a8b63c4250d82c155",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 132,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "77",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "도곡로·선릉로 접속부에서 남측 선릉로 횡단 표시7774를 서쪽 도곡로 진입 차량의 오른쪽 구간으로 대조해 wt를 확인했다. 북측·중심부 경고 시설7772·7773은 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000007774"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000007772",
+        "06-0000007773"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000007774"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:18.719Z",
+        "payloadSha256": "1b51a42eebdb0de9fa3226ab34c147cebbf409f5d5dbeda3288cfcd08271552e",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 133,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "88",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "헌릉로·은곡사거리의 실제 진입각과 횡단 표시를 대조해 서측7247 nt·북측7248 et·남측7245 wt를 확인했다. 동측7249 st는 북·남 절반의 횡단 표시가 어긋나고 경고 시설7250이 인접해 대응 범위를 확정하지 못해 보류했다. 경고 시설7246·7250은 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000037247",
+        "06-0000037248",
+        "06-0000037245"
+      ],
+      "heldFacilityIds": [
+        "06-0000037249"
+      ],
+      "excludedWarningFacilityIds": [
+        "06-0000037246",
+        "06-0000037250"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000037247",
+        "06-0000037248",
+        "06-0000037245"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000037247",
+          "signalDirection": "nt",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        },
+        {
+          "facilityId": "06-0000037248",
+          "signalDirection": "et",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        },
+        {
+          "facilityId": "06-0000037245",
+          "signalDirection": "wt",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:18.770Z",
+        "payloadSha256": "9da00c38b83fddc058383fc0885b02f4ea9ad987b4f7e81b0d4038c52b09e98b",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 134,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "2157",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "천호대로·올림픽로의 주 횡단 표시와 모서리 교통섬의 별도 횡단 표시가 겹쳐 시설6769 nt·0805 wt가 담당하는 연속 범위를 확정하지 못했다. 경계·직진 누락 경고 시설0810·0808도 포함하지 않고 교차로를 보류한다.",
+      "facilityIds": [
+        "06-0000036769",
+        "06-0000010805"
+      ],
+      "heldFacilityIds": [
+        "06-0000036769",
+        "06-0000010805"
+      ],
+      "excludedWarningFacilityIds": [
+        "06-0000010810",
+        "06-0000010808"
+      ],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "3094",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "남부순환로·신림로의 실제 진입각과 주 도로 횡단 표시를 대조해 북측7470 et·동측5528 st·남측5222 wt를 확인했다. 모서리 교통섬의 회전 차로 횡단 표시를 주 구간과 구분했으며 경계·직진 누락 경고가 있는 서측9391은 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000035222",
+        "06-0000035528",
+        "06-0000037470"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000049391"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000035222",
+        "06-0000035528",
+        "06-0000037470"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000035222",
+          "signalDirection": "wt",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        },
+        {
+          "facilityId": "06-0000035528",
+          "signalDirection": "st",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        },
+        {
+          "facilityId": "06-0000037470",
+          "signalDirection": "et",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:18.820Z",
+        "payloadSha256": "32a70aa28d1d9e64d2c0c3fe69dbb0ed885f4c367da812c817139df7bc4b5588",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 135,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "1194",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "구로중앙로·구로동로의 실제 진입각을 대조해 남서쪽 구로중앙로 진입 차량 오른쪽의 남동측 주 횡단 구간4813을 sw로 확인했다. 다른 세 시설은 원래 경고를 유지하고 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000004813"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000022022",
+        "06-0000023041",
+        "06-0000004814"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000004813"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:18.871Z",
+        "payloadSha256": "2b4cd784d339229a876186d1e26b99db57d3c941dc5bdb450c511b4a6fd3c1a3",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 136,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "1745",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "동일로와 동일로203길·204길의 실제 진입각을 대조해 남측7001 wt·동측7000 st의 주 횡단 구간을 확인했다. 북측7002·서측7003의 경계·직진 누락 경고는 유지하고 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000017001",
+        "06-0000017000"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000017002",
+        "06-0000017003"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000017001",
+        "06-0000017000"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:18.923Z",
+        "payloadSha256": "13b89d1728e65f4d8fc794bbf9e594f1213b2a0d393edbf712097df0fdb8da82",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 137,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "439",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "도봉로·도당로 방학역교차로에서 북쪽 도봉로 진입 차량 오른쪽의 서측 도당로 횡단 표시7725를 nt로 확인했다. 남측2358은 원래 검토 경고를 유지하고 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000017725"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000022358"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000017725"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000017725",
+          "signalDirection": "nt",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:18.973Z",
+        "payloadSha256": "65d4cbe750cf9b1a91a645586fc83f3251df58d2c50a15c16018652bd317e3ea",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 138,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "2389",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "제기로·홍릉로의 실제 진입각과 횡단 표시를 대조해 서측4641 nt·동측5761 st·남측4185 wt를 확인했다. 북측4186의 원래 경고 시설은 제외하고 어긋난 북측 진입부와 남측 주 구간을 구분했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000014185",
+        "06-0000015761",
+        "06-0000014641"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000014186"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000014185",
+        "06-0000015761",
+        "06-0000014641"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000014185",
+          "signalDirection": "wt",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        },
+        {
+          "facilityId": "06-0000015761",
+          "signalDirection": "st",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        },
+        {
+          "facilityId": "06-0000014641",
+          "signalDirection": "nt",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:19.024Z",
+        "payloadSha256": "4903bcb8b597d2d2c20e549c733fccaac9ee4b3d6a61294b87ad7a3a982f4b4f",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 139,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "3955",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "독립문역의 통일로·현저로·고가 및 교통섬을 대조했으나 시설55135 sw 위치에서 통일로 주 구간을 잇는 횡단 표시를 확정하지 못했다. 동측 작은 분리 횡단 표시만으로 연결하지 않고 보류한다.",
+      "facilityIds": [
+        "06-0000055135"
+      ],
+      "heldFacilityIds": [
+        "06-0000055135"
+      ],
+      "excludedWarningFacilityIds": [
+        "06-0000040016",
+        "06-0000040017",
+        "06-0000038487",
+        "06-0000038761",
+        "06-0000040018"
+      ],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "23973",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "효령로 남부터미널 연등1에서 서쪽 효령로 진입 차량 오른쪽의 남측 터미널 연결 도로 횡단 표시6944를 wt로 확인했다. 동측5530의 직진 누락 경고 시설 및 효령로 본선 횡단 표시와 구분했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000006944"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000035530"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000006944"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000006944",
+          "signalDirection": "wt",
+          "reason": "서울시 신호 자료가 지연되어 시간을 숨겼습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:19.076Z",
+        "payloadSha256": "7fb97a4358edc9e683a30b1ccab36dd85e09397f6c94035de091403e186f4714",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 140,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "3777",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "양산로·당산로의 실제 진입각과 횡단 표시를 대조해 서측2957 nt·남측2958 wt·동측2959 st를 확인했다. 중앙에 가까운 북측2960의 near-center 경고는 유지하고 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000012959",
+        "06-0000012958",
+        "06-0000012957"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000012960"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000012959",
+        "06-0000012958",
+        "06-0000012957"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000012959",
+          "signalDirection": "st",
+          "reason": "잔여시간의 정확한 초 단위 의미를 확인하지 못했습니다.",
+          "remainingTenths": 36001
+        },
+        {
+          "facilityId": "06-0000012958",
+          "signalDirection": "wt",
+          "reason": "잔여시간의 정확한 초 단위 의미를 확인하지 못했습니다.",
+          "remainingTenths": 36001
+        },
+        {
+          "facilityId": "06-0000012957",
+          "signalDirection": "nt",
+          "reason": "잔여시간의 정확한 초 단위 의미를 확인하지 못했습니다.",
+          "remainingTenths": 36001
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:19.127Z",
+        "payloadSha256": "f39a013d9f8acdca9be534296fa5bda018d751a730c9ae1aac048ecd041474b8",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 141,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "470",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "통일로·불광로의 실제 진입각과 횡단 표시를 대조해 북서쪽 통일로 진입 차량 오른쪽의 남서측 불광로 주 횡단 구간8124를 nw로 확인했다. 북·동·남측 경고 시설0705·5811·8989는 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000038124"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000000705",
+        "06-0000018989",
+        "06-0000035811"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000038124"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:19.137Z",
+        "payloadSha256": "886ab5677b392a7cf6ba106753911c561697722dc84f1824b0e712216cb73466",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 142,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "1823",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "자하문로·효자로·필운대로의 실제 진입각과 횡단 표시를 대조해 서측0102 nt·동측1873 st를 확인했다. 북측 공유 필드·직진 누락 시설1871·5053과 남측1881의 경고 시설은 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000001873",
+        "06-0000000102"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000001871",
+        "06-0000045053",
+        "06-0000001881"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000001873",
+        "06-0000000102"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000001873",
+          "signalDirection": "st",
+          "reason": "잔여시간의 정확한 초 단위 의미를 확인하지 못했습니다.",
+          "remainingTenths": 36001
+        },
+        {
+          "facilityId": "06-0000000102",
+          "signalDirection": "nt",
+          "reason": "잔여시간의 정확한 초 단위 의미를 확인하지 못했습니다.",
+          "remainingTenths": 36001
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-22T17:27:19.147Z",
+        "payloadSha256": "f0d8b28ac8c44fb2c7e8d419ef493aeae58197045d48995542561d00413f1ca1",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 143,
+        "upstreamCalls": 1
+      }
+    }
+  ]
+}

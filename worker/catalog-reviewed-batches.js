@@ -1,5 +1,6 @@
 // Reviewed source records: catalog-reviews/2026-12-03.json (#37), 2026-12-04.json (#39), 2026-12-06-three-directions*.json (#45, #47), 2026-12-06-two-directions*.json (#49, #51), 2026-12-07-diagonal*.json (#55, #57), 2026-12-07-single-clean-general.json (#61), 2026-12-07-single-clean-followup.json (#63), 2026-12-07-single-clean-third.json (#65), 2026-12-07-single-clean-fourth.json (#67), 2026-12-07-single-clean-fifth.json (#69), 2026-12-07-single-clean-sixth.json (#71), 2026-12-07-single-clean-seventh.json (#73), 2026-12-07-partial-fields.json (#75).
 // Coordinates and observed fields were checked before committing; no live API work occurs here.
+// Delayed observation review: catalog-reviews/2026-12-23-delayed-signals.json (#93).
 export const reviewedSeoulBatches = [
   {
     "intersectionId": "89",
@@ -18049,6 +18050,149 @@ export const reviewedSeoulBatches = [
         "latitude": 37.4789308,
         "longitude": 126.8902315,
         "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "77",
+    "name": "롯데백화점도곡",
+    "district": "강남구",
+    "status": "approved",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/93",
+    "mapSource": "https://map.kakao.com/link/map/%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%EB%8F%84%EA%B3%A1,37.4968756,127.0547359",
+    "roadReview": "도곡로·선릉로 접속부에서 남측 선릉로 횡단 표시7774를 서쪽 도곡로 진입 차량의 오른쪽 구간으로 대조해 wt를 확인했다. 북측·중심부 경고 시설7772·7773은 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-22T17:27:18.719Z",
+      "payloadSha256": "1b51a42eebdb0de9fa3226ab34c147cebbf409f5d5dbeda3288cfcd08271552e",
+      "quotaUsed": 133,
+      "quotaDay": "2026-12-23",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 50,
+        "transmittedAt": 1797960435417
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000007774",
+        "latitude": 37.49669447,
+        "longitude": 127.0547889,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1194",
+    "name": "수동물병원",
+    "district": "구로구",
+    "status": "approved",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/93",
+    "mapSource": "https://map.kakao.com/link/map/%EC%88%98%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90,37.4985483,126.8859459",
+    "roadReview": "구로중앙로·구로동로의 실제 진입각을 대조해 남서쪽 구로중앙로 진입 차량 오른쪽의 남동측 주 횡단 구간4813을 sw로 확인했다. 다른 세 시설은 원래 경고를 유지하고 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-22T17:27:18.871Z",
+      "payloadSha256": "2b4cd784d339229a876186d1e26b99db57d3c941dc5bdb450c511b4a6fd3c1a3",
+      "quotaUsed": 136,
+      "quotaDay": "2026-12-23",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 242,
+        "transmittedAt": 1797960435542
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000004813",
+        "latitude": 37.49845261,
+        "longitude": 126.8860418,
+        "signalDirection": "sw"
+      }
+    ]
+  },
+  {
+    "intersectionId": "1745",
+    "name": "노원구민의정당",
+    "district": "노원구",
+    "status": "approved",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/93",
+    "mapSource": "https://map.kakao.com/link/map/%EB%85%B8%EC%9B%90%EA%B5%AC%EB%AF%BC%EC%9D%98%EC%A0%95%EB%8B%B9,37.6387392,127.0669985",
+    "roadReview": "동일로와 동일로203길·204길의 실제 진입각을 대조해 남측7001 wt·동측7000 st의 주 횡단 구간을 확인했다. 북측7002·서측7003의 경계·직진 누락 경고는 유지하고 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-22T17:27:18.923Z",
+      "payloadSha256": "13b89d1728e65f4d8fc794bbf9e594f1213b2a0d393edbf712097df0fdb8da82",
+      "quotaUsed": 137,
+      "quotaDay": "2026-12-23",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 620,
+        "transmittedAt": 1797960435491
+      },
+      "st": {
+        "state": "permissive-Movement-Allowed",
+        "remainingTenths": 80,
+        "transmittedAt": 1797960435491
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000017001",
+        "latitude": 37.63852056,
+        "longitude": 127.0670721,
+        "signalDirection": "wt"
+      },
+      {
+        "facilityId": "06-0000017000",
+        "latitude": 37.63876643,
+        "longitude": 127.0672499,
+        "signalDirection": "st"
+      }
+    ]
+  },
+  {
+    "intersectionId": "470",
+    "name": "불광역",
+    "district": "은평구",
+    "status": "approved",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/93",
+    "mapSource": "https://map.kakao.com/link/map/%EB%B6%88%EA%B4%91%EC%97%AD,37.6109571,126.9295448",
+    "roadReview": "통일로·불광로의 실제 진입각과 횡단 표시를 대조해 북서쪽 통일로 진입 차량 오른쪽의 남서측 불광로 주 횡단 구간8124를 nw로 확인했다. 북·동·남측 경고 시설0705·5811·8989는 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2026-12-22T17:27:19.137Z",
+      "payloadSha256": "886ab5677b392a7cf6ba106753911c561697722dc84f1824b0e712216cb73466",
+      "quotaUsed": 142,
+      "quotaDay": "2026-12-23",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "nw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 361,
+        "transmittedAt": 1797960435667
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000038124",
+        "latitude": 37.61070003,
+        "longitude": 126.9290971,
+        "signalDirection": "nw"
       }
     ]
   }
