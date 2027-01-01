@@ -5,6 +5,7 @@ import {expandReviewedBatches} from "../worker/catalog-batch.js";
 import {compileCatalog} from "../worker/catalog.js";
 import {importReviewedCrosswalks} from "../scripts/import-reviewed-crosswalks.mjs";
 import {readFile} from "node:fs/promises";
+import {parseSeoulSignal} from "../worker/signal-response.js";
 
 function fixture(){
   const batch=structuredClone(reviewedSeoulBatches[0]);
@@ -18,6 +19,20 @@ function fixture(){
     directions:Object.fromEntries(Object.entries(batch.observedFields).map(([key,value])=>[key,{...value,available:true}]))};
   return {batch,mapping,review,check,now:Date.parse(check.checkedAt)+1000};
 }
+test('새 가져오기는 기존 available 표시가 있어도 불명확한 시간값을 승인하지 않음',()=>{
+  for(const value of [36000,36001,36002,1.5,NaN]){
+    const f=fixture(),field=f.batch.crossings[0].signalDirection;
+    f.check.directions[field].remainingTenths=value;
+    assert.throws(()=>importReviewedCrosswalks(f.mapping,f.review,[f.check],[],f.now));
+  }
+});
+test('과거 시간값 이력과 등록 위치는 보존해도 실제 조회에 같은 값을 사용하지 않음',()=>{
+  const f=fixture(),field=f.batch.crossings[0].signalDirection;
+  f.batch.observedFields[field].remainingTenths=36001;
+  const records=expandReviewedBatches([f.batch]),before=structuredClone(records);
+  assert.equal(compileCatalog(records).length,records.length);assert.deepEqual(records,before);
+  assert.throws(()=>parseSeoulSignal({itstId:f.batch.intersectionId,trsmUtcTime:f.now,[field+'PdsgStatNm']:'stop-And-Remain',[field+'PdsgRmdrCs']:36001},{intersectionId:f.batch.intersectionId,signalDirection:field},f.now));
+});
 test("검토 묶음은 427개 교차로·787개 시설을 고유 ID로 공개하며 보류 교차로·시설은 제외",()=>{
   const records=expandReviewedBatches(reviewedSeoulBatches),compiled=compileCatalog(records);
   assert.equal(reviewedSeoulBatches.length,427);assert.equal(compiled.length,787);
