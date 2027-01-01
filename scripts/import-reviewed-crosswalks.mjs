@@ -4,6 +4,7 @@ import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {expandReviewedBatches,validStandaloneEvidence} from "../worker/catalog-batch.js";
 import {compileCatalog} from "../worker/catalog.js";
+import {isExactRemainingTenths} from "../worker/signal-response.js";
 
 export function importReviewedCrosswalks(mapping, review, checks, existing=[], now=Date.now()) {
   if (!/^[a-f0-9]{64}$/.test(review.mappingSources?.candidatesSha256||"")
@@ -30,7 +31,8 @@ export function importReviewedCrosswalks(mapping, review, checks, existing=[], n
       const field=standalone?entry.standaloneSignalDirection:c?.mapping?.suggestedSignalDirection;
       const observation=check.directions?.[field];
       if (!c || c.mapping.intersectionId!==entry.intersectionId || usedFacilities.has(id)
-        || (!standalone && c.mapping.reasons.length) || observation?.available!==true) throw Error("시설·매핑·제공 관측을 다시 확인하세요: "+id);
+        || (!standalone && c.mapping.reasons.length) || observation?.available!==true
+        || !isExactRemainingTenths(observation.remainingTenths)) throw Error("시설·매핑·제공 관측을 다시 확인하세요: "+id);
       if(standalone){
         const candidates=mapping.candidates.filter(candidate=>candidate.mapping.intersectionId===entry.intersectionId);
         const providedDirections=Object.keys(check.directions).filter(key=>check.directions[key].available===true);
