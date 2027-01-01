@@ -20,18 +20,20 @@
 
 ### 현재 범위
 
-2026-12-21 작업 기록 기준입니다. **카탈로그 수, 운영 배포 수, 현장 검증 범위를 구분합니다.**
+2027-01-01 작업 기록 기준입니다. **카탈로그 수, 운영 배포 수, 현장 검증 범위를 구분합니다.**
 
 | 항목 | 상태 |
 | --- | --- |
-| 확인된 운영 배포 | 횡단보도 **1,169곳**, [PR #90](https://github.com/eengeop/pedestrian-signal-time-guide/pull/90)까지 지원 추가 배포 완료. 현재 위치 버튼은 [PR #81](https://github.com/eengeop/pedestrian-signal-time-guide/pull/81)까지 배포 확인 |
-| 현재 브랜치 카탈로그 | 횡단보도 **1,256곳** — 운영 1,169곳에 선행 PR #92의 69곳·#96의 5곳과 이번 일반 횡단 구간 13곳 추가. [최신 작업 기록](docs/twenty-eighth-seoul-batch.md)의 추가분은 각각 승인·병합·배포 후 운영 반영 |
+| 확인된 운영 배포 | 횡단보도 **1,256곳** — [PR #95](https://github.com/eengeop/pedestrian-signal-time-guide/pull/95) 시간값 오류 방어와 [#92](https://github.com/eengeop/pedestrian-signal-time-guide/pull/92)·[#96](https://github.com/eengeop/pedestrian-signal-time-guide/pull/96)·[#98](https://github.com/eengeop/pedestrian-signal-time-guide/pull/98) 지원 추가를 순서대로 병합·배포·운영 화면 확인 |
+| 현재 브랜치 카탈로그 | 횡단보도 **1,258곳** — 운영 1,256곳에 일반 횡단 구간 2곳 추가. [최신 작업 기록](docs/twenty-ninth-seoul-batch.md)의 추가분은 승인·병합·배포 후 운영 반영 |
 | 지원 지역 | 서울 25개 구에 지원 지점 존재. 서울의 모든 횡단보도를 지원하는 것은 아님 |
 | 배경지도 | 서울 밖도 탐색 가능. 조회 핀은 서울 내 검수된 지원 목록만 표시 |
 | 초기 이용 대상 | 서울권 지인 대상 운영 |
 | 현장 확인 | 먹골 시범 지점은 [사용자 육안 확인 보고](https://github.com/eengeop/pedestrian-signal-time-guide/issues/16)를 기록. 나머지는 지도·공식 규칙·API 응답 대조와 현장 확인을 구분 |
 
 신규 지점의 카드는 현장 육안 검증 전임을 표시합니다. 신호 정보는 이동 계획을 위한 참고 자료이며, 실제 횡단은 현장 신호등을 기준으로 판단해야 합니다.
+
+[개발 진행률과 남은 작업](docs/development-progress.md)에서 지인용 서비스 기능·서울 후보 편입·API 조사 이력을 구분해 확인할 수 있습니다.
 
 ## 기술 구성
 
@@ -105,7 +107,7 @@ flowchart TD
 
 ## 검증과 개발 방식
 
-현재 브랜치에서 `npm run check`로 **자동 테스트 49개, 빌드, ESM 산출물 검증**을 통과했습니다.
+운영 PR #98의 통합 검증은 **자동 테스트 65개, 빌드, ESM 산출물 검증**을 통과했습니다. 현재 브랜치의 추가분 검증은 [최신 작업 기록](docs/twenty-ninth-seoul-batch.md)에 별도로 기록합니다.
 
 - 인증·세션·회원별 데이터 분리, 팝업의 한국 날짜 경계, 등록·해제를 확인합니다.
 - 호출 한도 도달·예약 실패·수동 요청당 상위 1회 호출, 신호 응답의 누락·지연·불일치를 확인합니다.
@@ -114,7 +116,7 @@ flowchart TD
 
 작업은 GitHub 이슈와 기능 브랜치로 관리합니다. 한글 커밋·PR에 목적, 주요 변경, 검증, 남은 작업을 기록하고 사용자 승인 후 병합합니다. 완료 이슈는 PR의 `Closes`로 연결하고, `main` 병합 후 Workers Builds의 자동 배포 결과를 확인합니다.
 
-세부 검증 범위와 보류 사유는 [최신 11곳 추가 기록](docs/twentieth-seoul-batch.md)에 있습니다. 테스트 통과 수를 현장 정확도나 부하 처리 성능으로 해석하지 않습니다.
+세부 검증 범위와 보류 사유는 [최신 추가 기록](docs/twenty-ninth-seoul-batch.md)에 있습니다. 테스트 통과 수를 현장 정확도나 부하 처리 성능으로 해석하지 않습니다.
 
 ## 로컬 실행
 

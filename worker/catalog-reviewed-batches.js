@@ -2,6 +2,7 @@
 // Coordinates and observed fields were checked before committing; no live API work occurs here.
 // Delayed observation review: catalog-reviews/2026-12-23-delayed-signals.json (#93).
 // Missing field review: catalog-reviews/2026-12-23-missing-fields.json (#97).
+// Missing field follow-up: catalog-reviews/2027-01-01-missing-fields-followup.json (#99).
 export const reviewedSeoulBatches = [
   {
     "intersectionId": "89",
@@ -18469,6 +18470,72 @@ export const reviewedSeoulBatches = [
         "latitude": 37.65080107,
         "longitude": 127.0767573,
         "signalDirection": "et"
+      }
+    ]
+  },
+  {
+    "intersectionId": "21821",
+    "name": "세종대로사거리(연등)1",
+    "district": "종로구",
+    "status": "approved",
+    "checkedOn": "2027-01-01",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/99",
+    "mapSource": "https://map.kakao.com/link/map/%EC%84%B8%EC%A2%85%EB%8C%80%EB%A1%9C%EC%82%AC%EA%B1%B0%EB%A6%AC(%EC%97%B0%EB%93%B1)1,37.5700921,126.975686",
+    "roadReview": "새문안로 서쪽 진입과 남측 새문안로9길 접속부 횡단 표시2124를 실제 지도에서 대조해 wt를 확인했다. 세종대로 본선 횡단과 구분했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2027-01-01T12:51:04.496Z",
+      "payloadSha256": "4df7b75e87ce62401747722a10feb098adfc38bf62d3eda6a6c3704084ad645c",
+      "quotaUsed": 1,
+      "quotaDay": "2027-01-01",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "wt": {
+        "state": "protected-Movement-Allowed",
+        "remainingTenths": 163,
+        "transmittedAt": 1798807861425
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000002124",
+        "latitude": 37.5698823,
+        "longitude": 126.9756848,
+        "signalDirection": "wt"
+      }
+    ]
+  },
+  {
+    "intersectionId": "492",
+    "name": "에이스빌딩",
+    "district": "서초구",
+    "status": "approved",
+    "checkedOn": "2027-01-01",
+    "checkedBy": "개발 검토(에이전트)",
+    "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/99",
+    "mapSource": "https://map.kakao.com/link/map/%EC%97%90%EC%9D%B4%EC%8A%A4%EB%B9%8C%EB%94%A9,37.4754289,127.0414368",
+    "roadReview": "마방로 남서쪽 차량 진입과 마방로6길 남동측 접속부의 횡단 표시15467을 대조해 sw를 확인했다. 북동측7471의 직진 누락 경고와 하천 동선은 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+    "signalCheck": {
+      "checkedAt": "2027-01-01T12:51:04.581Z",
+      "payloadSha256": "d4a31886313a2d170b4427ad20af084e06b0c28e512987b56051504646f4b7b5",
+      "quotaUsed": 5,
+      "quotaDay": "2027-01-01",
+      "upstreamCalls": 1
+    },
+    "observedFields": {
+      "sw": {
+        "state": "stop-And-Remain",
+        "remainingTenths": 58,
+        "transmittedAt": 1798807861650
+      }
+    },
+    "crossings": [
+      {
+        "facilityId": "06-0000015467",
+        "latitude": 37.47532981,
+        "longitude": 127.0415676,
+        "signalDirection": "sw"
       }
     ]
   }
