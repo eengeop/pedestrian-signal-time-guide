@@ -75,7 +75,8 @@ flowchart TD
 
 승인 기록에는 시설·교차로 ID, 필드, 검토 주체·날짜, 원본·응답 해시를 남깁니다. 단일 시설의 가져오기와 운영 컴파일은 같은 검증 함수를 사용해 거리·후보 수·필드 조건을 일관되게 검사합니다. 지도 핀·등록·신호 조회는 같은 카탈로그를 사용해, 조회 가능한 위치가 화면과 서버에서 달라지지 않도록 했습니다.
 
-- 구현: [방향 계산](scripts/map-signal-directions.mjs), [검토 도구](scripts/review-signal-mapping.mjs), [승인 목록 가져오기](scripts/import-reviewed-crosswalks.mjs)
+- 구현: [방향 계산](scripts/map-signal-directions.mjs), [통합 후보·일괄 검수 도구](scripts/review-candidates.mjs), [승인 목록 가져오기](scripts/import-reviewed-crosswalks.mjs)
+- 반복 조사 개선: [후보 상태 통합·연속 지도 검수·파일 이력·묶음 내보내기](docs/candidate-review-workbench.md). 계산 경고와 저장 관측을 분리하고, 운영 가져오기는 기존 검증기를 그대로 사용합니다.
 - 근거: [매핑 규칙과 한계](docs/signal-mapping.md), [단일 시설 검토](docs/standalone-seoul-batch.md), [검토 기록](catalog-reviews/)
 
 ### 2. 여러 사용자가 공유하는 API 호출 한도 관리하기
