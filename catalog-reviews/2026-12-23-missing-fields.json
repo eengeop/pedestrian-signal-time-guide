@@ -1,0 +1,581 @@
+{
+  "checkedOn": "2026-12-23",
+  "checkedBy": "개발 검토(에이전트)",
+  "reference": "https://github.com/eengeop/pedestrian-signal-time-guide/issues/97",
+  "mappingSources": {
+    "ruleSource": "https://t-data.seoul.go.kr/dataprovide/download.do?id=10000",
+    "candidatesSha256": "d9d5fd9e1cbea8f2f1ea1b4dd6b6266896e279ff3fc25051a05692802485ce93",
+    "connectionSource": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=10146",
+    "connectionsSha256": "647aaabcc2c612b67b22601564058fe8aba3792b69ff4e95e77847d42242efc4"
+  },
+  "survey": {
+    "selection": "과거 선택 보행 필드 누락·원래 계산 경고 없는 시설",
+    "candidateIntersections": 20,
+    "candidateFacilities": 38,
+    "mapApprovedIntersections": 13,
+    "mapApprovedFacilities": 26,
+    "mapHeldIntersections": 7,
+    "mapHeldFacilities": 12,
+    "upstreamCalls": 13,
+    "quotaDay": "2026-12-23",
+    "quotaFrom": 145,
+    "quotaTo": 157,
+    "publishedIntersections": 6,
+    "publishedFacilities": 13,
+    "signalHeldIntersections": 7,
+    "signalHeldFacilities": 13,
+    "automaticRetries": 0
+  },
+  "intersections": [
+    {
+      "intersectionId": "729",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "덕릉로·마들로 실제 진입각과 횡단 표시를 대조해 서측17841 nt·북측17842 et·남측17450 wt를 확인했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000017841",
+        "06-0000017842",
+        "06-0000017450"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000017841",
+        "06-0000017842",
+        "06-0000017450"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.001Z",
+        "payloadSha256": "65558fc8662fa4e900f6c874c253e7d108fbcd0415e3d59230d759fe3a21c115",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 145,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "587",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "서해안로·항동로 및 북서쪽 접속 도로의 실제 진입각과 횡단 표시를 대조해 남서측48661 nw·북동측48663 se·북서측48664 ne를 확인했다. 남동측48662는 원래 직진 누락 경고를 유지해 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000048661",
+        "06-0000048663",
+        "06-0000048664"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000048662"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000048661",
+        "06-0000048663",
+        "06-0000048664"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000048661",
+          "signalDirection": "nw",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        },
+        {
+          "facilityId": "06-0000048663",
+          "signalDirection": "se",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        },
+        {
+          "facilityId": "06-0000048664",
+          "signalDirection": "ne",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.052Z",
+        "payloadSha256": "77d63394768c0ca3c246c5a92519461b7481530bb25e4cd07332ec0976ab791d",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 146,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "4039",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "서초대로·반포대로 실제 진입각과 주 횡단 표시를 대조해 서측37357 nt·남측37354 wt·동측37383 st를 확인했다. 북측52803 경계와 남서측37356 직진 누락 경고는 유지해 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000037357",
+        "06-0000037354",
+        "06-0000037383"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000052803",
+        "06-0000037356"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000037357",
+        "06-0000037354",
+        "06-0000037383"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.063Z",
+        "payloadSha256": "56336c91574efa776c838cefca521bf005826d53e720edb911fbd86cda7f5610",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 147,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "2901",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "소공로·남대문로 실제 진입각과 한국은행앞의 횡단 표시를 대조해 북서측25527 ne·남서측25600 nw를 확인했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000025527",
+        "06-0000025600"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000025527",
+        "06-0000025600"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.114Z",
+        "payloadSha256": "b5ce17a918476acf0e1aa9b7601c91a99e18012c34ab8495b2f4469d470c083a",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 148,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "2982",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "영동대로의 한 줄 횡단 표시 양쪽 끝에 두 시설 좌표가 놓여 있다. 서측 nt·동측 st 제안을 별도 횡단 구간으로 확정할 근거가 없어 전체 보류했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000038085",
+        "06-0000038084"
+      ],
+      "heldFacilityIds": [
+        "06-0000038085",
+        "06-0000038084"
+      ],
+      "excludedWarningFacilityIds": [],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "671",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "수색로 중앙버스정류장·중앙분리대가 있는 횡단 표시의 양쪽 끝에 nw·se 제안이 놓인다. 구간별 제어 대응을 확정하지 못해 보류했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000022269",
+        "06-0000022268"
+      ],
+      "heldFacilityIds": [
+        "06-0000022269",
+        "06-0000022268"
+      ],
+      "excludedWarningFacilityIds": [
+        "06-0000022267"
+      ],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "3180",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "종로·율곡로의 실제 진입각과 흥인지문 주변 횡단 표시를 대조해 남서측13618 nw·남측29288 wt를 확인했다. 북서측13622는 원래 직진 누락 경고로 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000013618",
+        "06-0000029288"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000013622"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000013618",
+        "06-0000029288"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000013618",
+          "signalDirection": "nw",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        },
+        {
+          "facilityId": "06-0000029288",
+          "signalDirection": "wt",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.123Z",
+        "payloadSha256": "2f0c154ded968c3f1f65e41abc1f27ecdddb842421513a0b4fe3c57f2bf0badc",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 149,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "23251",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "동작대로 중앙버스정류장 부근에서 두 좌표가 같은 동서 횡단 표시의 양쪽 끝에 놓인다. nt·st 제안을 독립 횡단 구간으로 확정할 수 없어 보류했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000046041",
+        "06-0000031402"
+      ],
+      "heldFacilityIds": [
+        "06-0000046041",
+        "06-0000031402"
+      ],
+      "excludedWarningFacilityIds": [
+        "06-0000046040"
+      ],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "1058",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "아차산로·광나루로의 실제 대각 진입각과 주 횡단 표시를 대조해 남서측11497 nw·남동측11499 sw를 확인했다. 북측 경고 시설은 제외하고 북쪽 교통섬으로 확장하지 않았다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000011499",
+        "06-0000011497"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000011500",
+        "06-0000011498"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000011499",
+        "06-0000011497"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000011499",
+          "signalDirection": "sw",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        },
+        {
+          "facilityId": "06-0000011497",
+          "signalDirection": "nw",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.132Z",
+        "payloadSha256": "d6d0de566a2f287b0e747d6480b0ec800d99ccecca6219514a490c7f68581be3",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 150,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "1370",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "디지털로와 북서쪽 접속 도로의 실제 진입각 및 횡단 표시를 대조해 북서측46582 ne·남서측46581 nw를 확인했다. 중심·경계 경고 시설4704·24274는 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000046582",
+        "06-0000046581"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000024274",
+        "06-0000004704"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000046582",
+        "06-0000046581"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.142Z",
+        "payloadSha256": "c0688674101d4137ea6f45211fe1e7f221717e24f4e27bfdf2bd6222a9f6256d",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 151,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "1778",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "동일로214길의 서쪽 차량 진입과 당현2교 남측17146 횡단 표시를 대조해 wt를 확인했다. 동측17306은 하천 보행·자전거 동선 접속부와 구분이 불명확해 보류하고 기존 경고 시설도 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000017146"
+      ],
+      "heldFacilityIds": [
+        "06-0000017306"
+      ],
+      "excludedWarningFacilityIds": [
+        "06-0000017305",
+        "06-0000017307"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000017146"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.192Z",
+        "payloadSha256": "7bdd4a1716d2c728464e5f0940423568e2812d8d8e6537d095d2fb36098aa924",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 152,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "3380",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "디지털로·가산디지털2로의 실제 진입각과 주 횡단 표시를 대조해 북측3755 et·동측3756 st를 확인했다. 남측3757·서측3753의 경계·직진 누락 경고는 유지해 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000003755",
+        "06-0000003756"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000003757",
+        "06-0000003753"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000003755",
+        "06-0000003756"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000003755",
+          "signalDirection": "et",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        },
+        {
+          "facilityId": "06-0000003756",
+          "signalDirection": "st",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.203Z",
+        "payloadSha256": "2c9ce879461974b905037cf5adb82f811d3864eafcdf9ca9f183e24dc5511633",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 153,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "240",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "사가정로·면목로 실제 진입각과 주 횡단 표시를 대조해 서측25158 nt·남측36269 wt를 확인했다. 북측 거리 초과 및 동측·중심 경고 시설은 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000036269",
+        "06-0000025158"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000016260",
+        "06-0000036989",
+        "06-0000016264"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000036269",
+        "06-0000025158"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000036269",
+          "signalDirection": "wt",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        },
+        {
+          "facilityId": "06-0000025158",
+          "signalDirection": "nt",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.256Z",
+        "payloadSha256": "ec25811d7b46a2eecda567ace81e847699c2a410c47fbf2e1edb0d4ebd9a705a",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 154,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "623",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "천호대로·동일로 주 도로축의 실제 진입각이 방향 코드 경계에 가깝고 램프·삼각 교통섬이 함께 있다. 북측13929 et·남측13943 wt 제안을 확정하지 못해 보류했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000013943",
+        "06-0000013929"
+      ],
+      "heldFacilityIds": [
+        "06-0000013943",
+        "06-0000013929"
+      ],
+      "excludedWarningFacilityIds": [
+        "06-0000019493",
+        "06-0000013930",
+        "06-0000013936"
+      ],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "1598",
+      "mapCheckedOn": "2026-12-23",
+      "status": "approved",
+      "roadReview": "중계로와 중계동학원가 남북 도로의 실제 진입각 및 횡단 표시를 대조해 북측17606 et·남측17604 wt를 확인했다. 동서측 공유 필드·거리 초과 경고 시설은 제외했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000017604",
+        "06-0000017606"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [
+        "06-0000018125",
+        "06-0000017603",
+        "06-0000017601",
+        "06-0000017607",
+        "06-0000017605",
+        "06-0000018123"
+      ],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000017604",
+        "06-0000017606"
+      ],
+      "signalHeldFacilities": [],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.265Z",
+        "payloadSha256": "6a146791b1c67e12e1299cf98283571961a2d5dfe8c0cc8d14806b9c006aeabd",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 155,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "167",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "압구정로29길 부근 단지 내부 접속부의 시설15475 위치에 대응하는 신호 횡단 표시를 지도에서 확정하지 못해 보류했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000015475"
+      ],
+      "heldFacilityIds": [
+        "06-0000015475"
+      ],
+      "excludedWarningFacilityIds": [],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "464",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "통일로·은평로3길 서쪽 접속 도로의 실제 진입각과 남측2625 횡단 표시를 대조해 wt를 확인했다. 유일 필드만으로 단일 경로를 사용하지 않으며 선택 wt의 최신 제공 확인 전에는 공개하지 않는다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000002625"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000002625"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000002625",
+          "signalDirection": "wt",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.316Z",
+        "payloadSha256": "ee6afb72756245c5d10c83b2cfc91f40733e1bc6b0eb48ef7c0fd75e8a7ff81b",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 156,
+        "upstreamCalls": 1
+      }
+    },
+    {
+      "intersectionId": "1921",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "퇴계로의 여러 횡단 표시와 남측 접속 골목 중 시설51138이 가리키는 구간·실제 진입 방향을 sw 제안과 확정적으로 연결하지 못해 보류했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000051138"
+      ],
+      "heldFacilityIds": [
+        "06-0000051138"
+      ],
+      "excludedWarningFacilityIds": [],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "4044",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "서초중앙로의 서초대로46길과 학교 내부 접속로가 남북으로 어긋난 구조다. 북측6679와 동쪽 차량 진입의 대응을 et 제안으로 확정하지 못해 보류했다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000006679"
+      ],
+      "heldFacilityIds": [
+        "06-0000006679"
+      ],
+      "excludedWarningFacilityIds": [],
+      "mapStatus": "held",
+      "mapApprovedFacilityIds": []
+    },
+    {
+      "intersectionId": "21554",
+      "mapCheckedOn": "2026-12-23",
+      "status": "held",
+      "roadReview": "연서로·연서로20길의 실제 진입각과 북측0681 횡단 표시를 대조해 et를 확인했다. 선택 et의 최신 제공 확인 전에는 공개하지 않는다. 공식 차량 진입 방향에서 직진 시 오른쪽 보행 구간 규칙으로 대조했다. 계산 제안만으로 확정하지 않는다.",
+      "facilityIds": [
+        "06-0000000681"
+      ],
+      "heldFacilityIds": [],
+      "excludedWarningFacilityIds": [],
+      "mapStatus": "approved",
+      "mapApprovedFacilityIds": [
+        "06-0000000681"
+      ],
+      "signalHeldFacilities": [
+        {
+          "facilityId": "06-0000000681",
+          "signalDirection": "et",
+          "reason": "보행신호 데이터가 누락됐습니다."
+        }
+      ],
+      "signalCheck": {
+        "checkedAt": "2026-12-23T14:27:06.326Z",
+        "payloadSha256": "0c26a52980445831459ed8cf321bf25d6494ad3a2eb69a0578356904d1f19071",
+        "quotaDay": "2026-12-23",
+        "quotaUsed": 157,
+        "upstreamCalls": 1
+      }
+    }
+  ]
+}
